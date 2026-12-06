@@ -1,27 +1,27 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Manrope;font-weight:200 800;src:url(../fonts/manrope-var.woff2) format("woff2")}@font-face{font-family:"Spline Sans Mono";font-weight:300 700;src:url(../fonts/spline-sans-mono-var.woff2) format("woff2")}</style>
 <style>
 *{box-sizing:border-box;margin:0}
-body{background:#07070a;color:#ece9f1;font-family:Inter,system-ui,sans-serif}
-.og{width:1200px;height:630px;position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 20% 110%,#17132a 0%,#07070a 60%)}
-.banner{width:1500px;height:500px;position:relative;overflow:hidden;background:radial-gradient(1400px 700px at 15% 120%,#17132a 0%,#07070a 60%)}
+body{background:#050512;color:#EDEBF5;font-family:Manrope,system-ui,sans-serif}
+.og{width:1200px;height:630px;position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 20% 110%,#0C0C4F 0%,#050512 60%)}
+.banner{width:1500px;height:500px;position:relative;overflow:hidden;background:radial-gradient(1400px 700px at 15% 120%,#0C0C4F 0%,#050512 60%)}
 .grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .mark{position:absolute}
 .word{position:absolute;display:flex;align-items:baseline;gap:18px}
-.word .n{font-family:'Instrument Serif',serif;font-style:italic;letter-spacing:-.03em;color:#ece9f1}
-.word .s{font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.12em;color:#b89cff}
-.tag{position:absolute;font-family:'IBM Plex Mono',monospace;color:#8f8aa3;letter-spacing:.3em;text-transform:uppercase}
-.sub{position:absolute;font-family:'Instrument Serif',serif;color:#ece9f1;letter-spacing:-.01em;line-height:1.08}
-.sub em{color:#b89cff;font-style:italic}
-.url{position:absolute;font-family:'IBM Plex Mono',monospace;color:#5f5a73}
-.ring{position:absolute;border-radius:50%;border:1px solid rgba(184,156,255,.14)}
+.word .n{font-family:Manrope,sans-serif;font-weight:200;letter-spacing:-.05em;color:#EDEBF5}
+.word .s{color:#fff;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em;color:#EC796B}
+.tag{position:absolute;font-family:'Spline Sans Mono',monospace;color:#A9ACC9;letter-spacing:.3em;text-transform:uppercase}
+.sub{position:absolute;font-family:Manrope,sans-serif;font-weight:300;color:#EDEBF5;letter-spacing:-.01em;line-height:1.08}
+.sub em{color:#EC796B;font-style:normal;font-weight:700}
+.url{position:absolute;font-family:'Spline Sans Mono',monospace;color:#6F73A0}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(236,121,107,.16)}
 </style></head><body>
 <div id="og" class="og">
   <div class="grain"></div>
   <div class="ring" style="width:900px;height:900px;right:-300px;top:-120px"></div>
   <div class="ring" style="width:1300px;height:1300px;right:-500px;top:-320px;opacity:.6"></div>
   <img class="mark" src="mark.svg" style="width:150px;left:84px;top:78px">
-  <div class="word" style="left:250px;top:84px"><span class="n" style="font-size:118px">noir</span><span class="s" style="font-size:84px">STARK</span></div>
+  <div class="word" style="left:250px;top:84px;gap:0"><span class="n" style="font-size:124px">noir</span><span class="s" style="font-size:124px">Stark</span></div>
   <div class="tag" style="left:88px;top:270px;font-size:16px">midpoint dark pool · starknet</div>
   <div class="sub" style="left:86px;top:318px;font-size:62px;width:1000px">Size that <em>leaves no footprint.</em><br>Sealed intents, one price, settled in STRK20.</div>
   <div class="url" style="left:88px;bottom:52px;font-size:20px">noirstark.xyz</div>
@@ -30,7 +30,7 @@ body{background:#07070a;color:#ece9f1;font-family:Inter,system-ui,sans-serif}
   <div class="grain"></div>
   <div class="ring" style="width:1000px;height:1000px;right:-250px;top:-250px"></div>
   <img class="mark" src="mark.svg" style="width:170px;left:110px;top:120px">
-  <div class="word" style="left:300px;top:118px"><span class="n" style="font-size:132px">noir</span><span class="s" style="font-size:94px">STARK</span></div>
+  <div class="word" style="left:300px;top:112px;gap:0"><span class="n" style="font-size:140px">noir</span><span class="s" style="font-size:140px">Stark</span></div>
   <div class="sub" style="left:304px;top:285px;font-size:44px;width:1000px">The dark pool on Starknet. <em>Sealed intents, one price, shielded settlement.</em></div>
   <div class="url" style="right:110px;bottom:60px;font-size:22px">noirstark.xyz</div>
 </div>

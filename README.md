@@ -1,7 +1,7 @@
 <p align="center"><img src="brand/mark.svg" width="96" alt="NoirStark"></p>
 <h1 align="center">NoirStark</h1>
 <p align="center"><b>The dark pool on Starknet.</b> Sealed intents · one price · shielded settlement.<br>
-<a href="https://noirstark.xyz">noirstark.xyz</a> · <a href="https://noirstark.xyz/docs/">protocol</a> · <a href="https://noirstark.xyz/app/">terminal</a></p>
+<a href="https://noirstark.vercel.app">noirstark.vercel.app</a> (noirstark.xyz soon) · <a href="https://noirstark.vercel.app/docs/">protocol</a> · <a href="https://noirstark.vercel.app/app/">terminal</a></p>
 
 NoirStark is a midpoint dark pool. Orders are encrypted before they reach the matcher, every batch crosses at the Ekubo reference mid, and both legs settle inside STRK20 shielded balances. The Cairo settlement contract re-verifies every fill (signatures through the trader's own account contract, limits, expiry, remaining size, oracle band) so the matcher can censor but can never misprice, fabricate or overfill.
 
@@ -11,7 +11,8 @@ sdk/         SNIP-12 typed data, X25519+AES-GCM sealing, calldata encoders (brow
 matcher/     node server: sealed intake, 60 s midpoint batches, settlement (dry-run or on chain)
 app/         terminal (wallet signing, sealing, live tape; demo mode runs the auction in-browser)
 docs/        protocol.md · the spec
-brand/       mark, wordmark, OG, banner
+brand/       mark (Higgsfield · Recraft vector), OG, banner, favicons
+fonts/       Manrope + Spline Sans Mono (variable)
 ```
 
 ## Run it

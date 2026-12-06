@@ -3,18 +3,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NoirStark Protocol</title>
 <link rel="icon" type="image/png" href="../brand/favicon-64.png">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07070a;--bg2:#0d0d13;--line:#1b1a26;--line2:#2a2838;--ink:#ece9f1;--ink2:#a9a5b8;--mute:#6c6880;--acc:#b89cff;--acc2:#ec796b;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;font-display:swap;src:url(../fonts/spline-sans-mono-var.woff2) format("woff2")}
+
+:root{--bg:#050512;--bg2:#090924;--line:rgba(237,235,245,.09);--line2:rgba(237,235,245,.2);--ink:#EDEBF5;--ink2:#A9ACC9;--mute:#6F73A0;--acc:#EC796B;--acc2:#E175B1;--serif:Manrope,ui-sans-serif,system-ui,sans-serif;--sans:Manrope,ui-sans-serif,system-ui,sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--acc);text-decoration:none}
 .top{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,7,10,.92);backdrop-filter:blur(12px)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink)}.brand img{width:26px;height:26px}
-.brand .w{font-family:var(--serif);font-style:italic;font-size:21px}.brand .w b{font-family:var(--mono);font-style:normal;font-weight:500;font-size:13.5px;letter-spacing:.18em;color:var(--acc);margin-left:3px}
+.brand .w{font-family:var(--sans);font-weight:200;font-size:19px;letter-spacing:-.02em}.brand .w b{font-weight:800;color:#fff}
 .top nav{margin-left:auto;display:flex;gap:20px}.top nav a{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
 .wrap{max-width:860px;margin:0 auto;padding:60px 24px 100px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,64px);letter-spacing:-.02em;line-height:1.05;margin:0 0 10px}
-h2{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.01em;margin:56px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
+h1{font-family:var(--sans);font-weight:300;font-size:clamp(40px,6vw,64px);letter-spacing:-.02em;line-height:1.05;margin:0 0 10px}
+h2{font-family:var(--sans);font-weight:300;font-size:32px;letter-spacing:-.01em;margin:56px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
 h3{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin:30px 0 8px}
 p,li{color:var(--ink2)}p{margin:0 0 14px}
 strong{color:var(--ink);font-weight:600}
@@ -31,7 +33,7 @@ ol,ul{padding-left:22px}li{margin:4px 0}
 .kick{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
 </style></head>
 <body>
-<div class="top"><a class="brand" href="../"><img src="../brand/mark.svg" alt=""><span class="w">noir<b>STARK</b></span></a><nav><a href="../">Home</a><a href="../app/">Terminal</a><a href="https://github.com/noirstark/noirstark">GitHub</a></nav></div>
+<div class="top"><a class="brand" href="../"><img src="../brand/mark.svg" alt=""><span class="w">noir<b>Stark</b></span></a><nav><a href="../">Home</a><a href="../app/">Terminal</a><a href="https://github.com/noirstark/noirstark">GitHub</a></nav></div>
 <div class="wrap" id="doc"><p class="kick">Loading protocol…</p></div>
 <script>
 // minimal markdown → html (headings, tables, code, lists, inline code/bold/links)

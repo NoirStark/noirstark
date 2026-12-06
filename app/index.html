@@ -6,20 +6,22 @@
 <title>NoirStark Terminal</title>
 <meta name="description" content="Seal an intent, cross at the Ekubo mid, settle in STRK20. The NoirStark dark pool terminal.">
 <link rel="icon" type="image/png" href="../brand/favicon-64.png">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07070a;--bg2:#0d0d13;--bg3:#12121a;--line:#1b1a26;--line2:#2a2838;--ink:#ece9f1;--ink2:#a9a5b8;--mute:#6c6880;--acc:#b89cff;--acc2:#ec796b;--ok:#8fd3a6;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;font-display:swap;src:url(../fonts/spline-sans-mono-var.woff2) format("woff2")}
+
+:root{--bg:#050512;--bg2:#090924;--bg3:#0C0C4F;--line:rgba(237,235,245,.09);--line2:rgba(237,235,245,.2);--ink:#EDEBF5;--ink2:#A9ACC9;--mute:#6F73A0;--acc:#EC796B;--acc2:#E175B1;--ok:#8fd3a6;--serif:Manrope,ui-sans-serif,system-ui,sans-serif;--sans:Manrope,ui-sans-serif,system-ui,sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .mono{font-family:var(--mono)}
 .top{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,7,10,.92);backdrop-filter:blur(12px);z-index:5}
 .brand{display:flex;align-items:center;gap:10px}.brand img{width:26px;height:26px}
-.brand .w{font-family:var(--serif);font-style:italic;font-size:21px;letter-spacing:-.02em}.brand .w b{font-family:var(--mono);font-style:normal;font-weight:500;font-size:13.5px;letter-spacing:.18em;color:var(--acc);margin-left:3px}
+.brand .w{font-family:var(--sans);font-weight:200;font-size:19px;letter-spacing:-.02em}.brand .w b{font-weight:800;color:#fff}
 .pill{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line2);color:var(--ink2);display:inline-flex;align-items:center;gap:8px}
 .pill i{width:6px;height:6px;border-radius:50%;background:var(--mute)}
 .pill.on i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
-.pill.demo i{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+.pill.demo i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
 .sp{flex:1}
 button{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:10px 16px;cursor:pointer;transition:all .3s}
 button:hover{background:var(--acc);border-color:var(--acc)}
@@ -35,7 +37,7 @@ select,input{width:100%;background:var(--bg2);border:1px solid var(--line2);colo
 select:focus,input:focus{border-color:var(--acc)}
 .seg{display:flex;border:1px solid var(--line2)}
 .seg button{flex:1;background:transparent;color:var(--ink2);border:0;padding:11px}
-.seg button.on.buy{background:rgba(143,211,166,.12);color:var(--ok)}.seg button.on.sell{background:rgba(236,121,107,.14);color:var(--acc2)}
+.seg button.on.buy{background:rgba(143,211,166,.12);color:var(--ok)}.seg button.on.sell{background:rgba(236,121,107,.14);color:var(--acc)}
 .ref{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;color:var(--ink2);padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px}
 .ref b{color:var(--ink);font-weight:500}
 .submit{width:100%;margin-top:18px;padding:14px}
@@ -47,19 +49,19 @@ select:focus,input:focus{border-color:var(--acc)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .stats div{padding:18px 22px;border-right:1px solid var(--line)}
 .stats div:last-child{border-right:0}
-.stats .v{font-family:var(--serif);font-size:30px;letter-spacing:-.02em;line-height:1}
+.stats .v{font-family:var(--sans);font-weight:300;font-size:30px;letter-spacing:-.02em;line-height:1}
 .stats .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:6px}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
 .panes{display:grid;grid-template-columns:1fr 1fr}
 @media(max-width:1100px){.panes{grid-template-columns:1fr}}
 .pane{padding:22px;border-right:1px solid var(--line);min-height:300px}
 .pane:last-child{border-right:0}
-.pane h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
+.pane h3{font-family:var(--sans);font-weight:300;font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
 .pane h3 span{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-left:12px}
 table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
 th{text-align:left;font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding:8px 6px;border-bottom:1px solid var(--line)}
 td{padding:9px 6px;border-bottom:1px solid var(--line);color:var(--ink2)}
-td.ink{color:var(--ink)}td.ok{color:var(--ok)}td.acc{color:var(--acc)}td.red{color:var(--acc2)}
+td.ink{color:var(--ink)}td.ok{color:var(--ok)}td.acc{color:var(--acc)}td.red{color:var(--acc)}
 .empty{color:var(--mute);font-size:13px;padding:30px 0;text-align:center}
 .cd{font-family:var(--mono);font-size:12px;color:var(--acc)}
 .calldata{margin-top:14px;background:var(--bg2);border:1px solid var(--line);padding:12px;font-family:var(--mono);font-size:10.5px;color:var(--ink2);max-height:160px;overflow:auto;word-break:break-all;white-space:pre-wrap}
@@ -67,12 +69,12 @@ td.ink{color:var(--ink)}td.ok{color:var(--ok)}td.acc{color:var(--acc)}td.red{col
 .toast.on{opacity:1}
 dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line2);padding:22px;max-width:420px;width:92vw}
 dialog::backdrop{background:rgba(0,0,0,.7)}
-dialog h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 12px}
+dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px}
 </style>
 </head>
 <body>
 <div class="top">
-  <a class="brand" href="../"><img src="../brand/mark.svg" alt=""><span class="w">noir<b>STARK</b></span></a>
+  <a class="brand" href="../"><img src="../brand/mark.svg" alt=""><span class="w">noir<b>Stark</b></span></a>
   <span class="pill" id="net"><i></i>SN_MAIN</span>
   <span class="pill" id="matcherPill"><i></i>matcher · connecting</span>
   <span class="sp"></span>
