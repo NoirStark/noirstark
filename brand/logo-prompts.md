@@ -11,3 +11,14 @@ Base (prepend to each): Flat vector logo mark, no text, no letters, centered wit
 
 Run (2.5 credits each at 1k):
 higgsfield generate create recraft_v4_1 --model_type vector --aspect_ratio 1:1 --resolution 1k --prompt "<base> <variant>" --wait
+
+## Dissolving point sphere · 4 Higgsfield versions (blocked 2026-12-06: grace_daily_limit_reached)
+
+Reference image: brand/logo-D5.png (pass with --image on gpt_image_2 / nano_banana_2). Base: "Logo mark made only of round dots, no text, no lines, no outlines. A sphere drawn as a regular grid of dots in bright indigo blue (#4A4AD0 centre → #2A2A96 edge) on a solid very dark navy background (#050512). Flat vector, premium fintech identity, centered, generous negative space."
+
+1. Ordered halftone dissolve toward the lower right with a short sparse trail of tiny dots along the diagonal.
+2. The dissolve as a clean straight edge: the lower-right third of the sphere is cut away and its dots drift off as particles.
+3. The sphere intact, but the dots along the lower-right rim lift off one grid step outward, as if peeling away.
+4. Only the dissolve: a quarter of the sphere remains at the upper left, the rest is a fading cloud of ever-smaller dots along the diagonal.
+
+higgsfield generate create recraft_v4_1 --model_type vector --aspect_ratio 1:1 --resolution 1k --prompt "<base> <variant>" --wait
