@@ -86,8 +86,22 @@ grid(svgs[12].querySelector('#p1'),(x,y,z,d)=>{const lit=Math.max(0,(x*.7+y*.7)/
 grid(svgs[14].querySelector('#p3'),(x,y,z,d)=>({r:1.3+z*1.6,c:navy(z)}),{step:9});
 // D4: same sphere, the two coral points sit on the grid diagonal
 grid(svgs[15].querySelector('#p4'),(x,y,z,d)=>({r:1.3+z*1.6,c:navy(z)}),{step:9});
-// D5: dissolve toward the lower right: points thin out and fade
-grid(svgs[16].querySelector('#p5'),(x,y,z,d)=>{const s=(x+y)/(96*1.4);const keep=s<0.15||Math.random()>(s-0.15)*1.6;if(!keep)return null;const fade=Math.max(0,1-Math.max(0,s-0.1)*1.1);return {r:(1.2+z*1.6)*(.5+fade*.5),c:navy(z*fade)};},{step:9});
+// D5: settlement. Deterministic dissolve along the diagonal: an ordered (Bayer) dither removes points in a
+// designed pattern, sizes shrink continuously, and a thin trail of particles leaves the pool past the rim.
+{const g=svgs[16].querySelector('#p5');const R=96,cx=128,cy=128,step=9;const bayer=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];let out='';let i=0;
+ for(let y=-R*1.7;y<=R*1.7;y+=step,i++){let j=0;for(let x=-R*1.7;x<=R*1.7;x+=step,j++){
+  const d=Math.hypot(x,y)/R; const s=(x+y)/(2*R);              // s: progress along the diagonal, ~-0.7 .. 0.7
+  const t=Math.min(1,Math.max(0,(s-0.08)/0.48));                  // dissolve progress 0..1
+  const th=bayer[(i%4+4)%4][(j%4+4)%4]/16;
+  if(d<=1){ if(th<Math.pow(t,1.25))continue; const z=Math.sqrt(1-d*d); const r=(1.3+z*1.6)*(1-0.7*t); if(r<0.45)continue;
+   out+=`<circle cx="${(cx+x).toFixed(1)}" cy="${(cy+y).toFixed(1)}" r="${r.toFixed(2)}" fill="${navy(z*(1-0.45*t))}"/>`; }
+  else if(d<=1.42){ // the trail: a narrow cone of particles leaving along the diagonal
+   const ang=Math.abs(Math.atan2(y,x)-Math.PI/4); if(ang>0.42)continue;
+   const far=(d-1)/0.42, side=ang/0.42; if(th<0.35+far*0.5+side*0.3)continue;
+   const drift=far*9; const r=1.2*(1-far*0.6)*(1-side*0.3); if(r<0.4)continue;
+   out+=`<circle cx="${(cx+x+drift*0.7).toFixed(1)}" cy="${(cy+y+drift*0.7).toFixed(1)}" r="${r.toFixed(2)}" fill="${navy(0.45*(1-far))}"/>`; }
+ }}
+ g.innerHTML=out;}
 // D6: tighter points inside the ring
 grid(svgs[17].querySelector('#p6'),(x,y,z,d)=>({r:1.1+z*1.5,c:navy(z)}),{R:88,step:8});
 dots(svgs[10].querySelector('#dots3'),{step:9,coral:true});
