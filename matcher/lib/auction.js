@@ -10,6 +10,7 @@
 // earliest-arrived orders one unit at a time so totals match exactly.
 
 export const SIDE = { BUY: 0, SELL: 1 };
+const sameTrader = (a, b) => (a.trader && b.trader) ? a.trader.toLowerCase() === b.trader.toLowerCase() : (a.key && b.key) ? a.key === b.key : false;
 
 export function eligible(orders, midX128, now) {
   const buys = [], sells = [];
@@ -63,7 +64,7 @@ export function cross(orders, midX128, now = Math.floor(Date.now() / 1000), opts
     if (sLeft === 0n) { si++; sLeft = sellAlloc[si] ?? 0n; continue; }
     const size = bLeft < sLeft ? bLeft : sLeft;
     const b = buys[bi], s = sells[si];
-    if (b.intent.trader.toLowerCase() === s.intent.trader.toLowerCase()) {
+    if (sameTrader(b.intent, s.intent)) {
       // never cross a trader with themselves: skip the smaller leg this round
       if (bLeft <= sLeft) { bi++; bLeft = buyAlloc[bi] ?? 0n; } else { si++; sLeft = sellAlloc[si] ?? 0n; }
       continue;

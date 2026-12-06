@@ -43,7 +43,32 @@ Every `BATCH_MS` (60 s mainnet default) per pair:
 
 There is no price discovery inside the pool. Nothing the matcher does changes the price; it can only choose not to cross.
 
-## 5. Settlement contract
+## 5. Settlement, STRK20-native (`NoirAnonymizer`)
+
+STRK20 contracts that touch shielded funds are *anonymizers*: the privacy pool withdraws tokens to the helper, calls its `privacy_invoke` entry point, and credits whatever `OpenNoteDeposit`s it returns into open notes whose owner stays hidden. NoirStark's helper (`contracts/src/anonymizer.cairo`) uses that in four moves:
+
+| move | who | on chain |
+|---|---|---|
+| **Deposit** (`op 0`) | trader, through the STRK20 wallet API | pool → helper transfer of the input token, a `commitment`, an amount. No address, no fields. |
+| **settle_batch** | operator | matched intents revealed (pair, side, size, limit, expiry, key); every condition re-verified; escrow moves into claimable balances keyed by commitment. |
+| **Claim** (`op 1`) | trader, through the pool | proves knowledge of the secret behind `key`; helper approves the pool and returns the fills into two fresh notes. |
+| **Refund** (`op 2`) | trader, after expiry | same, plus the unspent escrow. Needs the full intent because the chain may never have seen it. |
+
+```
+SealedIntent { pair, side, max_size, limit_px_x128, expiry, key }
+key        = poseidon('NoirStark.key', secret)
+commitment = poseidon('NoirStark.intent.v1', pair, side, max_size, limit_px_x128, expiry, key)
+```
+
+The trader signs nothing with an account: the escrow is the authorization, and the pool's proof is what put it there. Identities never touch the chain, not even at settlement. What v0 still reveals at settlement is size and limit of the matched intents; v1 proves them instead.
+
+Checks in `settle_batch`, per fill: sides, same pair, pair enabled, both expiries, both limits, oracle band (contract reads Ekubo itself), distinct commitments, not closed, `filled + size ≤ max_size`, and escrow covers each side's input (`quote_amount` for the buyer, `size` for the seller). Fees (cap 30 bps) accrue on the quote leg and are swept by the owner.
+
+Wallet-API shape (`sdk/sealed.js`): a claim is two `OPEN` transfers followed by the invoke whose calldata references `${openNoteIds[0]}` and `${openNoteIds[1]}`.
+
+STRK20 pool addresses: mainnet `0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a`, Sepolia `0x0254a6b2997ef52e9f830ce1f543f6b29768295e8d17e2267d672c552cfe0d91`. Note: at the time of writing, shielding into the shared pool requires a screener attestation and is paused for new helpers until access lands; unshield and balance queries work.
+
+## 5b. Settlement, public-account path (`NoirSettlement`)
 
 `contracts/src/settlement.cairo` · `NoirSettlement`
 
@@ -69,7 +94,7 @@ The contract calls `IShieldedToken { shielded_transfer_from, shielded_balance_of
 |---|---|---|---|
 | order exists | hidden | hidden until filled | hidden |
 | side, size, limit | hidden (sealed) | size in calldata; limit never revealed | hidden (proved) |
-| who traded | hidden | behind STRK20 shield; hashes only in events | behind shield |
+| who traded | hidden | never on chain (anonymizer path); hashes only in events | never on chain |
 | price | — | = Ekubo mid, public by design | = Ekubo mid |
 | validity (sigs, limits, band, overfill) | — | proved on chain | proved |
 

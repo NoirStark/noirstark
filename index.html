@@ -197,9 +197,9 @@ footer nav a:hover{color:var(--tint)}
     <div class="r hd"><div>Fact</div><div>Lit book (AMM, CLOB)</div><div class="noir">NoirStark</div></div>
     <div class="r"><div class="k">The order exists<small>before it fills</small></div><div class="lit">Visible in the mempool and the book. Bots size it, then trade ahead of it.</div><div class="noir">Encrypted in your browser to the matcher's X25519 key. No mempool, no book, no RPC log.</div></div>
     <div class="r"><div class="k">The price you move<small>impact and spread</small></div><div class="lit">Your own size walks the curve. The spread is paid to whoever quotes against you.</div><div class="noir">None. Every batch crosses at the Ekubo reference mid. The pool does no price discovery, so there is no spread to capture.</div></div>
-    <div class="r"><div class="k">Who traded<small>identity and balances</small></div><div class="lit">Both addresses, both balances, forever.</div><div class="noir">Behind the STRK20 shield. Events carry intent hashes only; your viewing key reads your fills and nobody else's.</div></div>
+    <div class="r"><div class="k">Who traded<small>identity and balances</small></div><div class="lit">Both addresses, both balances, forever.</div><div class="noir">Never on chain. You fund a commitment through the STRK20 pool and claim with a secret; events carry hashes only.</div></div>
     <div class="r"><div class="k">The size that filled<small>after settlement</small></div><div class="lit">Public, with the address attached.</div><div class="noir">In settlement calldata, without an address.<span class="flag">v0 · goes dark in v1</span></div></div>
-    <div class="r"><div class="k">What is proved<small>by the chain itself</small></div><div class="lit">That the swap executed.</div><div class="noir">Both signatures via your own account contract, both limits, expiry, no overfill, no replay, and a price within 50 bps of the oracle the contract reads itself.</div></div>
+    <div class="r"><div class="k">What is proved<small>by the chain itself</small></div><div class="lit">That the swap executed.</div><div class="noir">Both commitments, both limits, expiry, escrow, no overfill, no replay, and a price within 50 bps of the oracle the contract reads itself.</div></div>
   </div>
 </div></section>
 
@@ -209,10 +209,10 @@ footer nav a:hover{color:var(--tint)}
     <p class="lede reveal">The sequence is the product. Nothing in it needs you to trust the matcher with anything but patience.</p>
   </div>
   <div class="tl reveal">
-    <div><div class="t">t + 0 s</div><h3>Sign an intent</h3><p>Pair, side, max size, worst price, expiry. A SNIP-12 message your Argent or Braavos account signs. No funds move.</p><div class="who">you</div></div>
-    <div><div class="t">t + 0 s</div><h3>Seal it</h3><p>The browser encrypts intent and signature to the matcher's public key and posts the envelope. A wiretap sees ciphertext.</p><div class="who">your browser</div></div>
+    <div><div class="t">t + 0 s</div><h3>Commit an intent</h3><p>Pair, side, max size, worst price, expiry, and a secret only you hold. Together they hash into a commitment. Nothing else leaves your browser.</p><div class="who">you</div></div>
+    <div><div class="t">t + 0 s</div><h3>Fund it through STRK20</h3><p>The privacy pool moves your size to NoirStark under the commitment. The chain sees a pool transfer and a hash, never you. The sealed intent goes to the matcher encrypted.</p><div class="who">STRK20 pool · your browser</div></div>
     <div><div class="t">t + 60 s</div><h3>Cross at the mid</h3><p>The matcher reads the Ekubo TWAP and crosses every eligible buy and sell at that one price. Lighter side in full, heavier side pro-rata.</p><div class="who">matcher</div></div>
-    <div><div class="t">t + 60 s</div><h3>Settle, verified</h3><p>The contract re-checks every fill: signatures, limits, expiry, remaining size, oracle band. Then both legs move inside STRK20. One bad fill reverts the batch.</p><div class="who">NoirSettlement · Cairo</div></div>
+    <div><div class="t">t + 60 s</div><h3>Settle, verified. Claim into a fresh note.</h3><p>The contract re-checks every fill: limits, expiry, escrow, remaining size, oracle band. One bad fill reverts the batch. Your fill waits under the commitment until you claim it into a new private note with your secret.</p><div class="who">NoirAnonymizer · Cairo</div></div>
   </div>
 </div></section>
 
@@ -223,7 +223,7 @@ footer nav a:hover{color:var(--tint)}
   </div>
   <div class="parts">
     <div class="reveal"><div class="tag">STRK20</div><h3>Shielded settlement, native</h3><p>STRK20 gives every ERC-20 a shielded mode with viewing keys. Both legs of a fill move inside it, so the pool brings no notes, no mixer and no trust assumptions of its own.</p></div>
-    <div class="reveal"><div class="tag">Account abstraction</div><h3>Any account, any signature</h3><p>Fills are verified by calling <code>is_valid_signature</code> on your own account contract. Argent, Braavos, multisigs, session keys and Falcon-512 post-quantum accounts all work without a protocol change.</p></div>
+    <div class="reveal"><div class="tag">STRK20 anonymizers</div><h3>A helper the pool calls, not you</h3><p>NoirStark is a STRK20 anonymizer: the pool withdraws your size to it and calls <code>privacy_invoke</code>. Your fills come back as fresh private notes. No account, no signature, no address.</p></div>
     <div class="reveal"><div class="tag">Ekubo oracle</div><h3>A mid the chain reads itself</h3><p>The settlement contract calls the Ekubo TWAP and rejects any fill more than 50 bps away. The matcher cannot cheat on price, even if it wanted to.</p></div>
     <div class="reveal"><div class="tag">S-two</div><h3>The road to fully dark fills</h3><p>With S-two in WASM, a trader proves a fill is valid without publishing its size. That is v1: sizes leave calldata, and settlement follows Starknet to its post-quantum L1.</p></div>
   </div>
@@ -232,7 +232,7 @@ footer nav a:hover{color:var(--tint)}
     <div><div class="v">±50<b>bps</b></div><div class="l">oracle band, cap 500</div></div>
     <div><div class="v">0</div><div class="l">price discovery in the pool</div></div>
     <div><div class="v">3</div><div class="l">pairs · STRK, WBTC, ETH vs USDC</div></div>
-    <div><div class="v">12<b>+8</b></div><div class="l">Cairo + JS tests, hash parity pinned</div></div>
+    <div><div class="v">28<b>+9</b></div><div class="l">Cairo + JS tests, hash parity pinned</div></div>
   </div>
 </div></section>
 

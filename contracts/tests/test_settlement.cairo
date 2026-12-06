@@ -15,6 +15,7 @@ const BUYER_SECRET: felt252 = 0x111;
 const SELLER_SECRET: felt252 = 0x222;
 const E18: u256 = 1_000_000_000_000_000_000;
 
+#[derive(Copy, Drop)]
 struct Env {
     settlement: INoirSettlementDispatcher,
     base: IShieldedTokenDispatcher,
@@ -118,9 +119,10 @@ fn happy_path_moves_both_legs_at_the_mid() {
     settle(@env, 0x1, array![fill(buy, sell, 1_000 * E18, env.mid)]);
     assert_eq!(env.base.shielded_balance_of(env.buyer), 1_000 * E18);
     assert_eq!(env.base.shielded_balance_of(env.seller), 9_000 * E18);
-    // 1000 base at 0.1 = 100 quote
-    assert_eq!(env.quote.shielded_balance_of(env.seller), 100 * E18);
-    assert_eq!(env.quote.shielded_balance_of(env.buyer), 9_900 * E18);
+    // 1000 base at 0.1 = 100 quote, minus at most 1 wei of Q128 rounding
+    let q = env.quote.shielded_balance_of(env.seller);
+    assert!(q <= 100 * E18 && q + 1 >= 100 * E18, "quote leg");
+    assert_eq!(env.quote.shielded_balance_of(env.buyer) + q, 10_000 * E18);
     assert_eq!(env.settlement.batches_settled(), 1);
     let h = env.settlement.intent_hash(buy);
     assert_eq!(env.settlement.filled_of(h), 1_000 * E18);

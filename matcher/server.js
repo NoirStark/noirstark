@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { typedData as td, shortString } from 'starknet';
 import { open, generateSealKeypair } from '../sdk/seal.js';
 import { intentTypedData } from '../sdk/typedData.js';
+import { commitmentOf } from '../sdk/sealed.js';
 import { cross, applyFills } from './lib/auction.js';
 import { referenceMid } from './lib/reference.js';
 import { loadPairs } from './lib/pairs.js';
@@ -14,6 +15,9 @@ import { settle } from './lib/settle.js';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const BATCH_MS = Number(process.env.BATCH_MS ?? 60_000);
+// 'strk20' (default): sealed intents funded through the privacy pool, no signatures.
+// 'account': SNIP-12 signed intents settled by NoirSettlement.
+const MODE = process.env.MODE ?? 'strk20';
 const pairs = loadPairs();
 const pairById = new Map(pairs.map((p) => [p.id, p]));
 const book = new Book();
@@ -26,15 +30,20 @@ else { sealKey = await generateSealKeypair(); console.warn('[noir] ephemeral sea
 const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS' }); res.end(JSON.stringify(body, (_, v) => (typeof v === 'bigint' ? v.toString() : v))); };
 const readBody = (req) => new Promise((ok, ko) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 64_000) ko(new Error('too large')); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch (e) { ko(e); } }); });
 
-/** Verify a sealed order: shape, pair, signature hash well-formed. (The chain re-verifies the signature.) */
+/** Verify a sealed order. The chain re-verifies everything that matters; this only rejects malformed input. */
 function validate(payload) {
   const { intent, signature, viewKey } = payload ?? {};
-  if (!intent || !Array.isArray(signature) || signature.length < 1 || !viewKey) throw new Error('bad payload');
+  if (!intent || !viewKey) throw new Error('bad payload');
   const pair = pairById.get(intent.pair);
   if (!pair) throw new Error('unknown pair');
   if (![0, 1].includes(Number(intent.side))) throw new Error('bad side');
   if (BigInt(intent.maxSize) <= 0n || BigInt(intent.limitPxX128) <= 0n) throw new Error('bad size/price');
   if (Number(intent.expiry) <= Math.floor(Date.now() / 1000)) throw new Error('expired');
+  if (MODE === 'strk20') {
+    if (!intent.key) throw new Error('missing key');
+    return { intent, signature: [], viewKey, hash: commitmentOf(intent), pair };
+  }
+  if (!Array.isArray(signature) || signature.length < 1 || !intent.trader) throw new Error('missing signature');
   const hash = td.getMessageHash(intentTypedData(intent, chainId), intent.trader);
   return { intent, signature, viewKey, hash, pair };
 }
@@ -44,7 +53,7 @@ const server = createServer(async (req, res) => {
   try {
     if (req.method === 'OPTIONS') return json(res, 204, {});
     if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, live: book.live().length, batches: book.batches.length });
-    if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark' });
+    if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null });
     if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
     if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes
     if (url.pathname === '/v1/orders' && req.method === 'POST') {
@@ -74,7 +83,7 @@ async function runBatch() {
     if (r.fills.length === 0) continue;
     const batchId = '0x' + Date.now().toString(16) + pair.id.slice(2, 10);
     try {
-      const out = await settle({ batchId, fills: r.fills });
+      const out = await settle({ batchId, fills: r.fills, mode: MODE });
       applyFills(book, r.fills);
       for (const f of r.fills) { book.get(f.buyId)?.fills.push({ batchId, size: f.size.toString(), priceX128: f.priceX128.toString() }); book.get(f.sellId)?.fills.push({ batchId, size: f.size.toString(), priceX128: f.priceX128.toString() }); }
       book.batches.push({ batchId, pair: pair.symbol, fills: r.fills.length, ts: now, mode: out.mode, txHash: out.txHash ?? null });

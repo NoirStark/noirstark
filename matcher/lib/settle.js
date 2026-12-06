@@ -4,13 +4,15 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { Account, RpcProvider } from 'starknet';
 import { encodeSettleBatch } from '../../sdk/calldata.js';
+import { encodeSettleSealedBatch } from '../../sdk/sealed.js';
 
-export function buildSettleCall(settlementAddress, batchId, fills) {
-  return { contractAddress: settlementAddress, entrypoint: 'settle_batch', calldata: encodeSettleBatch(batchId, fills) };
+export function buildSettleCall(settlementAddress, batchId, fills, mode = 'strk20') {
+  const calldata = mode === 'strk20' ? encodeSettleSealedBatch(batchId, fills) : encodeSettleBatch(batchId, fills);
+  return { contractAddress: settlementAddress, entrypoint: 'settle_batch', calldata };
 }
 
-export async function settle({ batchId, fills, env = process.env, dataDir = new URL('../data/', import.meta.url) }) {
-  const call = buildSettleCall(env.SETTLEMENT_ADDRESS ?? '0x0', batchId, fills);
+export async function settle({ batchId, fills, mode = 'strk20', env = process.env, dataDir = new URL('../data/', import.meta.url) }) {
+  const call = buildSettleCall(env.SETTLEMENT_ADDRESS ?? '0x0', batchId, fills, mode);
   mkdirSync(dataDir, { recursive: true });
   const file = new URL(`batch-${batchId.replace(/^0x/, '')}.json`, dataDir);
   writeFileSync(file, JSON.stringify({ batchId, fills: fills.map(publicView), call }, (_, v) => (typeof v === 'bigint' ? v.toString() : v), 2));
