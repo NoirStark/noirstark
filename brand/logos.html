@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NoirStark · marks</title>
+<style>
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;src:url(../fonts/spline-sans-mono-var.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;background:#050512;color:#EDEBF5;font-family:Manrope,sans-serif}
+.sheet{width:1600px;padding:60px 70px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 48px}
+.tile{display:flex;flex-direction:column;gap:14px}
+.tile svg{width:100%;height:auto;display:block;background:#050512;border:1px solid rgba(237,235,245,.08)}
+.tile .l{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
+.tile .l b{color:#EC796B;font-weight:500;margin-right:12px}
+.single{width:1024px;height:1024px}
+.single svg{width:1024px;height:1024px;display:block}
+.hdr{grid-column:1/-1;display:flex;align-items:baseline;gap:18px;margin-bottom:6px}
+.hdr .w{font-size:40px;letter-spacing:-.03em;font-weight:200}.hdr .w b{font-weight:800}
+.hdr .s{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
+</style></head>
+<body>
+<template id="marks">
+<!-- 1 · the pool, lit at the rim -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><circle cx="140" cy="142" r="90" fill="#EC796B"/><circle cx="124" cy="122" r="90" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/></svg>
+<!-- 2 · one visible point -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><circle cx="140" cy="142" r="90" fill="#EC796B"/><circle cx="124" cy="122" r="90" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/><circle cx="106" cy="104" r="5" fill="#EDEBF5"/></svg>
+<!-- 3 · eclipse -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><circle cx="150" cy="150" r="86" fill="#EC796B"/><circle cx="114" cy="112" r="86" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/></svg>
+<!-- 4 · sphere of hidden points -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><g id="dots"></g><path d="M 128 32 A 96 96 0 0 1 128 224" fill="none" stroke="#EC796B" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 1" pathLength="1" style="stroke-dasharray:.62 1;stroke-dashoffset:-.19"/></svg>
+<!-- 5 · N monogram, the diagonal is a crescent -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><rect x="62" y="60" width="34" height="136" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/><rect x="160" y="60" width="34" height="136" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/><path d="M 96 62 A 124 124 0 0 1 160 194 A 84 84 0 0 0 96 62 Z" fill="#EC796B"/></svg>
+<!-- 6 · a seal about to close -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><circle cx="128" cy="128" r="74" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/><circle cx="128" cy="128" r="102" fill="none" stroke="#EC796B" stroke-width="6" stroke-linecap="round" pathLength="1" style="stroke-dasharray:.9 1;stroke-dashoffset:-.17" transform="rotate(0 128 128)"/></svg>
+</template>
+<div id="root"></div>
+<script>
+const names=['the pool, lit at the rim','one visible point','eclipse','sphere of hidden points','N monogram, crescent diagonal','a seal about to close'];
+const t=document.getElementById('marks').content;
+const svgs=[...t.querySelectorAll('svg')].map(s=>s.cloneNode(true));
+// fill the dot sphere
+{const g=svgs[3].querySelector('#dots');const R=96,cx=128,cy=128,step=9;let out='';
+ for(let y=-R;y<=R;y+=step)for(let x=-R;x<=R;x+=step){const d=Math.hypot(x,y)/R;if(d>1)continue;const z=Math.sqrt(1-d*d);const a=(.12+z*.8).toFixed(2);const r=(1.2+z*1.6).toFixed(2);out+=`<circle cx="${cx+x}" cy="${cy+y}" r="${r}" fill="rgba(237,235,245,${a})"/>`;}
+ g.innerHTML=out;}
+const q=new URLSearchParams(location.search).get('logo');
+const root=document.getElementById('root');
+if(q){root.className='single';root.appendChild(svgs[Number(q)-1]);}
+else{root.className='sheet';root.innerHTML=`<div class="hdr"><span class="w">noir<b>Stark</b></span><span class="s">six marks · navy #1E1E80 · coral #EC796B · on #050512</span></div>`;
+ svgs.forEach((s,i)=>{const d=document.createElement('div');d.className='tile';d.appendChild(s);const l=document.createElement('div');l.className='l';l.innerHTML=`<b>0${i+1}</b>${names[i]}`;d.appendChild(l);root.appendChild(d);});}
+</script>
+</body></html>
