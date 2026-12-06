@@ -6,36 +6,21 @@
 @font-face{font-family:"Spline Sans Mono";font-weight:300 700;src:url(../fonts/spline-sans-mono-var.woff2) format("woff2")}
 *{box-sizing:border-box}body{margin:0;background:#050512;color:#EDEBF5;font-family:Manrope,sans-serif}
 .b{position:relative;width:1500px;height:500px;overflow:hidden;background:#050512}
-canvas{position:absolute;right:-120px;top:-170px;width:840px;height:840px}
-.mark{position:absolute;left:110px;top:150px;width:168px;height:168px}
-.word{position:absolute;left:300px;top:128px;font-size:150px;line-height:1;letter-spacing:-.055em;font-weight:200;white-space:nowrap}
+.glow{position:absolute;right:-200px;bottom:-420px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(30,30,128,.55) 0%,rgba(12,12,79,.25) 40%,rgba(5,5,18,0) 70%)}
+.lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);display:flex;align-items:center;gap:44px}
+.mark{width:188px;height:188px;display:block}
+.word{font-size:150px;line-height:1;letter-spacing:-.055em;font-weight:200;white-space:nowrap}
 .word b{font-weight:800;color:#fff}
-.tag{position:absolute;left:308px;top:296px;font-family:"Spline Sans Mono",monospace;font-size:17px;letter-spacing:.34em;text-transform:uppercase;color:#EC796B}
-.sub{position:absolute;left:308px;top:338px;font-size:22px;color:#A9ACC9;font-weight:400;letter-spacing:-.005em}
-.rule{position:absolute;left:308px;top:380px;width:560px;height:1px;background:rgba(237,235,245,.14)}
-.url{position:absolute;left:308px;top:402px;font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
+.tag{margin-top:14px;font-family:"Spline Sans Mono",monospace;font-size:17px;letter-spacing:.34em;text-transform:uppercase;color:#EC796B}
+.url{position:absolute;right:56px;bottom:40px;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
 </style></head>
 <body>
 <div class="b">
-  <canvas id="pool" width="1680" height="1680"></canvas>
-  <img class="mark" src="mark.png" style="left:96px;top:136px;width:196px;height:196px">
-  <div class="word">noir<b>Stark</b></div>
-  <div class="tag">The dark pool on Starknet</div>
-  <div class="sub">Sealed intents · one price · shielded settlement.</div>
-  <div class="rule"></div>
+  <div class="glow"></div>
+  <div class="lock">
+    <img class="mark" src="mark.png">
+    <div><div class="word">noir<b>Stark</b></div><div class="tag">The dark pool on Starknet</div></div>
+  </div>
   <div class="url">noirstark.xyz</div>
 </div>
-<script>
-const cv=document.getElementById('pool'),ctx=cv.getContext('2d');ctx.scale(2,2);
-const W=840,H=840,R=300,cx=W/2,cy=H/2,N=2600,pts=[];const phi=Math.PI*(3-Math.sqrt(5));
-for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=phi*i;pts.push([Math.cos(t)*r,y,Math.sin(t)*r]);}
-const g=ctx.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R*1.02);g.addColorStop(0,'#1a1a6a');g.addColorStop(.55,'#0f0f58');g.addColorStop(1,'#070722');
-ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
-const rim=ctx.createLinearGradient(cx+R,cy,cx,cy+R);rim.addColorStop(0,'rgba(236,121,107,0)');rim.addColorStop(.45,'#EC796B');rim.addColorStop(1,'rgba(225,117,177,0)');
-ctx.beginPath();ctx.arc(cx,cy,R+1.5,-.18,1.75);ctx.strokeStyle=rim;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.stroke();
-const ay=.6,ax=.35,cy1=Math.cos(ay),sy1=Math.sin(ay),cx1=Math.cos(ax),sx1=Math.sin(ax);const L=[.62,.5,.6];
-for(const p of pts){let x=p[0]*cy1-p[2]*sy1,z=p[0]*sy1+p[2]*cy1,y=p[1];const y2=y*cx1-z*sx1;z=y*sx1+z*cx1;y=y2;if(z<-.15)continue;
- const sx=cx+x*R,sy=cy+y*R,lit=Math.max(0,x*L[0]+y*L[1]+z*L[2]),near=(z+.15)/1.15;const a=.18+near*.5,s=.8+near*1.2;
- ctx.fillStyle=lit>.82?`rgba(246,199,191,${(a+.25).toFixed(3)})`:`rgba(169,172,201,${a.toFixed(3)})`;ctx.fillRect(sx-s/2,sy-s/2,s,s);}
-</script>
 </body></html>
