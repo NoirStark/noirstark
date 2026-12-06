@@ -1,0 +1,87 @@
+// NoirStark matcher · node server.js
+// env: PORT, BATCH_MS (default 60000), REFERENCE (avnu|ekubo|fixed), SEAL_PRIVATE_JWK,
+//      SEAL_PUBLIC_KEY, STARKNET_RPC, SETTLEMENT_ADDRESS, OPERATOR_ADDRESS, OPERATOR_PRIVATE_KEY
+import { createServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
+import { typedData as td, shortString } from 'starknet';
+import { open, generateSealKeypair } from '../sdk/seal.js';
+import { intentTypedData } from '../sdk/typedData.js';
+import { cross, applyFills } from './lib/auction.js';
+import { referenceMid } from './lib/reference.js';
+import { loadPairs } from './lib/pairs.js';
+import { Book } from './lib/book.js';
+import { settle } from './lib/settle.js';
+
+const PORT = Number(process.env.PORT ?? 8787);
+const BATCH_MS = Number(process.env.BATCH_MS ?? 60_000);
+const pairs = loadPairs();
+const pairById = new Map(pairs.map((p) => [p.id, p]));
+const book = new Book();
+const chainId = shortString.encodeShortString(pairs[0]?.network ?? 'SN_MAIN');
+
+let sealKey;
+if (process.env.SEAL_PRIVATE_JWK) sealKey = { publicKey: process.env.SEAL_PUBLIC_KEY, privateJwk: JSON.parse(process.env.SEAL_PRIVATE_JWK) };
+else { sealKey = await generateSealKeypair(); console.warn('[noir] ephemeral seal key (set SEAL_PRIVATE_JWK for a stable one)'); }
+
+const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS' }); res.end(JSON.stringify(body, (_, v) => (typeof v === 'bigint' ? v.toString() : v))); };
+const readBody = (req) => new Promise((ok, ko) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 64_000) ko(new Error('too large')); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch (e) { ko(e); } }); });
+
+/** Verify a sealed order: shape, pair, signature hash well-formed. (The chain re-verifies the signature.) */
+function validate(payload) {
+  const { intent, signature, viewKey } = payload ?? {};
+  if (!intent || !Array.isArray(signature) || signature.length < 1 || !viewKey) throw new Error('bad payload');
+  const pair = pairById.get(intent.pair);
+  if (!pair) throw new Error('unknown pair');
+  if (![0, 1].includes(Number(intent.side))) throw new Error('bad side');
+  if (BigInt(intent.maxSize) <= 0n || BigInt(intent.limitPxX128) <= 0n) throw new Error('bad size/price');
+  if (Number(intent.expiry) <= Math.floor(Date.now() / 1000)) throw new Error('expired');
+  const hash = td.getMessageHash(intentTypedData(intent, chainId), intent.trader);
+  return { intent, signature, viewKey, hash, pair };
+}
+
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x');
+  try {
+    if (req.method === 'OPTIONS') return json(res, 204, {});
+    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, live: book.live().length, batches: book.batches.length });
+    if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark' });
+    if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
+    if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes
+    if (url.pathname === '/v1/orders' && req.method === 'POST') {
+      const env = await readBody(req);
+      const payload = await open(env, sealKey.privateJwk);
+      const v = validate(payload);
+      const order = book.add({ id: randomUUID(), receivedAt: Date.now(), pair: v.pair.id, intent: v.intent, signature: v.signature, viewKey: v.viewKey, hash: v.hash, remaining: BigInt(v.intent.maxSize), fills: [] });
+      return json(res, 201, { id: order.id, hash: v.hash, nextBatchIn: BATCH_MS - (Date.now() % BATCH_MS) });
+    }
+    const m = url.pathname.match(/^\/v1\/orders\/([0-9a-f-]+)(\/cancel)?$/);
+    if (m && req.method === 'GET') { const s = book.status(m[1], url.searchParams.get('view')); return s ? json(res, 200, s) : json(res, 404, { error: 'not found' }); }
+    if (m && m[2] && req.method === 'POST') { const b = await readBody(req); return book.cancel(m[1], b.viewKey) ? json(res, 200, { cancelled: true }) : json(res, 404, { error: 'not found' }); }
+    return json(res, 404, { error: 'not found' });
+  } catch (e) { return json(res, 400, { error: String(e.message ?? e) }); }
+});
+
+async function runBatch() {
+  const now = Math.floor(Date.now() / 1000);
+  book.sweep(now);
+  for (const pair of pairs) {
+    const orders = book.live(now).filter((o) => o.pair === pair.id);
+    if (orders.length < 2) continue;
+    let mid;
+    try { mid = await referenceMid(pair); } catch (e) { console.warn(`[noir] ${pair.symbol} reference failed: ${e.message}`); continue; }
+    const minFill = BigInt(Math.round(Number(pair.minFillBase) * 10 ** pair.base.decimals));
+    const r = cross(orders, mid, now, { minFill });
+    if (r.fills.length === 0) continue;
+    const batchId = '0x' + Date.now().toString(16) + pair.id.slice(2, 10);
+    try {
+      const out = await settle({ batchId, fills: r.fills });
+      applyFills(book, r.fills);
+      for (const f of r.fills) { book.get(f.buyId)?.fills.push({ batchId, size: f.size.toString(), priceX128: f.priceX128.toString() }); book.get(f.sellId)?.fills.push({ batchId, size: f.size.toString(), priceX128: f.priceX128.toString() }); }
+      book.batches.push({ batchId, pair: pair.symbol, fills: r.fills.length, ts: now, mode: out.mode, txHash: out.txHash ?? null });
+      console.log(`[noir] ${pair.symbol} batch ${batchId}: ${r.fills.length} fills (${out.mode})`);
+    } catch (e) { console.error(`[noir] settle failed ${batchId}: ${e.message}`); }
+  }
+}
+
+setInterval(runBatch, BATCH_MS).unref();
+server.listen(PORT, () => console.log(`[noir] matcher on :${PORT} · batch ${BATCH_MS}ms · ${pairs.map((p) => p.symbol).join(', ')}`));

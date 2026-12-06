@@ -1,0 +1,8 @@
+{
+  "name": "@noirstark/matcher",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "NoirStark matcher: sealed intake, midpoint batch crosses at the Ekubo reference mid, on-chain settlement through NoirSettlement.",
+  "scripts": { "start": "node server.js", "test": "node --test", "keygen": "node keygen.js" },
+  "dependencies": { "starknet": "^6.11.0" }
+}

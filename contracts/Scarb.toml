@@ -1,0 +1,18 @@
+[package]
+name = "noirstark"
+version = "0.1.0"
+edition = "2024_07"
+description = "NoirStark: midpoint dark pool on Starknet. Sealed intents, batch crosses at the Ekubo reference mid, settlement in STRK20 shielded balances."
+
+[dependencies]
+starknet = "2.22.0"
+
+[dev-dependencies]
+cairo_test = "2.22.0"
+
+[[target.starknet-contract]]
+sierra = true
+casm = false
+
+[cairo]
+sierra-replace-ids = true

@@ -1,0 +1,4 @@
+contracts/target
+node_modules
+matcher/data
+*.log

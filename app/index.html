@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoirStark Terminal</title>
+<meta name="description" content="Seal an intent, cross at the Ekubo mid, settle in STRK20. The NoirStark dark pool terminal.">
+<link rel="icon" type="image/png" href="../brand/favicon-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--bg2:#0d0d13;--bg3:#12121a;--line:#1b1a26;--line2:#2a2838;--ink:#ece9f1;--ink2:#a9a5b8;--mute:#6c6880;--acc:#b89cff;--acc2:#ec796b;--ok:#8fd3a6;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono)}
+.top{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,7,10,.92);backdrop-filter:blur(12px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:26px;height:26px}
+.brand .w{font-family:var(--serif);font-style:italic;font-size:21px;letter-spacing:-.02em}.brand .w b{font-family:var(--mono);font-style:normal;font-weight:500;font-size:13.5px;letter-spacing:.18em;color:var(--acc);margin-left:3px}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line2);color:var(--ink2);display:inline-flex;align-items:center;gap:8px}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--mute)}
+.pill.on i{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.pill.demo i{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+.sp{flex:1}
+button{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:10px 16px;cursor:pointer;transition:all .3s}
+button:hover{background:var(--acc);border-color:var(--acc)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}button.ghost:hover{border-color:var(--acc);color:var(--acc);background:transparent}
+button:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:400px 1fr;min-height:calc(100vh - 57px)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.ticket{border-right:1px solid var(--line);padding:22px}
+.k{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.k:first-child{margin-top:0}
+.row{display:flex;gap:8px}
+select,input{width:100%;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:14px;padding:11px 12px;outline:none}
+select:focus,input:focus{border-color:var(--acc)}
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{flex:1;background:transparent;color:var(--ink2);border:0;padding:11px}
+.seg button.on.buy{background:rgba(143,211,166,.12);color:var(--ok)}.seg button.on.sell{background:rgba(236,121,107,.14);color:var(--acc2)}
+.ref{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;color:var(--ink2);padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:18px}
+.ref b{color:var(--ink);font-weight:500}
+.submit{width:100%;margin-top:18px;padding:14px}
+.note{font-size:12.5px;color:var(--mute);margin-top:12px;line-height:1.45}
+.env{margin-top:16px;background:var(--bg2);border:1px solid var(--line);padding:12px;font-family:var(--mono);font-size:10.5px;color:var(--mute);word-break:break-all;max-height:92px;overflow:hidden;position:relative}
+.env::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,var(--bg2))}
+.env b{color:var(--acc);font-weight:500;display:block;margin-bottom:6px;letter-spacing:.2em}
+.main{display:grid;grid-template-rows:auto 1fr;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stats div{padding:18px 22px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats .v{font-family:var(--serif);font-size:30px;letter-spacing:-.02em;line-height:1}
+.stats .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.panes{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:1100px){.panes{grid-template-columns:1fr}}
+.pane{padding:22px;border-right:1px solid var(--line);min-height:300px}
+.pane:last-child{border-right:0}
+.pane h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 14px;letter-spacing:-.01em}
+.pane h3 span{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-left:12px}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+th{text-align:left;font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);color:var(--ink2)}
+td.ink{color:var(--ink)}td.ok{color:var(--ok)}td.acc{color:var(--acc)}td.red{color:var(--acc2)}
+.empty{color:var(--mute);font-size:13px;padding:30px 0;text-align:center}
+.cd{font-family:var(--mono);font-size:12px;color:var(--acc)}
+.calldata{margin-top:14px;background:var(--bg2);border:1px solid var(--line);padding:12px;font-family:var(--mono);font-size:10.5px;color:var(--ink2);max-height:160px;overflow:auto;word-break:break-all;white-space:pre-wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--line2);padding:12px 18px;font-family:var(--mono);font-size:12px;color:var(--ink);opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line2);padding:22px;max-width:420px;width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 12px}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="../"><img src="../brand/mark.svg" alt=""><span class="w">noir<b>STARK</b></span></a>
+  <span class="pill" id="net"><i></i>SN_MAIN</span>
+  <span class="pill" id="matcherPill"><i></i>matcher · connecting</span>
+  <span class="sp"></span>
+  <button class="ghost" id="settings">Matcher</button>
+  <button id="connect">Connect wallet</button>
+</div>
+
+<div class="grid">
+  <aside class="ticket">
+    <div class="k">Pair</div>
+    <select id="pair"></select>
+    <div class="k">Side</div>
+    <div class="seg"><button class="buy on" data-side="0">Buy base</button><button class="sell" data-side="1">Sell base</button></div>
+    <div class="k">Max size <span id="baseSym"></span></div>
+    <input id="size" type="text" inputmode="decimal" placeholder="25000">
+    <div class="k">Worst price <span id="quoteSym"></span> · leave blank for mid ± 25 bps</div>
+    <input id="limit" type="text" inputmode="decimal" placeholder="auto">
+    <div class="k">Expiry</div>
+    <select id="expiry"><option value="900">15 minutes</option><option value="3600" selected>1 hour</option><option value="14400">4 hours</option><option value="86400">24 hours</option></select>
+    <div class="ref"><span>reference mid</span><b id="mid">—</b></div>
+    <div class="ref" style="border-top:0;margin-top:0"><span>next cross</span><b class="cd" id="next">—</b></div>
+    <button class="submit" id="submit">Seal &amp; submit</button>
+    <p class="note" id="hint">Signs a SNIP-12 intent with your account, seals it to the matcher's X25519 key, and posts the envelope. No funds move until a cross is verified on chain.</p>
+    <div class="env" id="env" hidden><b>LAST SEALED ENVELOPE</b><span id="envTxt"></span></div>
+  </aside>
+
+  <main class="main">
+    <div class="stats">
+      <div><div class="v" id="sLive">0</div><div class="l">live intents</div></div>
+      <div><div class="v" id="sBatches">0</div><div class="l">batches settled</div></div>
+      <div><div class="v" id="sFills">0</div><div class="l">fills · yours</div></div>
+      <div><div class="v" id="sBand">±50</div><div class="l">bps oracle band</div></div>
+    </div>
+    <div class="panes">
+      <section class="pane">
+        <h3>Your intents <span>decrypted with your view key</span></h3>
+        <table><thead><tr><th>pair</th><th>side</th><th>max</th><th>filled</th><th>limit</th><th>status</th><th></th></tr></thead><tbody id="mine"></tbody></table>
+        <div class="empty" id="mineEmpty">No intents yet. Everything you submit is listed here and nowhere else.</div>
+      </section>
+      <section class="pane">
+        <h3>Batch tape <span>what the chain shows</span></h3>
+        <table><thead><tr><th>time</th><th>pair</th><th>fills</th><th>price</th><th>mode</th></tr></thead><tbody id="tape"></tbody></table>
+        <div class="empty" id="tapeEmpty">No batch yet. A batch prints only a count and the reference price, never sizes or traders.</div>
+        <div class="k" style="margin-top:22px">last settle_batch calldata</div>
+        <div class="calldata" id="calldata">—</div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <h3>Matcher endpoint</h3>
+  <p style="color:var(--ink2);font-size:13px;margin:0 0 14px">Point the terminal at a matcher (<span class="mono">node matcher/server.js</span>). If it is unreachable the terminal runs the same auction locally in demo mode with synthetic counterparties.</p>
+  <input id="matcherUrl" placeholder="http://localhost:8787">
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="ghost" id="dlgClose">Close</button><button id="dlgSave">Save &amp; reconnect</button></div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { intentTypedData, priceToX128, x128ToPrice, quoteAmount, X128 } from '../sdk/typedData.js';
+import { seal, randomFelt } from '../sdk/seal.js';
+import { encodeSettleBatch } from '../sdk/calldata.js';
+import { cross, applyFills } from '../matcher/lib/auction.js';
+
+const $ = (s) => document.querySelector(s);
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3200); };
+const fmt = (v, dec, digits = 2) => { const n = Number(BigInt(v)) / 10 ** dec; return n.toLocaleString('en-US', { maximumFractionDigits: digits }); };
+const CHAIN = '0x534e5f4d41494e'; // SN_MAIN
+const state = { pairs: [], pair: null, side: 0, wallet: null, matcher: localStorage.getItem('noir.matcher') || 'http://localhost:8787', online: false, pubkey: null, mine: [], tape: [], mid: null, demoBook: new Map(), demoBatches: 0, nextAt: 0, period: 60_000 };
+
+// ---------- pairs ----------
+const cfg = await (await fetch('../matcher/pairs.json')).json();
+state.pairs = cfg.pairs.map((p) => ({ ...p, base: { symbol: p.base, ...cfg.tokens[p.base] }, quote: { symbol: p.quote, ...cfg.tokens[p.quote] } }));
+$('#pair').innerHTML = state.pairs.map((p, i) => `<option value="${i}">${p.symbol}</option>`).join('');
+const pickPair = (i) => { state.pair = state.pairs[i]; $('#baseSym').textContent = state.pair.base.symbol; $('#quoteSym').textContent = state.pair.quote.symbol; refreshMid(); };
+$('#pair').onchange = (e) => pickPair(Number(e.target.value));
+pickPair(0);
+document.querySelectorAll('.seg button').forEach((b) => b.onclick = () => { document.querySelectorAll('.seg button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); state.side = Number(b.dataset.side); });
+
+// ---------- reference mid (AVNU quote in browser, demo price as fallback) ----------
+async function refreshMid() {
+  const p = state.pair; let px = null;
+  try {
+    const sell = toUnits(p.refSizeBase ?? '1', p.base.decimals);
+    const u = new URL('https://starknet.api.avnu.fi/swap/v2/quotes');
+    u.searchParams.set('sellTokenAddress', p.base.address); u.searchParams.set('buyTokenAddress', p.quote.address);
+    u.searchParams.set('sellAmount', '0x' + sell.toString(16)); u.searchParams.set('size', '1');
+    const j = await (await fetch(u, { signal: AbortSignal.timeout(5000) })).json();
+    if (j[0]?.buyAmount) px = (BigInt(j[0].buyAmount) * X128) / sell;
+  } catch {}
+  state.mid = px ?? priceToX128(p.demoPrice, p.base.decimals, p.quote.decimals);
+  $('#mid').textContent = x128ToPrice(state.mid, p.base.decimals, p.quote.decimals, p.quote.decimals === 6 ? 4 : 6) + ' ' + p.quote.symbol + (px ? ' · AVNU/Ekubo' : ' · demo');
+}
+setInterval(refreshMid, 30_000);
+
+// ---------- matcher link ----------
+async function connectMatcher() {
+  const pill = $('#matcherPill');
+  try {
+    const h = await (await fetch(state.matcher + '/v1/health', { signal: AbortSignal.timeout(2500) })).json();
+    const k = await (await fetch(state.matcher + '/v1/pubkey')).json();
+    state.online = true; state.pubkey = k.publicKey; state.period = h.batchMs;
+    pill.className = 'pill on'; pill.innerHTML = '<i></i>matcher · ' + new URL(state.matcher).host;
+  } catch {
+    state.online = false; state.pubkey = state.pubkey ?? (await demoKey());
+    pill.className = 'pill demo'; pill.innerHTML = '<i></i>demo · local matcher';
+    state.period = 15_000;
+  }
+  state.nextAt = Date.now() + state.period;
+}
+async function demoKey() { const { generateSealKeypair } = await import('../sdk/seal.js'); const kp = await generateSealKeypair(); state.demoPriv = kp.privateJwk; return kp.publicKey; }
+$('#settings').onclick = () => { $('#matcherUrl').value = state.matcher; $('#dlg').showModal(); };
+$('#dlgClose').onclick = () => $('#dlg').close();
+$('#dlgSave').onclick = () => { state.matcher = $('#matcherUrl').value.trim().replace(/\/$/, ''); localStorage.setItem('noir.matcher', state.matcher); $('#dlg').close(); connectMatcher(); };
+await connectMatcher();
+
+// ---------- wallet ----------
+async function connectWallet() {
+  const w = window.starknet_argentX ?? window.starknet_braavos ?? window.starknet;
+  if (!w) { toast('No Starknet wallet found. Demo mode signs with a placeholder.'); return; }
+  try { await w.enable({ starknetVersion: 'v5' }); state.wallet = w; $('#connect').textContent = w.selectedAddress.slice(0, 6) + '…' + w.selectedAddress.slice(-4); toast('Wallet connected'); }
+  catch (e) { toast('Wallet refused: ' + (e.message ?? e)); }
+}
+$('#connect').onclick = connectWallet;
+
+// ---------- submit ----------
+$('#submit').onclick = async () => {
+  const p = state.pair;
+  const sizeStr = $('#size').value.trim(); if (!sizeStr || Number(sizeStr) <= 0) return toast('Enter a size');
+  const maxSize = toUnits(sizeStr, p.base.decimals);
+  let limit = $('#limit').value.trim() ? priceToX128($('#limit').value.trim(), p.base.decimals, p.quote.decimals)
+    : (state.side === 0 ? state.mid + state.mid / 400n : state.mid - state.mid / 400n);
+  const trader = state.wallet?.selectedAddress ?? ('0x' + randomFelt().slice(2).padStart(20, 'd'));
+  const intent = { trader, pair: pairIdOf(p), side: state.side, maxSize: maxSize.toString(), limitPxX128: limit.toString(), expiry: Math.floor(Date.now() / 1000) + Number($('#expiry').value), nonce: randomFelt() };
+  let signature = ['0x0', '0x0']; // demo placeholder; a wallet replaces it with (r, s)
+  if (state.wallet) {
+    try { const sig = await state.wallet.account.signMessage(intentTypedData(intent, CHAIN)); signature = Array.isArray(sig) ? sig : [sig.r, sig.s]; }
+    catch (e) { return toast('Signature rejected: ' + (e.message ?? e)); }
+  }
+  const viewKey = randomFelt();
+  const envelope = await seal({ intent, signature, viewKey }, state.pubkey);
+  $('#env').hidden = false; $('#envTxt').textContent = JSON.stringify(envelope);
+  let id;
+  if (state.online) {
+    const r = await fetch(state.matcher + '/v1/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(envelope) });
+    const j = await r.json(); if (!r.ok) return toast('Matcher refused: ' + j.error); id = j.id;
+  } else {
+    id = crypto.randomUUID();
+    state.demoBook.set(id, { id, receivedAt: Date.now(), pair: intent.pair, intent, signature, remaining: maxSize, fills: [] });
+    seedCounterparties(p, intent);
+  }
+  state.mine.push({ id, viewKey, pair: p, intent, remaining: maxSize, fills: [], cancelled: false });
+  $('#size').value = ''; $('#limit').value = '';
+  toast(state.online ? 'Sealed and queued for the next cross' : 'Sealed · demo cross in ' + Math.ceil((state.nextAt - Date.now()) / 1000) + ' s');
+  render();
+};
+function toUnits(s, dec) { const [i, f = ''] = s.replace(/,/g, '').split('.'); return BigInt(i + f.padEnd(dec, '0').slice(0, dec)); }
+const pairIds = new Map();
+function pairIdOf(p) { // demo-only id (matcher provides canonical poseidon ids when online)
+  if (state.online && state.pairsRemote) return state.pairsRemote.find((r) => r.symbol === p.symbol)?.id ?? p.symbol;
+  if (!pairIds.has(p.symbol)) pairIds.set(p.symbol, '0x' + [...p.symbol].map((c) => c.charCodeAt(0).toString(16)).join(''));
+  return pairIds.get(p.symbol);
+}
+if (state.online) try { state.pairsRemote = await (await fetch(state.matcher + '/v1/pairs')).json(); } catch {}
+
+// ---------- demo counterparties: two to four resting orders on the other side ----------
+function seedCounterparties(p, mine) {
+  const n = 2 + Math.floor(Math.random() * 3);
+  const mySize = BigInt(mine.maxSize);
+  for (let i = 0; i < n; i++) {
+    const frac = 20n + BigInt(Math.floor(Math.random() * 70));
+    const size = (mySize * frac) / 100n;
+    const side = mine.side === 0 ? 1 : 0;
+    const limit = side === 0 ? state.mid + state.mid / 200n : state.mid - state.mid / 200n;
+    const id = crypto.randomUUID();
+    state.demoBook.set(id, { id, receivedAt: Date.now() - i * 1000, pair: mine.pair, signature: ['0x0', '0x0'], remaining: size, fills: [],
+      intent: { trader: '0x' + randomFelt().slice(2).padStart(20, 'c'), pair: mine.pair, side, maxSize: size.toString(), limitPxX128: limit.toString(), expiry: mine.expiry, nonce: randomFelt() } });
+  }
+}
+
+// ---------- batch loop ----------
+async function tick() {
+  const left = state.nextAt - Date.now();
+  $('#next').textContent = left > 0 ? Math.ceil(left / 1000) + ' s' : 'crossing…';
+  if (left > 0) return;
+  state.nextAt = Date.now() + state.period;
+  if (state.online) return syncRemote();
+  // demo cross per pair
+  for (const p of state.pairs) {
+    const orders = [...state.demoBook.values()].filter((o) => o.pair === pairIdOf(p) && BigInt(o.remaining) > 0n);
+    if (orders.length < 2) continue;
+    const r = cross(orders, state.mid ?? priceToX128(p.demoPrice, p.base.decimals, p.quote.decimals), Math.floor(Date.now() / 1000));
+    if (!r.fills.length) continue;
+    applyFills(state.demoBook, r.fills);
+    const batchId = '0x' + Date.now().toString(16);
+    for (const f of r.fills) for (const m of state.mine) if (m.id === f.buyId || m.id === f.sellId) { m.remaining -= f.size; m.fills.push({ batchId, size: f.size, price: f.priceX128 }); }
+    state.tape.unshift({ ts: Date.now(), pair: p.symbol, fills: r.fills.length, price: x128ToPrice(r.priceX128, p.base.decimals, p.quote.decimals, 4), mode: 'demo' });
+    state.demoBatches++;
+    $('#calldata').textContent = encodeSettleBatch(batchId, r.fills).join(' ');
+    toast(`Batch crossed · ${r.fills.length} fills at ${state.tape[0].price}`);
+  }
+  render();
+}
+async function syncRemote() {
+  try {
+    const b = await (await fetch(state.matcher + '/v1/batches')).json();
+    state.tape = b.slice().reverse().map((x) => ({ ts: x.ts * 1000, pair: x.pair, fills: x.fills, price: '—', mode: x.mode + (x.txHash ? ' · ' + x.txHash.slice(0, 10) : '') }));
+    state.demoBatches = b.length;
+    for (const m of state.mine) { const s = await (await fetch(`${state.matcher}/v1/orders/${m.id}?view=${m.viewKey}`)).json(); if (s.remaining) { m.remaining = BigInt(s.remaining); m.fills = s.fills.map((f) => ({ ...f, size: BigInt(f.size), price: BigInt(f.priceX128) })); m.cancelled = s.cancelled; } }
+  } catch {}
+  render();
+}
+setInterval(tick, 500);
+
+// ---------- cancel ----------
+window.cancelIntent = async (id) => {
+  const m = state.mine.find((x) => x.id === id); if (!m) return;
+  if (state.online) await fetch(`${state.matcher}/v1/orders/${id}/cancel`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ viewKey: m.viewKey }) });
+  else { const o = state.demoBook.get(id); if (o) o.remaining = 0n; }
+  m.cancelled = true; toast('Intent cancelled · on chain: cancel_intent(intent)'); render();
+};
+
+// ---------- render ----------
+function render() {
+  $('#sLive').textContent = state.online ? '·' : [...state.demoBook.values()].filter((o) => BigInt(o.remaining) > 0n).length;
+  $('#sBatches').textContent = state.demoBatches;
+  $('#sFills').textContent = state.mine.reduce((s, m) => s + m.fills.length, 0);
+  const mine = $('#mine'); mine.innerHTML = state.mine.slice().reverse().map((m) => {
+    const p = m.pair, filled = BigInt(m.intent.maxSize) - m.remaining;
+    const status = m.cancelled ? 'cancelled' : m.remaining === 0n ? 'filled' : filled > 0n ? 'partial' : 'sealed';
+    const cls = status === 'filled' ? 'ok' : status === 'cancelled' ? 'red' : status === 'partial' ? 'acc' : '';
+    return `<tr><td class="ink">${p.symbol}</td><td class="${m.intent.side === 0 ? 'ok' : 'red'}">${m.intent.side === 0 ? 'buy' : 'sell'}</td><td>${fmt(m.intent.maxSize, p.base.decimals)}</td><td class="ink">${fmt(filled, p.base.decimals)}</td><td>${x128ToPrice(m.intent.limitPxX128, p.base.decimals, p.quote.decimals, 4)}</td><td class="${cls}">${status}</td><td>${status === 'sealed' || status === 'partial' ? `<a href="#" onclick="cancelIntent('${m.id}');return false" style="color:var(--mute)">cancel</a>` : ''}</td></tr>`;
+  }).join('');
+  $('#mineEmpty').hidden = state.mine.length > 0;
+  const tape = $('#tape'); tape.innerHTML = state.tape.slice(0, 40).map((t) => `<tr><td>${new Date(t.ts).toLocaleTimeString()}</td><td class="ink">${t.pair}</td><td class="ink">${t.fills}</td><td>${t.price}</td><td class="acc">${t.mode}</td></tr>`).join('');
+  $('#tapeEmpty').hidden = state.tape.length > 0;
+}
+render();
+</script>
+</body>
+</html>

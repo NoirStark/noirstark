@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="640" height="120">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap');
+  </style>
+  <text x="0" y="86" font-family="'Instrument Serif',Georgia,serif" font-style="italic" font-size="104" fill="#ece9f1" letter-spacing="-3">noir</text>
+  <text x="212" y="86" font-family="'IBM Plex Mono',ui-monospace,monospace" font-weight="500" font-size="78" fill="#b89cff" letter-spacing="10">STARK</text>
+</svg>

@@ -1,0 +1,7 @@
+node_modules/
+contracts/target/
+matcher/data/
+.vercel/
+.env
+*.log
+.DS_Store

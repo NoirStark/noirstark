@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoirStark · The dark pool on Starknet</title>
+<meta name="description" content="NoirStark is a midpoint dark pool on Starknet. Orders are sealed before they reach the matcher, crossed at the Ekubo reference mid, and settled inside STRK20 shielded balances. No pre-trade leak, no price impact, no one watching your fills.">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" type="image/png" href="brand/favicon-64.png">
+<link rel="apple-touch-icon" href="brand/favicon-180.png">
+<meta property="og:title" content="NoirStark · The dark pool on Starknet">
+<meta property="og:description" content="Sealed intents, one price, shielded settlement. Size that leaves no footprint.">
+<meta property="og:image" content="https://noirstark.xyz/brand/og-1200x630.jpg">
+<meta property="og:url" content="https://noirstark.xyz/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NoirStark · The dark pool on Starknet">
+<meta name="twitter:image" content="https://noirstark.xyz/brand/og-1200x630.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a;--bg2:#0d0d13;--line:#1b1a26;--line2:#2a2838;--ink:#ece9f1;--ink2:#a9a5b8;--mute:#6c6880;
+  --acc:#b89cff;--acc2:#ec796b;--on:#07070a;
+  --serif:"Instrument Serif",Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.7,.12,1);--gut:clamp(20px,4.4vw,72px);--max:1240px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.kick b{color:var(--acc);font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.04;margin:0}
+h1{font-size:clamp(46px,7vw,96px)}
+h2{font-size:clamp(34px,4.4vw,58px)}
+h3{font-size:26px}
+em{color:var(--acc);font-style:italic}
+p{margin:0}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:min(60ch,100%)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 22px;font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;background:var(--ink);color:var(--on);border:1px solid var(--ink);transition:all .4s var(--ease);white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+@media(hover:hover){.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--on)}.btn.ghost:hover{border-color:var(--acc);color:var(--acc);background:transparent}}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut);min-width:0;width:100%}
+section{padding:110px 0}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;backdrop-filter:blur(14px);background:linear-gradient(rgba(7,7,10,.9),rgba(7,7,10,.2))}
+.nav .wrap{display:flex;align-items:center;gap:28px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:32px;height:32px}
+.brand .w{font-family:var(--serif);font-style:italic;font-size:24px;letter-spacing:-.02em}
+.brand .w b{font-family:var(--mono);font-style:normal;font-weight:500;font-size:16px;letter-spacing:.18em;color:var(--acc);margin-left:4px;vertical-align:1px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+.nav ul a:hover{color:var(--acc)}
+@media(max-width:760px){.nav ul li:not(:last-child){display:none}.btn{white-space:normal;text-align:center}.strip div{padding-right:0;margin-right:16px}}
+/* hero */
+.hero{position:relative;min-height:min(100vh,880px);display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:150px 0 90px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.orb{position:absolute;right:-12vw;top:50%;transform:translateY(-50%);width:min(64vw,760px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 32%,#1b1829 0%,#0a0a10 55%,#07070a 72%);box-shadow:inset 0 0 120px rgba(0,0,0,.8);z-index:1}
+.orb::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 160deg,transparent 0 62%,rgba(184,156,255,.0) 64%,rgba(184,156,255,.9) 78%,rgba(236,121,107,.9) 90%,transparent 93%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{max-width:12ch;overflow-wrap:anywhere}
+.hero .lede{margin:28px 0 38px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.strip{margin-top:70px;display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip div{padding:16px 22px 16px 0;margin-right:22px;font-family:var(--mono);font-size:12px;color:var(--ink2);letter-spacing:.06em}
+.strip div span{color:var(--mute);margin-right:10px}
+.strip div i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:10px;box-shadow:0 0 10px var(--acc);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+/* three */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.three>div{background:var(--bg);padding:34px 30px}
+.three h3{margin:18px 0 12px}
+.three p{color:var(--ink2);font-size:15.5px}
+.three .n{font-family:var(--mono);color:var(--acc);font-size:12px;letter-spacing:.3em}
+@media(max-width:900px){.three{grid-template-columns:1fr}}
+/* flow */
+.flow{margin-top:60px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+@media(max-width:900px){.flow{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:54px 1fr;grid-template-areas:"n t" "n p";column-gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li::before{grid-area:n}.steps b{grid-area:t}.steps p{grid-area:p}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--acc);font-size:13px;letter-spacing:.2em;padding-top:4px}
+.steps b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
+.steps p{color:var(--ink2);font-size:15px}
+.diagram{background:var(--bg2);border:1px solid var(--line);padding:26px}
+.diagram svg{width:100%;height:auto;display:block}
+/* table */
+table{width:100%;border-collapse:collapse;margin-top:48px;font-size:15px}
+th,td{text-align:left;padding:16px 14px;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+td:first-child{font-family:var(--mono);color:var(--ink2);font-size:13.5px;white-space:nowrap}
+.hid{color:var(--acc)}.pub{color:var(--acc2)}.chk{color:#8fd3a6}
+tr:last-child td{border-bottom:1px solid var(--line)}
+.tbl-wrap{overflow-x:auto}
+/* stark */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.grid2>div{background:var(--bg);padding:34px 30px}
+.grid2 h3{margin:0 0 10px}
+.grid2 p{color:var(--ink2);font-size:15.5px}
+.grid2 .tag{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+/* roadmap */
+.road{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.road{grid-template-columns:1fr}}
+.road>div{border-top:2px solid var(--line2);padding-top:22px}
+.road>div.now{border-color:var(--acc)}
+.road .t{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.road .now .t{color:var(--acc)}
+.road h3{margin-bottom:10px}
+.road ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}
+.road li{margin:6px 0}
+/* cta band */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:90px 0;text-align:center}
+.band h2{max-width:20ch;margin:0 auto 30px}
+footer{padding:50px 0 60px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer a{color:var(--ink2);margin-right:20px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+footer a:hover{color:var(--acc)}
+.disc{font-size:12.5px;color:var(--mute);max-width:70ch;margin-top:22px;line-height:1.5}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="brand/mark.svg" alt=""><span class="w">noir<b>STARK</b></span></a>
+  <ul><li><a href="#how">How it works</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#starknet">Why Starknet</a></li><li><a href="docs/">Docs</a></li><li><a href="https://github.com/noirstark/noirstark">GitHub</a></li><li><a href="app/" class="mono" style="color:var(--acc)">Terminal →</a></li></ul>
+</div></nav>
+
+<header class="hero">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kick"><b>Starknet</b> · midpoint dark pool · v0</div>
+    <h1 style="margin-top:22px">Size that <em>leaves no footprint.</em></h1>
+    <p class="lede">NoirStark is a dark pool on Starknet. Your order is sealed before it reaches the matcher, crossed at the Ekubo reference mid with everyone else in the batch, and settled inside STRK20 shielded balances. No pre-trade leak. No price impact. No one watching your fills.</p>
+    <div class="cta"><a class="btn" href="app/">Open the terminal</a><a class="btn ghost" href="docs/">Read the protocol</a></div>
+    <div class="strip">
+      <div><i></i>Batch every 60 s</div>
+      <div><span>reference</span>Ekubo oracle TWAP</div>
+      <div><span>band</span>± 50 bps</div>
+      <div><span>pairs</span>STRK/USDC · WBTC/USDC · ETH/USDC</div>
+      <div><span>settlement</span>STRK20 shielded</div>
+    </div>
+  </div>
+</header>
+
+<section id="how"><div class="wrap">
+  <div class="kick">What a dark pool is</div>
+  <h2 class="reveal" style="margin-top:18px;max-width:18ch">A venue where <em>nobody sees the book</em>, and the price comes from outside.</h2>
+  <p class="lede reveal" style="margin-top:24px">On a public DEX every large order is a signal: it moves the price before it fills and feeds the bots that trade against it. A midpoint dark pool removes the signal. Orders are hidden, all crosses happen at one externally observed mid, and the only thing anyone learns is that a batch settled.</p>
+  <div class="three">
+    <div class="reveal"><div class="n">01 · SEALED</div><h3>Nothing to front-run</h3><p>Your intent is encrypted in your browser to the matcher's X25519 key. It never touches a mempool, an RPC log or a public order book. Only a signed hash can ever reach the chain.</p></div>
+    <div class="reveal"><div class="n">02 · ONE PRICE</div><h3>Nothing to discover</h3><p>Every batch crosses at the Ekubo reference mid. The pool does no price discovery of its own, so there is no spread to capture, no impact to model and no information inside a fill except that it happened.</p></div>
+    <div class="reveal"><div class="n">03 · SHIELDED</div><h3>Nothing to watch</h3><p>Both legs settle in STRK20 shielded balances. Identities and balances stay behind the shield; a viewing key lets you, or an auditor you choose, read your own fills and no one else's.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="kick">How a cross works</div>
+  <div class="flow">
+    <ol class="steps">
+      <li class="reveal"><b>Sign an intent</b><p>Pair, side, max size, worst price, expiry. A SNIP-12 typed message your Argent or Braavos account signs. No funds move.</p></li>
+      <li class="reveal"><b>Seal it</b><p>The browser encrypts the intent and signature to the matcher's public key and posts the envelope. Wire taps see ciphertext.</p></li>
+      <li class="reveal"><b>Cross at the mid</b><p>Every 60 seconds the matcher reads the Ekubo TWAP and crosses all eligible buys and sells at that one price. The lighter side fills in full, the heavier side pro-rata.</p></li>
+      <li class="reveal"><b>Settle on chain, verified</b><p>The contract re-checks every fill: both signatures via your account contract, limits, expiry, remaining size, and that the price sits within 50 bps of the oracle. Then it moves both legs inside STRK20. One bad fill reverts the batch.</p></li>
+    </ol>
+    <div class="diagram reveal">
+      <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#6c6880"/></marker></defs>
+        <g font-size="11" fill="#a9a5b8" letter-spacing="2">
+          <text x="20" y="34">TRADER</text><text x="206" y="34">MATCHER</text><text x="392" y="34">STARKNET</text>
+        </g>
+        <g stroke="#1b1a26"><line x1="56" y1="48" x2="56" y2="380"/><line x1="250" y1="48" x2="250" y2="380"/><line x1="440" y1="48" x2="440" y2="380"/></g>
+        <g stroke="#6c6880" stroke-width="1.2" marker-end="url(#a)" fill="none">
+          <path d="M60 90 H246"/><path d="M254 300 H436"/><path d="M436 350 H60" stroke-dasharray="3 4"/>
+        </g>
+        <g font-size="11" fill="#ece9f1"><text x="68" y="82">sealed{intent, sig}</text><text x="262" y="292">settle_batch(fills)</text><text x="150" y="342" fill="#a9a5b8">FillSettled (hashes only)</text></g>
+        <g font-size="10.5" fill="#6c6880"><text x="68" y="106">X25519 · AES-GCM</text></g>
+        <rect x="186" y="150" width="128" height="96" rx="3" fill="#0d0d13" stroke="#2a2838"/>
+        <g font-size="10.5" fill="#b89cff"><text x="198" y="172">batch t+60 s</text></g>
+        <g font-size="10.5" fill="#a9a5b8"><text x="198" y="192">mid ← Ekubo TWAP</text><text x="198" y="210">buys ≥ mid</text><text x="198" y="228">sells ≤ mid</text></g>
+        <rect x="372" y="150" width="136" height="118" rx="3" fill="#0d0d13" stroke="#2a2838"/>
+        <g font-size="10.5" fill="#ece9f1"><text x="384" y="172">NoirSettlement</text></g>
+        <g font-size="10.5" fill="#8fd3a6"><text x="384" y="194">✓ is_valid_signature</text><text x="384" y="212">✓ limits · expiry</text><text x="384" y="230">✓ |px−mid| ≤ 50 bps</text><text x="384" y="248">✓ no overfill</text></g>
+        <g font-size="10.5" fill="#b89cff"><text x="384" y="262">→ STRK20 legs</text></g>
+        <circle cx="56" cy="90" r="4" fill="#b89cff"/><circle cx="250" cy="90" r="4" fill="#6c6880"/><circle cx="250" cy="300" r="4" fill="#b89cff"/><circle cx="440" cy="300" r="4" fill="#6c6880"/>
+      </svg>
+    </div>
+  </div>
+</div></section>
+
+<section id="privacy" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="kick">What stays hidden, what gets proved</div>
+  <h2 class="reveal" style="margin-top:18px;max-width:18ch">Honest about the <em>v0 boundary.</em></h2>
+  <p class="lede reveal" style="margin-top:24px">Pre-trade, nothing leaks. Post-trade, the chain verifies everything and shields who traded. What v0 still exposes to a full node is the fill size inside settlement calldata; v1 moves settlement behind a client-side S-two proof so even that goes dark.</p>
+  <div class="tbl-wrap"><table class="reveal">
+    <tr><th>Fact</th><th>Before the cross</th><th>At settlement (v0)</th><th>v1 · proof-based</th></tr>
+    <tr><td>Order exists</td><td class="hid">hidden</td><td class="hid">hidden until filled</td><td class="hid">hidden</td></tr>
+    <tr><td>Side · size · limit</td><td class="hid">hidden (sealed)</td><td><span class="pub">size in calldata</span>, limit never revealed</td><td class="hid">hidden (proved, not shown)</td></tr>
+    <tr><td>Who traded</td><td class="hid">hidden</td><td class="hid">behind STRK20 shield</td><td class="hid">behind STRK20 shield</td></tr>
+    <tr><td>Price paid</td><td>—</td><td class="pub">= Ekubo mid, public by design</td><td class="pub">= Ekubo mid</td></tr>
+    <tr><td>Signatures valid</td><td>—</td><td class="chk">proved on chain</td><td class="chk">proved</td></tr>
+    <tr><td>No overfill · no self-cross · in band</td><td>—</td><td class="chk">proved on chain</td><td class="chk">proved</td></tr>
+    <tr><td>Your own fills</td><td>—</td><td class="chk">readable with your viewing key</td><td class="chk">readable with your viewing key</td></tr>
+  </table></div>
+</div></section>
+
+<section id="starknet"><div class="wrap">
+  <div class="kick">Why this only works on Starknet</div>
+  <h2 class="reveal" style="margin-top:18px;max-width:20ch">Built on the three things <em>Starknet shipped</em> this year.</h2>
+  <div class="grid2">
+    <div class="reveal"><div class="tag">STRK20 · privacy layer</div><h3>Shielded settlement, native</h3><p>STRK20 gives every ERC-20 a shielded mode with viewing keys. NoirStark settles both legs inside it, so a dark pool does not need its own mixer, its own notes or its own trust assumptions.</p></div>
+    <div class="reveal"><div class="tag">Account abstraction</div><h3>Any account, any signature</h3><p>Fills are verified by calling <span class="mono">is_valid_signature</span> on your own account contract. Argent, Braavos, multisigs, session keys, and Falcon-512 post-quantum accounts all work without a protocol change.</p></div>
+    <div class="reveal"><div class="tag">Ekubo · oracle extension</div><h3>A mid the chain can read</h3><p>The settlement contract reads the Ekubo TWAP itself and rejects any fill more than 50 bps away. The matcher cannot cheat on price even if it wanted to.</p></div>
+    <div class="reveal"><div class="tag">S-two · client-side proving</div><h3>The road to proof-based fills</h3><p>With S-two running in WASM, a trader can prove a fill is valid without publishing its size. That is v1: sizes leave calldata and the pool goes fully dark, settled on Starknet L1 when it ships.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="kick">Roadmap</div>
+  <div class="road">
+    <div class="now reveal"><div class="t">v0 · now</div><h3>Sealed book, verified settlement</h3><ul><li>Cairo contracts, SNIP-12 intents, 60 s midpoint batches</li><li>STRK/USDC · WBTC/USDC · ETH/USDC</li><li>Open-source matcher and SDK</li></ul></div>
+    <div class="reveal"><div class="t">v1 · Q1 2027</div><h3>Proof-based fills</h3><ul><li>S-two client-side proof of a valid fill</li><li>Sizes leave calldata</li><li>strkBTC pairs, Endur LSTs</li></ul></div>
+    <div class="reveal"><div class="t">v2 · post-quantum</div><h3>Starknet L1 settlement</h3><ul><li>Settle on the quantum-resistant L1</li><li>Falcon accounts by default</li><li>Threshold-decrypted matcher: no single operator sees the book</li></ul></div>
+  </div>
+</div></section>
+
+<div class="band"><div class="wrap">
+  <h2>Trade size on Starknet <em>without telling anyone.</em></h2>
+  <div class="cta" style="justify-content:center"><a class="btn" href="app/">Open the terminal</a><a class="btn ghost" href="https://github.com/noirstark/noirstark">Read the code</a></div>
+</div></div>
+
+<footer><div class="wrap">
+  <div><a href="docs/">Docs</a><a href="https://github.com/noirstark/noirstark">GitHub</a><a href="https://x.com/noirstark">X</a><a href="app/">Terminal</a>
+  <p class="disc">NoirStark is experimental, unaudited software. v0 contracts run with a single matcher operator; the operator can see sealed orders and can refuse to cross, but cannot move funds, change prices or settle a fill you did not sign. Nothing here is financial advice.</p></div>
+  <div class="mono" style="font-size:12px">© 2026 noirstark.xyz</div>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "network": "SN_MAIN",
+  "tokens": {
+    "STRK": {
+      "address": "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+      "decimals": 18
+    },
+    "USDC": {
+      "address": "0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8",
+      "decimals": 6
+    },
+    "WBTC": {
+      "address": "0x03fe2b97c1fd336e750087d68b9b867997fd64a2661ff3ca5a7c771641e8e7ac",
+      "decimals": 8
+    },
+    "ETH": {
+      "address": "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
+      "decimals": 18
+    }
+  },
+  "pairs": [
+    {
+      "symbol": "STRK/USDC",
+      "base": "STRK",
+      "quote": "USDC",
+      "demoPrice": "0.066",
+      "minFillBase": "100",
+      "refSizeBase": "1000"
+    },
+    {
+      "symbol": "WBTC/USDC",
+      "base": "WBTC",
+      "quote": "USDC",
+      "demoPrice": "46000",
+      "minFillBase": "0.001",
+      "refSizeBase": "0.01"
+    },
+    {
+      "symbol": "ETH/USDC",
+      "base": "ETH",
+      "quote": "USDC",
+      "demoPrice": "1440",
+      "minFillBase": "0.05",
+      "refSizeBase": "0.1"
+    }
+  ],
+  "note": "Shielded legs settle through the STRK20 facade of each token. strkBTC joins once its STRK20 address is final."
+}
