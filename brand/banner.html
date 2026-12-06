@@ -7,20 +7,32 @@
 *{box-sizing:border-box}body{margin:0;background:#050512;color:#EDEBF5;font-family:Manrope,sans-serif}
 .b{position:relative;width:1500px;height:500px;overflow:hidden;background:#050512}
 .glow{position:absolute;right:-200px;bottom:-420px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(30,30,128,.55) 0%,rgba(12,12,79,.25) 40%,rgba(5,5,18,0) 70%)}
-.lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);display:flex;align-items:center;gap:44px}
+.lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);display:flex;align-items:center;gap:44px}
 .mark{width:188px;height:188px;display:block}
 .word{font-size:150px;line-height:1;letter-spacing:-.055em;font-weight:200;white-space:nowrap}
 .word b{font-weight:800;color:#fff}
 .tag{margin-top:14px;font-family:"Spline Sans Mono",monospace;font-size:17px;letter-spacing:.34em;text-transform:uppercase;color:#EC796B}
-.url{position:absolute;right:56px;bottom:40px;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
+.tape{position:absolute;left:0;right:0;bottom:0;padding:16px 56px;border-top:1px solid rgba(237,235,245,.08);font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.06em;color:#4A4E7A;white-space:nowrap;overflow:hidden;display:flex;gap:16px}
+.tape em{font-style:normal;color:#8A8EB8}.tape i{color:#2E3160;margin:0 10px}
+.url{position:absolute;right:56px;top:40px;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
 </style></head>
 <body>
 <div class="b">
   <div class="glow"></div>
+  <canvas id="field" width="1200" height="1200" style="position:absolute;right:-260px;top:-130px;width:600px;height:600px;opacity:.5"></canvas>
+  <div class="tape"><span>21:04:12</span><em>FillSettled</em><span>STRK/USDC</span><span>buy 0x9a3f1c…</span><span>sell 0x41be07…</span><i>·</i><span>21:03:12</span><em>FillSettled</em><span>WBTC/USDC</span><span>buy 0x5c22d9…</span><span>sell 0xe07b31…</span><i>·</i><span>21:02:12</span><em>FillSettled</em><span>ETH/USDC</span><span>buy 0x77a0f4…</span><span>sell 0x2d9c58…</span></div>
   <div class="lock">
     <img class="mark" src="mark.png">
     <div><div class="word">noir<b>Stark</b></div><div class="tag">The dark pool on Starknet</div></div>
   </div>
   <div class="url">noirstark.xyz</div>
 </div>
+<script>
+const cv=document.getElementById('field'),ctx=cv.getContext('2d');ctx.scale(2,2);
+const W=600,H=600,R=250,cx=W/2,cy=H/2,N=1800,pts=[];const phi=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=phi*i;pts.push([Math.cos(t)*r,y,Math.sin(t)*r]);}
+const ay=.6,ax=.35,cy1=Math.cos(ay),sy1=Math.sin(ay),cx1=Math.cos(ax),sx1=Math.sin(ax);
+for(const p of pts){let x=p[0]*cy1-p[2]*sy1,z=p[0]*sy1+p[2]*cy1,y=p[1];const y2=y*cx1-z*sx1;z=y*sx1+z*cx1;y=y2;if(z<0)continue;
+ const near=z;const a=.15+near*.55,s=.9+near*1.4;ctx.fillStyle=`rgba(110,110,210,${a.toFixed(3)})`;ctx.fillRect(cx+x*R-s/2,cy+y*R-s/2,s,s);}
+</script>
 </body></html>
