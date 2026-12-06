@@ -266,6 +266,8 @@ footer nav a:hover{color:var(--tint)}
   requestAnimationFrame(() => document.body.classList.add('in'));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // safety net: never leave content hidden (zero-height viewports, screenshot tools)
+  setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in')), 2500);
 
   /* ---- the pool: orders you cannot read, a rim where the mid is read ---- */
   const cv = document.getElementById('pool'), ctx = cv.getContext('2d');
