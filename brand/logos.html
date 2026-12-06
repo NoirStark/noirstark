@@ -30,20 +30,42 @@
 <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><rect x="62" y="60" width="34" height="136" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/><rect x="160" y="60" width="34" height="136" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/><path d="M 96 62 A 124 124 0 0 1 160 194 A 84 84 0 0 0 96 62 Z" fill="#EC796B"/></svg>
 <!-- 6 · a seal about to close -->
 <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><circle cx="128" cy="128" r="74" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/><circle cx="128" cy="128" r="102" fill="none" stroke="#EC796B" stroke-width="6" stroke-linecap="round" pathLength="1" style="stroke-dasharray:.9 1;stroke-dashoffset:-.17" transform="rotate(0 128 128)"/></svg>
+<!-- 7 · 01-A: thin crescent, depth on the disc -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="d1" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#2A2A9A"/><stop offset="1" stop-color="#171770"/></radialGradient></defs><rect width="256" height="256" fill="#050512"/><circle cx="136" cy="136" r="90" fill="#EC796B"/><circle cx="126" cy="124" r="90" fill="url(#d1)" stroke="rgba(237,235,245,.4)" stroke-width="1.5"/></svg>
+<!-- 8 · 01-B: the crescent is a ring, not a body -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><circle cx="128" cy="128" r="88" fill="#1E1E80" stroke="rgba(237,235,245,.4)" stroke-width="1.5"/><circle cx="128" cy="128" r="100" fill="none" stroke="#EC796B" stroke-width="5" stroke-linecap="round" pathLength="1" style="stroke-dasharray:.42 1;stroke-dashoffset:-.02"/></svg>
+<!-- 9 · 01-C: Starknet gradient crescent, coral to pink -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EC796B"/><stop offset="1" stop-color="#E175B1"/></linearGradient></defs><rect width="256" height="256" fill="#050512"/><circle cx="142" cy="140" r="90" fill="url(#sg)"/><circle cx="122" cy="122" r="90" fill="#1E1E80" stroke="rgba(237,235,245,.4)" stroke-width="1.5"/></svg>
+<!-- 10 · 04-A: denser points on a faint body -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><circle cx="128" cy="128" r="96" fill="#12125A"/><g id="dots2"></g><path d="M 128 32 A 96 96 0 0 1 128 224" fill="none" stroke="#EC796B" stroke-width="3.5" stroke-linecap="round" pathLength="1" style="stroke-dasharray:.62 1;stroke-dashoffset:-.19"/></svg>
+<!-- 11 · 04-B: the lit side turns coral, arc at the lower right -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><g id="dots3"></g><path d="M 60 196 A 96 96 0 0 0 224 128" fill="none" stroke="#EC796B" stroke-width="3.5" stroke-linecap="round"/></svg>
+<!-- 12 · 04-C: points inside the disc, both marks in one -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" fill="#050512"/><circle cx="140" cy="142" r="90" fill="#EC796B"/><circle cx="124" cy="122" r="90" fill="#1E1E80" stroke="rgba(237,235,245,.4)" stroke-width="1.5"/><g id="dots4"></g></svg>
 </template>
 <div id="root"></div>
 <script>
-const names=['the pool, lit at the rim','one visible point','eclipse','sphere of hidden points','N monogram, crescent diagonal','a seal about to close'];
+const names=['the pool, lit at the rim','one visible point','eclipse','sphere of hidden points','N monogram, crescent diagonal','a seal about to close','01-A · thin crescent, depth','01-B · crescent as a ring','01-C · Starknet gradient','04-A · denser, with a body','04-B · lit side in coral','04-C · points inside the disc'];
 const t=document.getElementById('marks').content;
 const svgs=[...t.querySelectorAll('svg')].map(s=>s.cloneNode(true));
 // fill the dot sphere
 {const g=svgs[3].querySelector('#dots');const R=96,cx=128,cy=128,step=9;let out='';
  for(let y=-R;y<=R;y+=step)for(let x=-R;x<=R;x+=step){const d=Math.hypot(x,y)/R;if(d>1)continue;const z=Math.sqrt(1-d*d);const a=(.12+z*.8).toFixed(2);const r=(1.2+z*1.6).toFixed(2);out+=`<circle cx="${cx+x}" cy="${cy+y}" r="${r}" fill="rgba(237,235,245,${a})"/>`;}
  g.innerHTML=out;}
-const q=new URLSearchParams(location.search).get('logo');
+function dots(g,opts){const {R=96,cx=128,cy=128,step=9,lightX=0,coral=false,clipR=null,ccx=124,ccy=122}=opts;let out='';
+ for(let y=-R;y<=R;y+=step)for(let x=-R;x<=R;x+=step){const d=Math.hypot(x,y)/R;if(d>1)continue;const z=Math.sqrt(1-d*d);
+  if(clipR&&Math.hypot(cx+x-ccx,cy+y-ccy)>clipR)continue;
+  const a=(.12+z*.8).toFixed(2);const r=(1.2+z*1.6).toFixed(2);
+  const lit=coral&&(x*0.8+y*0.5)/R>0.45;const col=lit?`rgba(236,121,107,${Math.min(1,z+.35).toFixed(2)})`:`rgba(237,235,245,${a})`;
+  out+=`<circle cx="${cx+x}" cy="${cy+y}" r="${r}" fill="${col}"/>`;}
+ g.innerHTML=out;}
+dots(svgs[9].querySelector('#dots2'),{step:7});
+dots(svgs[10].querySelector('#dots3'),{step:9,coral:true});
+dots(svgs[11].querySelector('#dots4'),{step:9,cx:124,cy:122,R:78});
+const sp=new URLSearchParams(location.search);const q=sp.get('logo');const set=sp.get('set');
 const root=document.getElementById('root');
 if(q){root.className='single';root.appendChild(svgs[Number(q)-1]);}
-else{root.className='sheet';root.innerHTML=`<div class="hdr"><span class="w">noir<b>Stark</b></span><span class="s">six marks · navy #1E1E80 · coral #EC796B · on #050512</span></div>`;
- svgs.forEach((s,i)=>{const d=document.createElement('div');d.className='tile';d.appendChild(s);const l=document.createElement('div');l.className='l';l.innerHTML=`<b>0${i+1}</b>${names[i]}`;d.appendChild(l);root.appendChild(d);});}
+else{root.className='sheet';root.innerHTML=`<div class="hdr"><span class="w">noir<b>Stark</b></span><span class="s">${set==='2'?'three versions of 01 and three of 04':'six marks'} · navy #1E1E80 · coral #EC796B · on #050512</span></div>`;
+ svgs.forEach((s,i)=>{if(set==='2'?i<6:i>=6)return;const d=document.createElement('div');d.className='tile';d.appendChild(s);const l=document.createElement('div');l.className='l';l.innerHTML=`<b>0${i+1}</b>${names[i]}`;d.appendChild(l);root.appendChild(d);});}
 </script>
 </body></html>

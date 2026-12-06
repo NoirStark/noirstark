@@ -18,7 +18,10 @@ canvas{position:absolute;right:-120px;top:-170px;width:840px;height:840px}
 <body>
 <div class="b">
   <canvas id="pool" width="1680" height="1680"></canvas>
-  <svg class="mark" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><circle cx="140" cy="142" r="90" fill="#EC796B"/><circle cx="124" cy="122" r="90" fill="#1E1E80" stroke="rgba(237,235,245,.38)" stroke-width="1.5"/></svg>
+  <div id="markSlot"></div>
+  <template id="m1"><svg class="mark" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="d1" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#2A2A9A"/><stop offset="1" stop-color="#171770"/></radialGradient></defs><circle cx="136" cy="136" r="90" fill="#EC796B"/><circle cx="126" cy="124" r="90" fill="url(#d1)" stroke="rgba(237,235,245,.4)" stroke-width="1.5"/></svg></template>
+  <template id="m2"><svg class="mark" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EC796B"/><stop offset="1" stop-color="#E175B1"/></linearGradient></defs><circle cx="142" cy="140" r="90" fill="url(#sg)"/><circle cx="122" cy="122" r="90" fill="#1E1E80" stroke="rgba(237,235,245,.4)" stroke-width="1.5"/></svg></template>
+  <template id="m3"><svg class="mark" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><g id="bd"></g><path d="M 60 196 A 96 96 0 0 0 224 128" fill="none" stroke="#EC796B" stroke-width="3.5" stroke-linecap="round"/></svg></template>
   <div class="word">noir<b>Stark</b></div>
   <div class="tag">The dark pool on Starknet</div>
   <div class="sub">Sealed intents · one price · shielded settlement.</div>
@@ -26,6 +29,8 @@ canvas{position:absolute;right:-120px;top:-170px;width:840px;height:840px}
   <div class="url">noirstark.xyz</div>
 </div>
 <script>
+{const m=new URLSearchParams(location.search).get('mark')||'1';const t=document.getElementById('m'+m).content.cloneNode(true);document.getElementById('markSlot').replaceWith(t);
+ const g=document.getElementById('bd');if(g){const R=96,cx=128,cy=128,step=9;let out='';for(let y=-R;y<=R;y+=step)for(let x=-R;x<=R;x+=step){const d=Math.hypot(x,y)/R;if(d>1)continue;const z=Math.sqrt(1-d*d);const lit=(x*0.8+y*0.5)/R>0.45;const col=lit?`rgba(236,121,107,${Math.min(1,z+.35).toFixed(2)})`:`rgba(237,235,245,${(.12+z*.8).toFixed(2)})`;out+=`<circle cx="${cx+x}" cy="${cy+y}" r="${(1.2+z*1.6).toFixed(2)}" fill="${col}"/>`;}g.innerHTML=out;}}
 const cv=document.getElementById('pool'),ctx=cv.getContext('2d');ctx.scale(2,2);
 const W=840,H=840,R=300,cx=W/2,cy=H/2,N=2600,pts=[];const phi=Math.PI*(3-Math.sqrt(5));
 for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=phi*i;pts.push([Math.cos(t)*r,y,Math.sin(t)*r]);}
