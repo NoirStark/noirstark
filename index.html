@@ -60,7 +60,7 @@ p{margin:0}
 
 /* hero */
 .hero{position:relative;min-height:min(100vh,920px);display:grid;grid-template-columns:minmax(0,1fr);align-items:end;padding:150px 0 0;overflow:hidden;border-bottom:1px solid var(--line)}
-#pool{position:absolute;right:-6vw;top:50%;transform:translateY(-54%);width:min(62vw,860px);height:min(62vw,860px);z-index:1;display:block}
+#pool{position:absolute;right:-7vw;top:46%;transform:translateY(-54%);width:min(58vw,800px);height:min(58vw,800px);z-index:1;display:block}
 .hero .wrap{position:relative;z-index:2;padding-bottom:0}
 .lock{font-weight:200;font-size:clamp(70px,15.5vw,236px);line-height:.88;letter-spacing:-.055em;margin:26px 0 0 -.04em;color:var(--ink);white-space:nowrap}
 .lock b{font-weight:800;color:#fff}
@@ -269,7 +269,8 @@ footer nav a:hover{color:var(--tint)}
   // safety net: never leave content hidden (zero-height viewports, screenshot tools)
   setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in')), 2500);
 
-  /* ---- the pool: orders you cannot read, a rim where the mid is read ---- */
+  /* ---- hero figure: 'logo' = interactive halftone sphere (the mark), 'sphere' = the point pool ---- */
+  const FIGURE = 'logo';
   const cv = document.getElementById('pool'), ctx = cv.getContext('2d');
   const N = 2300, pts = [];
   const phi = Math.PI * (3 - Math.sqrt(5));
@@ -281,7 +282,36 @@ footer nav a:hover{color:var(--tint)}
   const light = { x: .62, y: .5, z: .6 }; const ll = Math.hypot(light.x, light.y, light.z); light.x /= ll; light.y /= ll; light.z /= ll;
   let pulse = -1, lastPulse = performance.now(), pairs = [];
   const PERIOD = 8000;
+  let lx = -0.45, ly = -0.5, tx = -0.45, ty = -0.5, hover = false;
+  cv.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); const R = Math.min(b.width, b.height) * .40; tx = (e.clientX - (b.left + b.width / 2)) / R; ty = (e.clientY - (b.top + b.height / 2)) / R; hover = true; }, { passive: true });
+  cv.addEventListener('pointerleave', () => { hover = false; tx = -0.45; ty = -0.5; });
+  function frameLogo(now) {
+    const t = now / 1000, R = Math.min(W, H) * .37, cx = W / 2, cy = H / 2;
+    ctx.clearRect(0, 0, W, H);
+    if (!reduce) { lx += (tx - lx) * .06; ly += (ty - ly) * .06; }
+    const breathe = reduce ? 0 : Math.sin(t * .8) * .06;
+    let Lx = lx, Ly = ly, Lz = .78 + breathe; const ll = Math.hypot(Lx, Ly, Lz); Lx /= ll; Ly /= ll; Lz /= ll;
+    if (!reduce && now - lastPulse > PERIOD) { lastPulse = now; pulse = now; printRow(); }
+    const pp = pulse < 0 ? 1 : Math.min(1, (now - pulse) / 1400);
+    const step = R / 23;
+    for (let gy = -R; gy <= R; gy += step) for (let gx = -R; gx <= R; gx += step) {
+      const d = Math.hypot(gx, gy) / R; if (d > 1) continue;
+      const nz = Math.sqrt(1 - d * d), nx = gx / R, ny = gy / R;
+      const l = Math.max(0, nx * Lx + ny * Ly + nz * Lz);
+      let r = step * (0.07 + 0.40 * Math.pow(l, 2.1));
+      // colour: deep indigo in shadow → bright indigo in the light
+      let c = 40 + l * 70, b = 140 + l * 100, a = .45 + l * .55;
+      let fill = `rgba(${c | 0},${c | 0},${b | 0},${a.toFixed(2)})`;
+      if (pp < 1) { // batch pulse: a band sweeps from the lower-right rim to the centre
+        const rr = (nx * .7 + ny * .7 + 1) / 2; const band = 1 - pp; if (Math.abs(rr - band) < .06) { fill = '#EC796B'; r += step * .12; }
+      }
+      if (r < .4) continue;
+      ctx.beginPath(); ctx.arc(cx + gx, cy + gy, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(frameLogo);
+  }
   function frame(now) {
+    if (FIGURE === 'logo') return frameLogo(now);
     const t = now / 1000, R = Math.min(W, H) * .36, cx = W / 2, cy = H / 2;
     const ay = (reduce ? 0 : t * .08) + mx * .6, ax = .35 + my * .4;
     const cy1 = Math.cos(ay), sy1 = Math.sin(ay), cx1 = Math.cos(ax), sx1 = Math.sin(ax);
