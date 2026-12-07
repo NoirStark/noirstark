@@ -327,7 +327,7 @@ function seedCounterparties(p, mine) {
     const limit = side === 0 ? state.mid + state.mid / 200n : state.mid - state.mid / 200n;
     const id = crypto.randomUUID();
     state.demoBook.set(id, { id, receivedAt: Date.now() - i * 1000, pair: mine.pair, signature: ['0x0', '0x0'], remaining: size, fills: [],
-      intent: { trader: '0x' + randomFelt().slice(2).padStart(20, 'c'), pair: mine.pair, side, maxSize: size.toString(), limitPxX128: limit.toString(), expiry: mine.expiry, nonce: randomFelt() } });
+      intent: { trader: '0x' + randomFelt().slice(2).padStart(20, 'c'), pair: mine.pair, side, maxSize: size.toString(), limitPxX128: limit.toString(), expiry: mine.expiry, nonce: randomFelt(), key: mine.key ? randomFelt() : undefined } });
   }
 }
 
@@ -349,7 +349,12 @@ async function tick() {
     for (const f of r.fills) for (const m of state.mine) if (m.id === f.buyId || m.id === f.sellId) { m.remaining -= f.size; m.fills.push({ batchId, size: f.size, price: f.priceX128 }); }
     state.tape.unshift({ ts: Date.now(), pair: p.symbol, fills: r.fills.length, price: x128ToPrice(r.priceX128, p.base.decimals, p.quote.decimals, 4), mode: 'demo' });
     state.demoBatches++;
-    $('#calldata').textContent = encodeSettleBatch(batchId, r.fills).join(' ');
+    try {
+      const sealed = r.fills[0]?.buy?.key !== undefined;
+      $('#calldata').textContent = sealed
+        ? ['0x' + BigInt(batchId).toString(16), '0x' + r.fills.length.toString(16), ...r.fills.flatMap((f) => [...encodeIntent8(f.buy), ...encodeIntent8(f.sell), ...u256(f.size), ...u256(f.priceX128)])].join(' ')
+        : encodeSettleBatch(batchId, r.fills).join(' ');
+    } catch (e) { $('#calldata').textContent = '—'; }
     toast(`Batch crossed · ${r.fills.length} fills at ${state.tape[0].price}`);
   }
   render();
