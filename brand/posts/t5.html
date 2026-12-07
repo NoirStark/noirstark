@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:44px}
+.chip{border:1px solid rgba(237,235,245,.16);background:#090924;padding:26px 28px}
+.chip .k{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
+.chip .t{font-size:26px;font-weight:700;color:#fff;margin-top:8px}
+.chip p{margin:8px 0 0;font-size:16px;color:#A9ACC9;line-height:1.45}
+.check{margin-top:28px;border:1px solid #EC796B;background:#0b0b2a;padding:26px 30px;font-family:"Spline Sans Mono",monospace;font-size:21px;color:#EDEBF5;display:flex;justify-content:space-between;align-items:center}
+.check span{color:#EC796B}
+.check small{font-family:Manrope,sans-serif;font-size:16px;color:#A9ACC9}
+</style></head><body><div class="b">
+  <div class="eyebrow">Account abstraction · post-quantum ready</div>
+  <div class="h">The contract never checks a signature. <b>It asks your account.</b></div>
+  <div class="row">
+    <div class="chip"><div class="k">today</div><div class="t">Argent · Braavos</div><p>STARK-curve signatures, session keys, multisigs. Works now.</p></div>
+    <div class="chip"><div class="k">today</div><div class="t">Falcon-512 accounts</div><p>Lattice-based, NIST post-quantum. Same contract, same check, no change.</p></div>
+    <div class="chip"><div class="k">tomorrow</div><div class="t">Starknet L1 accounts</div><p>Hash-based signatures on the quantum-resistant L1. Your account swaps its scheme in place.</p></div>
+  </div>
+  <div class="check"><div>assert(<span>account</span>.is_valid_signature(hash, sig) == 'VALID')</div><small>one line, every wallet, every era</small></div>
+  <div class="foot"><span>Why it only works on Starknet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div>
+</div></body></html>

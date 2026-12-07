@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+svg{display:block;width:100%;height:440px;margin-top:30px}
+</style></head><body><div class="b">
+  <div class="eyebrow">The midpoint cross</div>
+  <div class="h">No order book. <b>One price</b> for everyone in the batch.</div>
+  <svg viewBox="0 0 1360 440" font-family="Spline Sans Mono, monospace">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6F73A0"/></marker></defs>
+    <!-- mid line -->
+    <line x1="60" y1="220" x2="1300" y2="220" stroke="#EC796B" stroke-width="2"/>
+    <text x="1300" y="206" text-anchor="end" fill="#EC796B" font-size="15" letter-spacing="3">MID · 0.0533 USDC · PRAGMA</text>
+    <!-- buys (above, limit >= mid) -->
+    <g fill="#5A5AD8">
+      <rect x="120" y="110" width="140" height="110" opacity=".9"/><rect x="290" y="150" width="90" height="70" opacity=".9"/><rect x="410" y="70" width="210" height="150" opacity=".9"/>
+    </g>
+    <g fill="#EDEBF5" font-size="14"><text x="120" y="96">buy 12,000 · ≤ 0.0540</text><text x="290" y="136">buy 6,000 · ≤ 0.0535</text><text x="410" y="56">buy 25,000 · ≤ 0.0560</text></g>
+    <!-- sells (below, limit <= mid) -->
+    <g fill="#2A2A96">
+      <rect x="740" y="222" width="180" height="120" opacity=".95"/><rect x="950" y="222" width="110" height="70" opacity=".95"/>
+    </g>
+    <g fill="#A9ACC9" font-size="14"><text x="740" y="366">sell 28,000 · ≥ 0.0525</text><text x="950" y="316">sell 15,000 · ≥ 0.0530</text></g>
+    <!-- rejected -->
+    <rect x="1110" y="222" width="90" height="50" fill="none" stroke="#3a3a66" stroke-dasharray="4 4"/><text x="1110" y="350" fill="#6F73A0" font-size="14">sell 9,000 · ≥ 0.0545</text><text x="1110" y="370" fill="#6F73A0" font-size="14">above mid · not eligible</text>
+    <!-- totals -->
+    <g font-size="15" fill="#EDEBF5"><text x="60" y="412">demand 43,000</text><text x="300" y="412">supply 43,000</text><text x="540" y="412" fill="#EC796B">matched 43,000 · lighter side in full, heavier side pro-rata</text></g>
+  </svg>
+  <div class="foot"><span>matcher/lib/auction.js · exact pro-rata, no rounding dust · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div>
+</div></body></html>

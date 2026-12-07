@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
+.col h3{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.28em;text-transform:uppercase;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid rgba(237,235,245,.18)}
+.ok h3{color:#8fd3a6}.no h3{color:#EC796B}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(237,235,245,.08);font-size:21px;line-height:1.4;color:#EDEBF5}
+li i{font-style:normal;flex:none;width:26px;text-align:center;font-weight:700}
+.ok li i{color:#8fd3a6}.no li i{color:#EC796B}
+li span{color:#A9ACC9;font-size:17px;display:block}
+</style></head><body><div class="b">
+  <div class="eyebrow">Trust model</div>
+  <div class="h">What the matcher <b>can</b> and <b>cannot</b> do.</div>
+  <div class="cols">
+    <div class="col ok"><h3>Can</h3><ul>
+      <li><i>✓</i><div>See opened intents, in RAM<span>that is its job: cross them at the mid</span></div></li>
+      <li><i>✓</i><div>Refuse to cross<span>censorship is the one power it has; intents expire, nothing gets stuck</span></div></li>
+      <li><i>✓</i><div>Propose fills to the contract<span>every fill still has to pass every check</span></div></li>
+    </ul></div>
+    <div class="col no"><h3>Cannot</h3><ul>
+      <li><i>✗</i><div>Move your funds<span>legs move only for a fill both sides signed</span></div></li>
+      <li><i>✗</i><div>Set a price<span>the contract reads the oracle itself, 50 bps band</span></div></li>
+      <li><i>✗</i><div>Fabricate or overfill a fill<span>signatures, limits and remaining size are checked on chain</span></div></li>
+      <li><i>✗</i><div>Replay a batch<span>batch ids are single-use</span></div></li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>NoirSettlement · Starknet mainnet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div>
+</div></body></html>

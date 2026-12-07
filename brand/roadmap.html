@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;src:url(../fonts/spline-sans-mono-var.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;background:#050512;color:#EDEBF5;font-family:Manrope,sans-serif}
+.b{position:relative;width:1600px;height:900px;overflow:hidden;background:#050512;padding:96px 120px 90px;display:flex;flex-direction:column}
+.eyebrow{font-family:"Spline Sans Mono",monospace;font-size:16px;letter-spacing:.34em;text-transform:uppercase;color:#EC796B;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:34px;height:1px;background:#EC796B}
+.h{font-size:64px;line-height:1.02;letter-spacing:-.05em;font-weight:200;margin:22px 0 0 -.03em}
+.h b{font-weight:800;color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px;flex:1}
+.col{border-top:1px solid rgba(237,235,245,.18);padding-top:26px;position:relative}
+.col.now{border-top-color:#EC796B}
+.t{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0}
+.now .t{color:#EC796B}
+.col h3{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:10px 0 0;color:#fff}
+.col p{margin:14px 0 0;font-size:18px;line-height:1.5;color:#A9ACC9}
+.col p b{color:#EDEBF5;font-weight:600}
+svg{display:block;width:300px;height:300px;margin:20px auto 0}
+.foot{display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0;margin-top:10px}
+.foot b{color:#EDEBF5;font-weight:500}
+</style></head><body><div class="b">
+  <div class="eyebrow">Roadmap</div>
+  <div class="h">Darker <b>by version.</b></div>
+  <div class="cols">
+    <div class="col now"><div class="t">v0 · live on mainnet</div><h3>Sealed book</h3><svg id="s0" viewBox="0 0 256 256"></svg><p>Orders sealed before the trade. Cross at one price. <b>Settlement public</b> in ERC-20, verified by the contract.</p></div>
+    <div class="col"><div class="t">v1 · Q1 2027</div><h3>Proof-based fills</h3><svg id="s1" viewBox="0 0 256 256"></svg><p>A client-side S-two proof shows a fill is valid. <b>Sizes leave calldata.</b> Shielded settlement through STRK20.</p></div>
+    <div class="col"><div class="t">v2 · post-quantum</div><h3>No one sees the book</h3><svg id="s2" viewBox="0 0 256 256"></svg><p>Threshold-decrypted matcher, no single operator. Settlement on <b>Starknet L1</b>. Falcon accounts by default.</p></div>
+  </div>
+  <div class="foot"><span>Live on Starknet mainnet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div>
+<script>
+// three halftone spheres, each darker: fewer visible points, the rest fade to the background
+function sphere(id, visible){const g=document.getElementById(id);const R=100,cx=128,cy=128,step=10;let out='';const bayer=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];let i=0;
+ for(let y=-R;y<=R;y+=step,i++){let j=0;for(let x=-R;x<=R;x+=step,j++){const d=Math.hypot(x,y)/R;if(d>1)continue;const z=Math.sqrt(1-d*d);
+  const lit=Math.max(0,(-x*0.5-y*0.6)/R+0.55);const th=bayer[i%4][j%4]/16;const on=th<visible;
+  const r=on?(0.9+lit*3.6):(0.6+lit*1.2);const col=on?`rgb(${Math.round(60+lit*60)},${Math.round(60+lit*60)},${Math.round(170+lit*70)})`:'rgba(60,60,150,0.22)';
+  out+=`<circle cx="${cx+x}" cy="${cy+y}" r="${r.toFixed(2)}" fill="${col}"/>`;}}
+ g.innerHTML=out;}
+sphere('s0',1.0);sphere('s1',0.5);sphere('s2',0.12);
+</script>
+</div></body></html>

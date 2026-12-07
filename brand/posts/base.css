@@ -1,0 +1,14 @@
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../../fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;src:url(../../fonts/spline-sans-mono-var.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;background:#050512;color:#EDEBF5;font-family:Manrope,sans-serif}
+.b{position:relative;width:1600px;height:900px;overflow:hidden;background:#050512;padding:96px 120px 90px;display:flex;flex-direction:column}
+.eyebrow{font-family:"Spline Sans Mono",monospace;font-size:16px;letter-spacing:.34em;text-transform:uppercase;color:#EC796B;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:34px;height:1px;background:#EC796B}
+.h{font-size:64px;line-height:1.02;letter-spacing:-.05em;font-weight:200;margin:22px 0 0 -.03em}
+.h b{font-weight:800;color:#fff}
+.mono{font-family:"Spline Sans Mono",monospace}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0;padding-top:26px;border-top:1px solid rgba(237,235,245,.12)}
+.foot b{color:#EDEBF5;font-weight:500}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.mark{width:130px;height:130px}
+.coral{color:#EC796B}.ink2{color:#A9ACC9}.mute{color:#6F73A0}

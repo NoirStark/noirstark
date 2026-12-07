@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.flow{display:grid;grid-template-columns:1fr 60px 1.3fr 60px 1fr;align-items:center;gap:0;margin-top:48px}
+.box{border:1px solid rgba(237,235,245,.16);padding:26px 28px;background:#090924}
+.box .k{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#EC796B;margin-bottom:10px}
+.box .t{font-size:22px;font-weight:600;color:#fff}
+.box p{margin:8px 0 0;font-size:16px;line-height:1.45;color:#A9ACC9}
+.arrow{text-align:center;color:#6F73A0;font-size:28px}
+.env{border:1px solid #EC796B;padding:22px 26px;background:#0b0b2a}
+.env .k{color:#EC796B}
+.ct{font-family:"Spline Sans Mono",monospace;font-size:12.5px;line-height:1.55;color:#8A8EB8;word-break:break-all;margin-top:10px}
+.ct b{color:#EDEBF5;font-weight:500}
+</style></head><body><div class="b">
+  <div class="eyebrow">How sealing works</div>
+  <div class="h">Your order leaves the browser <b>as ciphertext.</b></div>
+  <div class="flow">
+    <div class="box"><div class="k">01 · your browser</div><div class="t">Intent</div><p>pair · side · max size · worst price · expiry. Signed by your wallet. Never posted anywhere in clear.</p></div>
+    <div class="arrow">→</div>
+    <div class="env"><div class="k">02 · the envelope</div><div class="t">X25519 + AES-256-GCM</div><div class="ct">{ v:1, epk:"<b>+pW+CO9y9mIgJJwp/YX57pJO30…</b>", iv:"<b>F9hin8WA0yzWavi7</b>", ct:"<b>HPro5hvT2tRSX3c8xsrEzm1PQHVFuV…</b>" }</div><p>An ephemeral key per order. A wiretap, an RPC log or a mempool watcher sees exactly this.</p></div>
+    <div class="arrow">→</div>
+    <div class="box"><div class="k">03 · the matcher</div><div class="t">Opened in RAM</div><p>Decrypted only to be crossed at the mid. Never written to disk. Never on chain until it fills.</p></div>
+  </div>
+  <div class="foot"><span>sdk/seal.js · open source · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div>
+</div></body></html>

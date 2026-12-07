@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+svg{display:block;width:100%;height:430px;margin-top:34px}
+</style></head><body><div class="b">
+  <div class="eyebrow">The shielded path · proven on Sepolia</div>
+  <div class="h">Four moves through the <b>STRK20 pool.</b> You never appear on chain.</div>
+  <svg viewBox="0 0 1360 430" font-family="Spline Sans Mono, monospace">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6F73A0"/></marker></defs>
+    <!-- pool -->
+    <rect x="530" y="150" width="300" height="130" rx="4" fill="#0b0b2a" stroke="#EC796B"/>
+    <text x="680" y="200" text-anchor="middle" fill="#EC796B" font-size="15" letter-spacing="3">STRK20 PRIVACY POOL</text>
+    <text x="680" y="232" text-anchor="middle" fill="#A9ACC9" font-size="13">withdraws to the helper · calls privacy_invoke · credits open notes</text>
+    <!-- trader -->
+    <rect x="60" y="150" width="260" height="130" rx="4" fill="#090924" stroke="rgba(237,235,245,.2)"/>
+    <text x="190" y="200" text-anchor="middle" fill="#EDEBF5" font-size="16">you · shielded notes</text>
+    <text x="190" y="228" text-anchor="middle" fill="#6F73A0" font-size="13">identity never on chain</text>
+    <!-- helper -->
+    <rect x="1040" y="150" width="260" height="130" rx="4" fill="#090924" stroke="rgba(237,235,245,.2)"/>
+    <text x="1170" y="200" text-anchor="middle" fill="#EDEBF5" font-size="16">NoirAnonymizer</text>
+    <text x="1170" y="228" text-anchor="middle" fill="#6F73A0" font-size="13">escrow by commitment</text>
+    <!-- arrows -->
+    <g stroke="#6F73A0" stroke-width="1.4" fill="none" marker-end="url(#a)">
+      <path d="M320 185 H526"/><path d="M830 185 H1036"/><path d="M1040 245 H834"/><path d="M530 245 H324"/>
+    </g>
+    <g font-size="13" fill="#EDEBF5"><text x="340" y="176">1 · Deposit: a commitment, an amount</text><text x="850" y="176">pool → helper · no address</text><text x="860" y="270" fill="#A9ACC9">3 · Claim with your secret</text><text x="350" y="270" fill="#A9ACC9">fills land in fresh private notes</text></g>
+    <!-- settle -->
+    <rect x="1040" y="330" width="260" height="70" rx="4" fill="none" stroke="#EC796B" stroke-dasharray="4 4"/>
+    <text x="1170" y="360" text-anchor="middle" fill="#EC796B" font-size="13" letter-spacing="2">2 · SETTLE_BATCH</text>
+    <text x="1170" y="384" text-anchor="middle" fill="#A9ACC9" font-size="12">operator · verified by the contract</text>
+    <path d="M1170 330 V282" stroke="#6F73A0" stroke-width="1.4" marker-end="url(#a)" fill="none"/>
+    <text x="60" y="380" fill="#6F73A0" font-size="13">4 · Refund after expiry: the unspent escrow comes back the same way.</text>
+  </svg>
+  <div class="foot"><span>Sepolia · settle tx 0xf1ea920d… · mainnet when pool access lands · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div>
+</div></body></html>
