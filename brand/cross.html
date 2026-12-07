@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;src:url(../fonts/spline-sans-mono-var.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;background:#050512;color:#EDEBF5;font-family:Manrope,sans-serif}
+.b{position:relative;width:1600px;height:900px;overflow:hidden;background:#050512;padding:96px 120px 90px;display:flex;flex-direction:column}
+.glow{position:absolute;left:-300px;bottom:-420px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(30,30,128,.4) 0%,rgba(12,12,79,.14) 45%,rgba(5,5,18,0) 68%)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;position:relative}
+.eyebrow{font-family:"Spline Sans Mono",monospace;font-size:16px;letter-spacing:.34em;text-transform:uppercase;color:#EC796B;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:34px;height:1px;background:#EC796B}
+.h{font-size:78px;line-height:1.02;letter-spacing:-.05em;font-weight:200;margin:22px 0 0 -.03em}
+.h b{font-weight:800;color:#fff}
+.mark{width:150px;height:150px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:rgba(237,235,245,.2)}
+.tl>div{padding:0 36px 0 0;position:relative}
+.tl>div::before{content:"";position:absolute;left:0;top:2px;width:11px;height:11px;border-radius:50%;background:#050512;border:1.5px solid #EC796B}
+.tl>div:last-child::before{background:#EC796B;box-shadow:0 0 14px #EC796B}
+.t{font-family:"Spline Sans Mono",monospace;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:#EC796B;margin:34px 0 14px}
+.tl h3{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:0 0 12px;color:#fff}
+.tl p{margin:0;font-size:20px;line-height:1.45;color:#A9ACC9}
+.who{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0;margin-top:18px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
+.foot b{color:#EDEBF5;font-weight:500}
+</style></head><body><div class="b">
+  <div class="glow"></div>
+  <div class="top"><div><div class="eyebrow">How a cross works</div><div class="h">Sixty seconds, four moves,<br><b>one price.</b></div></div><img class="mark" src="mark.png"></div>
+  <div class="tl">
+    <div><div class="t">t + 0 s</div><h3>Sign an intent</h3><p>Pair, side, max size, worst price, expiry. Your wallet signs it. No funds move.</p><div class="who">you</div></div>
+    <div><div class="t">t + 0 s</div><h3>Seal it</h3><p>Encrypted in your browser to the matcher's key. A wiretap sees ciphertext.</p><div class="who">your browser</div></div>
+    <div><div class="t">t + 60 s</div><h3>Cross at the mid</h3><p>Every eligible buy and sell meets at one external price. Light side in full, heavy side pro-rata.</p><div class="who">matcher</div></div>
+    <div><div class="t">t + 60 s</div><h3>Settle, verified</h3><p>Signatures, limits, expiry, no overfill, oracle band. One bad fill reverts the batch.</p><div class="who">Cairo contract · Starknet</div></div>
+  </div>
+  <div class="foot"><span>Live on Starknet mainnet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div>
+</div></body></html>

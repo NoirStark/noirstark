@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;src:url(../fonts/spline-sans-mono-var.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;background:#050512;color:#EDEBF5;font-family:Manrope,sans-serif}
+.b{position:relative;width:1600px;height:900px;overflow:hidden;background:#050512;padding:96px 120px 90px;display:flex;flex-direction:column}
+.glow{position:absolute;right:-300px;top:-380px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(30,30,128,.42) 0%,rgba(12,12,79,.14) 45%,rgba(5,5,18,0) 68%)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;position:relative}
+.eyebrow{font-family:"Spline Sans Mono",monospace;font-size:16px;letter-spacing:.34em;text-transform:uppercase;color:#EC796B;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:34px;height:1px;background:#EC796B}
+.h{font-size:78px;line-height:1;letter-spacing:-.05em;font-weight:200;margin:22px 0 0 -.03em}
+.h b{font-weight:800;color:#fff}
+.mark{width:150px;height:150px}
+table{width:100%;border-collapse:collapse;margin-top:40px;position:relative}
+th{font-family:"Spline Sans Mono",monospace;font-weight:500;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;text-align:left;padding:0 0 16px;border-bottom:1px solid rgba(237,235,245,.18)}
+th.n{color:#EC796B}
+td{padding:18px 28px 18px 0;border-bottom:1px solid rgba(237,235,245,.09);vertical-align:top;font-size:23px;line-height:1.35;letter-spacing:-.005em}
+td.k{font-weight:600;color:#EDEBF5;width:300px}
+td.lit{color:#8A8EB8;width:460px}
+td.noir{color:#EDEBF5}
+td.noir b{color:#fff;font-weight:700}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
+.foot b{color:#EDEBF5;font-weight:500}
+</style></head><body><div class="b">
+  <div class="glow"></div>
+  <div class="top"><div><div class="eyebrow">Why a dark pool</div><div class="h">Lit books leak.<br><b>NoirStark</b> goes dark.</div></div><img class="mark" src="mark.png"></div>
+  <table>
+    <tr><th>Fact</th><th>Lit book · AMM, CLOB</th><th class="n">NoirStark</th></tr>
+    <tr><td class="k">Your order, before it fills</td><td class="lit">Visible in the mempool and the book. Bots size it, then trade ahead of it.</td><td class="noir">Encrypted in your browser. <b>No mempool, no book, no log.</b></td></tr>
+    <tr><td class="k">The price you move</td><td class="lit">Your own size walks the curve. The spread goes to whoever quotes against you.</td><td class="noir">None. Every batch crosses at <b>one external mid.</b> No spread to capture.</td></tr>
+    <tr><td class="k">What gets proved</td><td class="lit">That the swap executed.</td><td class="noir">Your signature, both limits, expiry, no overfill, and a price inside the oracle band, <b>re-checked by the contract.</b></td></tr>
+  </table>
+  <div class="foot"><span>Live on Starknet mainnet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div>
+</div></body></html>

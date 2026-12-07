@@ -186,6 +186,7 @@ setInterval(refreshMid, 30_000);
 // ---------- matcher link ----------
 async function connectMatcher() {
   const pill = $('#matcherPill');
+  if (new URLSearchParams(location.search).get('demo') === '1') { state.online = false; state.pubkey = state.pubkey ?? (await demoKey()); state.mode = 'strk20'; pill.className = 'pill demo'; pill.innerHTML = '<i></i>demo · local matcher'; state.period = 15_000; state.nextAt = Date.now() + state.period; return; }
   try {
     const h = await (await fetch(state.matcher + '/v1/health', { signal: AbortSignal.timeout(2500) })).json();
     const k = await (await fetch(state.matcher + '/v1/pubkey')).json();

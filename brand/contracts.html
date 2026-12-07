@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;src:url(../fonts/spline-sans-mono-var.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;background:#050512;color:#EDEBF5;font-family:Manrope,sans-serif}
+.b{position:relative;width:1600px;height:900px;overflow:hidden;background:#050512;padding:96px 120px 90px;display:grid;grid-template-columns:560px 1fr;column-gap:90px;grid-template-rows:1fr auto}
+.glow{position:absolute;right:-250px;bottom:-500px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(30,30,128,.4) 0%,rgba(12,12,79,.14) 45%,rgba(5,5,18,0) 68%)}
+.left{position:relative}
+.eyebrow{font-family:"Spline Sans Mono",monospace;font-size:16px;letter-spacing:.34em;text-transform:uppercase;color:#EC796B;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:34px;height:1px;background:#EC796B}
+.h{font-size:84px;line-height:1;letter-spacing:-.05em;font-weight:200;margin:24px 0 0 -.03em}
+.h b{font-weight:800;color:#fff}
+.sub{margin-top:30px;font-size:22px;line-height:1.5;color:#A9ACC9;max-width:520px}
+.sub b{color:#EDEBF5;font-weight:600}
+.addr{margin-top:34px;font-family:"Spline Sans Mono",monospace;font-size:13px;line-height:1.9;color:#6F73A0;letter-spacing:.02em}
+.addr b{color:#EDEBF5;font-weight:500;display:block;font-size:12px;letter-spacing:.26em;text-transform:uppercase;margin-top:10px;color:#EC796B}
+.addr span{color:#A9ACC9;word-break:break-all}
+.code{position:relative;background:#090924;border:1px solid rgba(237,235,245,.12);padding:34px 38px;font-family:"Spline Sans Mono",monospace;font-size:16.5px;line-height:1.8;color:#A9ACC9;align-self:center}
+.code .c{color:#6F73A0}.code .k{color:#B9BCFF}.code .s{color:#EC796B}.code .f{color:#EDEBF5}
+.code .bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:#EC796B}
+.foot{grid-column:1 / -1;display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0;padding-top:26px;border-top:1px solid rgba(237,235,245,.12)}
+.foot b{color:#EDEBF5;font-weight:500}
+</style></head><body><div class="b">
+  <div class="glow"></div>
+  <div class="left">
+    <div class="eyebrow">NoirStark · Starknet mainnet</div>
+    <div class="h" style="font-size:66px;white-space:nowrap">The <b>smart contracts</b><br>check every fill.</div>
+    <div class="sub">The matcher only proposes fills. The Cairo smart contract re-checks every condition on chain and <b>reverts the whole batch</b> if one fill is wrong. 32 tests, open to inspection.</div>
+    <div class="addr"><b>NoirSettlement · Starknet mainnet</b><span>0x2f670c7bbd1ddee48691c6c2abb6ddcaeafc78304468d4105160440dbdfafe</span><b>PragmaOracle adapter</b><span>0x78b51cbdc4ab7503e020a9de69d8c9146b3c07b5591df44037cdf896bb9aa0f</span></div>
+  </div>
+  <div class="code"><div class="bar"></div>
+<span class="c">// settle_batch · one fill, in order</span><br>
+<span class="k">assert</span>(buy.pair == sell.pair, <span class="s">'NOIR: pair mismatch'</span>);<br>
+<span class="k">assert</span>(buy.expiry &gt; now, <span class="s">'NOIR: buy expired'</span>);<br>
+<span class="k">assert</span>(price &lt;= buy.limit, <span class="s">'NOIR: buy limit'</span>);<br>
+<span class="k">assert</span>(price &gt;= sell.limit, <span class="s">'NOIR: sell limit'</span>);<br>
+<span class="k">assert</span>(<span class="f">within_band</span>(price, <span class="f">mid</span>, 50), <span class="s">'NOIR: off reference'</span>);<br>
+<span class="k">assert</span>(filled + size &lt;= buy.max_size, <span class="s">'NOIR: buy overfill'</span>);<br>
+<span class="k">assert</span>(!batch_seen[batch_id], <span class="s">'NOIR: batch replay'</span>);<br>
+<span class="k">assert</span>(buyer.<span class="f">is_valid_signature</span>(hash, sig) == <span class="s">'VALID'</span>);<br>
+<span class="k">assert</span>(seller.<span class="f">is_valid_signature</span>(hash, sig) == <span class="s">'VALID'</span>);<br>
+<span class="c">// then, and only then: both legs move.</span>
+  </div>
+  <div class="foot"><span>Live on Starknet mainnet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div>
+</div></body></html>
