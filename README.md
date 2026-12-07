@@ -1,7 +1,7 @@
 <p align="center"><img src="brand/mark.svg" width="96" alt="NoirStark"></p>
 <h1 align="center">NoirStark</h1>
 <p align="center"><b>The dark pool on Starknet.</b> Sealed intents · one price · shielded settlement.<br>
-<a href="https://noirstark.vercel.app">noirstark.vercel.app</a> (noirstark.xyz soon) · <a href="https://noirstark.vercel.app/docs/">protocol</a> · <a href="https://noirstark.vercel.app/app/">terminal</a></p>
+<a href="https://www.noirstark.com">noirstark.vercel.app</a> (noirstark.xyz soon) · <a href="https://www.noirstark.com/docs/">protocol</a> · <a href="https://www.noirstark.com/app/">terminal</a></p>
 
 NoirStark is a midpoint dark pool. Orders are encrypted before they reach the matcher, every batch crosses at the Ekubo reference mid, and both legs settle inside STRK20 shielded balances. The Cairo settlement contract re-verifies every fill (signatures through the trader's own account contract, limits, expiry, remaining size, oracle band) so the matcher can censor but can never misprice, fabricate or overfill.
 
