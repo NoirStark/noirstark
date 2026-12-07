@@ -16,3 +16,4 @@ pub mod settlement;
 pub mod mocks;
 pub mod anonymizer;
 pub mod mocks_pool;
+pub mod pragma_oracle;

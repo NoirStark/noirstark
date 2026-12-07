@@ -16,7 +16,7 @@ const casm = json.parse(readFileSync(`${base}.compiled_contract_class.json`, 'ut
 
 const blk = await provider.getBlock('latest');
 const l2p = BigInt(blk.l2_gas_price.price_in_fri), l1p = BigInt(blk.l1_gas_price.price_in_fri), l1dp = BigInt(blk.l1_data_gas_price.price_in_fri);
-const CAP = 60n * 10n ** 18n; // never spend more than 60 STRK on this declare
+const CAP = BigInt(process.env.CAP_STRK ?? 60) * 10n ** 18n; // hard cap in STRK for this declare
 const bump = (p) => (p * 15n) / 10n; // +50 % price headroom
 const bounds = {
   l2_gas: { max_amount: CAP / 2n / bump(l2p), max_price_per_unit: bump(l2p) },
