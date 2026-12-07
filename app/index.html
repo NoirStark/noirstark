@@ -155,7 +155,7 @@ const $ = (s) => document.querySelector(s);
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3200); };
 const fmt = (v, dec, digits = 2) => { const n = Number(BigInt(v)) / 10 ** dec; return n.toLocaleString('en-US', { maximumFractionDigits: digits }); };
 const CHAIN = '0x534e5f4d41494e'; // SN_MAIN
-const state = { pairs: [], pair: null, side: 0, wallet: null, matcher: localStorage.getItem('noir.matcher') || 'http://localhost:8787', online: false, pubkey: null, mine: [], tape: [], mid: null, demoBook: new Map(), demoBatches: 0, nextAt: 0, period: 60_000 };
+const state = { pairs: [], pair: null, side: 0, wallet: null, matcher: localStorage.getItem('noir.matcher') || 'https://matcher-production-5790583a.up.railway.app', online: false, pubkey: null, mine: [], tape: [], mid: null, demoBook: new Map(), demoBatches: 0, nextAt: 0, period: 60_000 };
 
 // ---------- pairs ----------
 const cfg = await (await fetch('../matcher/pairs.json')).json();
