@@ -113,6 +113,22 @@ v0 trust: the operator sees opened intents in RAM and can censor. It cannot stea
 
 `deploy/e2e-devnet.log` records a full round trip on starknet-devnet 0.12 (RPC 0.10): two deposits through the mock STRK20 pool under commitments, two sealed intents, one `settle_batch` sent by the matcher as operator, two claims returning fills into fresh notes (1000 STRK to the buyer, 65.999999 USDC to the seller at a 0.066 mid). `node deploy/deploy.mjs devnet` and `node deploy/e2e.mjs` reproduce it.
 
+
+## Deployed · Starknet Sepolia
+
+| contract | address |
+|---|---|
+| NoirAnonymizer (STRK20 path) | [`0x58e30b05231d1b5e0dd05508076f3e491986014798c8069ded8f6a1dad99838`](https://sepolia.voyager.online/contract/0x58e30b05231d1b5e0dd05508076f3e491986014798c8069ded8f6a1dad99838) |
+| NoirSettlement (account path) | [`0x4ffdc9b9914deb3136c614b09a0e1ba7b4c9ec9eb334f011eee59473c6261cf`](https://sepolia.voyager.online/contract/0x4ffdc9b9914deb3136c614b09a0e1ba7b4c9ec9eb334f011eee59473c6261cf) |
+| Mock STRK20 pool | [`0x5ece3421b58f8126baa3590edc48d1082aee2888b407a316ce49e9d3eac15e8`](https://sepolia.voyager.online/contract/0x5ece3421b58f8126baa3590edc48d1082aee2888b407a316ce49e9d3eac15e8) |
+| STRK mock (base) | [`0x282850cf75d5675cab93e170fce2b820750825fc348697221bd38087b3e6b35`](https://sepolia.voyager.online/contract/0x282850cf75d5675cab93e170fce2b820750825fc348697221bd38087b3e6b35) |
+| USDC mock (quote) | [`0x4c68204962ddf989debb0a086081d7c5fcb6a77c976a061105d13b456b36262`](https://sepolia.voyager.online/contract/0x4c68204962ddf989debb0a086081d7c5fcb6a77c976a061105d13b456b36262) |
+| Oracle mock (0.066) | [`0xc6a7dc1d4d4622b8562d08098acf2ca8c5e634e82a78e51d93322f3a978fb0`](https://sepolia.voyager.online/contract/0xc6a7dc1d4d4622b8562d08098acf2ca8c5e634e82a78e51d93322f3a978fb0) |
+
+Verified on Sepolia too: `deploy/e2e-sepolia.log` records the same round trip on the public testnet, settled by [`settle_batch` tx 0xf1ea920d…](https://sepolia.voyager.online/tx/0xf1ea920daf59f0f8396d29e95492ec9e39602287329223bd9afed7525ac361).
+
+Pair id `0x14005a35263462e23806857c3813c477248faa22a4cbe4a7e8cc3e7e39e53b9` · deployer/operator `0x395b3769e13ffbbd1332ee2214ada65242ac620200bd6a0d8a10c07451230bd` · RPC `https://starknet-sepolia.drpc.org` (publicnode and Blast cannot compile Sierra 1.10 for fee estimation).
+
 ## 8b. Deploying
 
 ```bash

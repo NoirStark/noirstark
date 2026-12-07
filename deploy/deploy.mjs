@@ -13,7 +13,7 @@ const E18 = 10n ** 18n;
 
 const cfg = {
   devnet: { nodeUrl: process.env.DEVNET_RPC ?? 'http://127.0.0.1:5050/rpc', chain: 'SN_SEPOLIA' },
-  sepolia: { nodeUrl: process.env.STARKNET_RPC ?? 'https://starknet-sepolia.public.blastapi.io/rpc/v0_8', chain: 'SN_SEPOLIA' },
+  sepolia: { nodeUrl: process.env.STARKNET_RPC ?? 'https://starknet-sepolia.drpc.org', chain: 'SN_SEPOLIA' },
 }[network];
 if (!cfg) throw new Error('network must be devnet or sepolia');
 

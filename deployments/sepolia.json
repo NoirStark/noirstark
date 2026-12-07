@@ -1,0 +1,33 @@
+{
+  "network": "sepolia",
+  "nodeUrl": "https://starknet-sepolia.drpc.org",
+  "deployer": "0x395b3769e13ffbbd1332ee2214ada65242ac620200bd6a0d8a10c07451230bd",
+  "operator": "0x395b3769e13ffbbd1332ee2214ada65242ac620200bd6a0d8a10c07451230bd",
+  "classes": {
+    "MockERC20": "0x3047032252e8d3f41b12221fcf158b6ad1b160e499ff36879e9370fd7aac780",
+    "MockOracle": "0x1eeba7b50ae6cf1ef7a2498db4a2c3fdc6a1c1e636bc54b96a39250fc46344",
+    "MockPool": "0x6aed242d0c9b0e28b48f4fec5c04e3d6424b0b62f6b26acc3feb523cdeb5c0d",
+    "NoirAnonymizer": "0x74a5c99e4e17664598c54645c024d7f2269b8d44b3ce47a00c828114d00b32f",
+    "NoirSettlement": "0xabdef8a21b20bf8af332dc6ee42c4a157bfbbc67c06b6ea4b7d8d9e3afbd6f"
+  },
+  "contracts": {
+    "base": "0x282850cf75d5675cab93e170fce2b820750825fc348697221bd38087b3e6b35",
+    "quote": "0x4c68204962ddf989debb0a086081d7c5fcb6a77c976a061105d13b456b36262",
+    "oracle": "0xc6a7dc1d4d4622b8562d08098acf2ca8c5e634e82a78e51d93322f3a978fb0",
+    "pool": "0x5ece3421b58f8126baa3590edc48d1082aee2888b407a316ce49e9d3eac15e8",
+    "anonymizer": "0x58e30b05231d1b5e0dd05508076f3e491986014798c8069ded8f6a1dad99838",
+    "settlement": "0x4ffdc9b9914deb3136c614b09a0e1ba7b4c9ec9eb334f011eee59473c6261cf"
+  },
+  "pair": {
+    "id": "0x14005a35263462e23806857c3813c477248faa22a4cbe4a7e8cc3e7e39e53b9",
+    "symbol": "STRK/USDC",
+    "base": "0x282850cf75d5675cab93e170fce2b820750825fc348697221bd38087b3e6b35",
+    "quote": "0x4c68204962ddf989debb0a086081d7c5fcb6a77c976a061105d13b456b36262",
+    "baseDecimals": 18,
+    "quoteDecimals": 6,
+    "midX128": "22458636216781938588582724"
+  },
+  "operatorKey": null,
+  "trader": null,
+  "at": "2026-12-07T18:26:56.935Z"
+}

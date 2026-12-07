@@ -12,10 +12,15 @@ import { keyOf, commitmentOf, encodePrivacyInvoke, OP } from '../sdk/sealed.js';
 import { seal, randomFelt } from '../sdk/seal.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const dep = JSON.parse(readFileSync(`${ROOT}deployments/devnet.json`, 'utf8'));
+const network = process.argv[2] ?? 'devnet';
+const dep = JSON.parse(readFileSync(`${ROOT}deployments/${network}.json`, 'utf8'));
 const MATCHER = process.env.MATCHER ?? 'http://localhost:8787';
+if (!dep.trader) { // public networks: the deployer plays the trader (it drives the mock pool)
+  const all = JSON.parse(readFileSync(`${process.env.HOME}/.starknet_accounts/starknet_open_zeppelin_accounts.json`, 'utf8'));
+  const a = all['alpha-sepolia']['noir-owner']; dep.trader = { address: a.address, privateKey: a.private_key };
+}
 const E18 = 10n ** 18n, E6 = 10n ** 6n;
-const provider = new RpcProvider({ nodeUrl: dep.nodeUrl });
+const provider = new RpcProvider({ nodeUrl: process.env.STARKNET_RPC ?? dep.nodeUrl });
 const trader = new Account({ provider, address: dep.trader.address, signer: dep.trader.privateKey }); // drives the mock pool in tests
 const { base, quote, pool, anonymizer } = dep.contracts;
 const mid = BigInt(dep.pair.midX128);
@@ -58,7 +63,7 @@ for (const [name, t] of [['alice', alice], ['bob', bob]]) {
 // 3. wait for the matcher to cross and settle on chain
 log('waiting for the batch…');
 let filled = 0n;
-for (let i = 0; i < 90 && filled === 0n; i++) { await new Promise((r) => setTimeout(r, 2000)); filled = (await call(anonymizer, 'filled_of', [alice.c]))[0]; }
+for (let i = 0; i < 150 && filled === 0n; i++) { await new Promise((r) => setTimeout(r, 2000)); filled = (await call(anonymizer, 'filled_of', [alice.c]))[0]; }
 if (filled === 0n) throw new Error('no fill after 180 s');
 await new Promise((r) => setTimeout(r, 1500));
 const batches = await (await fetch(`${MATCHER}/v1/batches`)).json();
