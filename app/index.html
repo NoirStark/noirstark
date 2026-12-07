@@ -96,6 +96,7 @@ dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px
     <select id="expiry"><option value="900">15 minutes</option><option value="3600" selected>1 hour</option><option value="14400">4 hours</option><option value="86400">24 hours</option></select>
     <div class="ref"><span>reference mid</span><b id="mid">—</b></div>
     <div class="ref" style="border-top:0;margin-top:0"><span>next cross</span><b class="cd" id="next">—</b></div>
+    <button class="ghost" id="approve" hidden style="width:100%;margin-top:18px;padding:13px">Approve NoirStark to spend</button>
     <button class="submit" id="submit">Seal &amp; submit</button>
     <p class="note" id="hint">Signs a SNIP-12 intent with your account, seals it to the matcher's X25519 key, and posts the envelope. No funds move until a cross is verified on chain.</p>
     <div class="env" id="env" hidden><b>LAST SEALED ENVELOPE</b><span id="envTxt"></span></div>
@@ -154,7 +155,7 @@ import { cross, applyFills } from '../matcher/lib/auction.js';
 const $ = (s) => document.querySelector(s);
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3200); };
 const fmt = (v, dec, digits = 2) => { const n = Number(BigInt(v)) / 10 ** dec; return n.toLocaleString('en-US', { maximumFractionDigits: digits }); };
-const CHAIN = '0x534e5f4d41494e'; // SN_MAIN
+const CHAIN_DEFAULT = '0x534e5f4d41494e'; // SN_MAIN
 const state = { pairs: [], pair: null, side: 0, wallet: null, matcher: localStorage.getItem('noir.matcher') || 'https://matcher-production-5790583a.up.railway.app', online: false, pubkey: null, mine: [], tape: [], mid: null, demoBook: new Map(), demoBatches: 0, nextAt: 0, period: 60_000 };
 
 // ---------- pairs ----------
@@ -162,9 +163,9 @@ const cfg = await (await fetch('../matcher/pairs.json')).json();
 state.pairs = cfg.pairs.map((p) => ({ ...p, base: { symbol: p.base, ...cfg.tokens[p.base] }, quote: { symbol: p.quote, ...cfg.tokens[p.quote] } }));
 $('#pair').innerHTML = state.pairs.map((p, i) => `<option value="${i}">${p.symbol}</option>`).join('');
 const pickPair = (i) => { state.pair = state.pairs[i]; $('#baseSym').textContent = state.pair.base.symbol; $('#quoteSym').textContent = state.pair.quote.symbol; refreshMid(); };
-$('#pair').onchange = (e) => pickPair(Number(e.target.value));
+$('#pair').onchange = (e) => { pickPair(Number(e.target.value)); refreshApprove?.(); };
 pickPair(0);
-document.querySelectorAll('.seg button').forEach((b) => b.onclick = () => { document.querySelectorAll('.seg button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); state.side = Number(b.dataset.side); });
+document.querySelectorAll('.seg button').forEach((b) => b.onclick = () => { document.querySelectorAll('.seg button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); state.side = Number(b.dataset.side); refreshApprove?.(); });
 
 // ---------- reference mid (AVNU quote in browser, demo price as fallback) ----------
 async function refreshMid() {
@@ -188,7 +189,7 @@ async function connectMatcher() {
   try {
     const h = await (await fetch(state.matcher + '/v1/health', { signal: AbortSignal.timeout(2500) })).json();
     const k = await (await fetch(state.matcher + '/v1/pubkey')).json();
-    state.online = true; state.pubkey = k.publicKey; state.period = h.batchMs; state.mode = k.mode ?? 'strk20'; state.helper = k.helper ?? null;
+    state.online = true; state.pubkey = k.publicKey; state.period = h.batchMs; state.mode = k.mode ?? 'strk20'; state.helper = k.helper ?? null; state.chainId = k.chainId; $('#net').innerHTML = '<i></i>' + (k.chainId === '0x534e5f4d41494e' ? 'MAINNET' : 'SEPOLIA'); refreshApprove?.();
     pill.className = 'pill on'; pill.innerHTML = '<i></i>matcher · ' + new URL(state.matcher).host;
   } catch {
     state.online = false; state.pubkey = state.pubkey ?? (await demoKey());
@@ -207,10 +208,37 @@ await connectMatcher();
 async function connectWallet() {
   const w = window.starknet_argentX ?? window.starknet_braavos ?? window.starknet;
   if (!w) { toast('No Starknet wallet found. Demo mode signs with a placeholder.'); return; }
-  try { await w.enable({ starknetVersion: 'v5' }); state.wallet = w; $('#connect').textContent = w.selectedAddress.slice(0, 6) + '…' + w.selectedAddress.slice(-4); toast('Wallet connected'); }
+  try { await w.enable({ starknetVersion: 'v5' }); state.wallet = w; $('#connect').textContent = w.selectedAddress.slice(0, 6) + '…' + w.selectedAddress.slice(-4); toast('Wallet connected'); refreshApprove(); }
   catch (e) { toast('Wallet refused: ' + (e.message ?? e)); }
 }
 $('#connect').onclick = connectWallet;
+
+// ---------- account mode (mainnet): approve the settlement contract as ERC-20 spender ----------
+const u256cd = (v) => { const b = BigInt(v); return ['0x' + (b & ((1n << 128n) - 1n)).toString(16), '0x' + (b >> 128n).toString(16)]; };
+async function allowanceOf(token, owner, spender) {
+  const sel = window.starknet?.hash?.getSelectorFromName('allowance');
+  if (!sel) return null;
+  const rpc = state.rpc ?? 'https://starknet-rpc.publicnode.com';
+  const r = await (await fetch(rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'starknet_call', params: [{ contract_address: token, entry_point_selector: sel, calldata: [owner, spender] }, 'latest'] }) })).json();
+  return r.result ? BigInt(r.result[0]) + (BigInt(r.result[1]) << 128n) : null;
+}
+async function refreshApprove() {
+  const btn = $('#approve');
+  if (state.mode !== 'account' || !state.wallet || !state.helper) { btn.hidden = true; return; }
+  const p = state.pair, inTok = state.side === 0 ? p.quote : p.base;
+  const al = await allowanceOf(inTok.address, state.wallet.selectedAddress, state.helper).catch(() => null);
+  btn.hidden = false;
+  btn.textContent = al === null ? `Approve ${inTok.symbol} for NoirStark` : al > 0n ? `${inTok.symbol} approved · ${fmt(al, inTok.decimals, 0)} · re-approve` : `Approve ${inTok.symbol} for NoirStark`;
+}
+$('#approve').onclick = async () => {
+  const p = state.pair, inTok = state.side === 0 ? p.quote : p.base;
+  const amount = (1n << 128n) - 1n; // max allowance, revocable any time
+  try {
+    const tx = await state.wallet.account.execute({ contractAddress: inTok.address, entrypoint: 'approve', calldata: [state.helper, ...u256cd(amount)] });
+    toast('Approval sent · ' + (tx.transaction_hash ?? '').slice(0, 12) + '…');
+    setTimeout(refreshApprove, 15000);
+  } catch (e) { toast('Approval rejected: ' + (e.message ?? e)); }
+};
 
 // ---------- submit ----------
 $('#submit').onclick = async () => {
@@ -230,8 +258,9 @@ $('#submit').onclick = async () => {
     intent = { trader, pair: pairIdOf(p), side: state.side, maxSize: maxSize.toString(), limitPxX128: limit.toString(), expiry: Math.floor(Date.now() / 1000) + Number($('#expiry').value), nonce: randomFelt() };
   }
   let signature = ['0x0', '0x0']; // demo placeholder; a wallet replaces it with (r, s)
+  if (!sealedMode && state.online && !state.wallet) return toast('Connect a Starknet wallet (Argent or Braavos) to sign');
   if (state.wallet && !sealedMode) {
-    try { const sig = await state.wallet.account.signMessage(intentTypedData(intent, CHAIN)); signature = Array.isArray(sig) ? sig : [sig.r, sig.s]; }
+    try { const sig = await state.wallet.account.signMessage(intentTypedData(intent, state.chainId ?? CHAIN_DEFAULT)); signature = Array.isArray(sig) ? sig : [sig.r, sig.s]; }
     catch (e) { return toast('Signature rejected: ' + (e.message ?? e)); }
   }
   const viewKey = randomFelt();
@@ -260,7 +289,10 @@ function pairIdOf(p) { // demo-only id (matcher provides canonical poseidon ids 
   if (!pairIds.has(p.symbol)) pairIds.set(p.symbol, '0x' + [...p.symbol].map((c) => c.charCodeAt(0).toString(16)).join(''));
   return pairIds.get(p.symbol);
 }
-if (state.online) try { state.pairsRemote = await (await fetch(state.matcher + '/v1/pairs')).json(); } catch {}
+if (state.online) try {
+  state.pairsRemote = await (await fetch(state.matcher + '/v1/pairs')).json();
+  if (state.pairsRemote?.length) { state.pairs = state.pairsRemote.map((r) => ({ ...r, demoPrice: '0.066', refSizeBase: '1000' })); $('#pair').innerHTML = state.pairs.map((p, i) => `<option value="${i}">${p.symbol}</option>`).join(''); pickPair(0); }
+} catch {}
 
 function u256(v) { const b = BigInt(v); return ['0x' + (b & ((1n << 128n) - 1n)).toString(16), '0x' + (b >> 128n).toString(16)]; }
 function encodeIntent8(i) { return ['0x' + BigInt(i.pair).toString(16), '0x' + BigInt(i.side).toString(16), ...u256(i.maxSize), ...u256(i.limitPxX128), '0x' + BigInt(i.expiry).toString(16), i.key]; }

@@ -1,0 +1,24 @@
+{
+  "network": "mainnet",
+  "nodeUrl": "https://starknet-rpc.publicnode.com",
+  "deployer": "0x1368575fd0fd4bfe17dd97b9f6edab1ca1212488603e9a40fff948dcbd5ed7d",
+  "operator": "0x1368575fd0fd4bfe17dd97b9f6edab1ca1212488603e9a40fff948dcbd5ed7d",
+  "classes": {
+    "NoirSettlement": "0x1a959db3b44a78104e2904b2a98ef36a0d37bc0df419aa43336250df455587b"
+  },
+  "contracts": {
+    "base": "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+    "quote": "0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8",
+    "oracle": "0x005e470ff654d834983a46b8f29dfa99963d5044b993cb7b9c92243a69dab38f",
+    "settlement": "0x7e116f33efabef31b375df7a08b85fab9ddae379c5d770cf0f4596546a2649d"
+  },
+  "pair": {
+    "id": "0x5a530b3e7a7c9693ff7a7b8762c5592c2b6def7c79fa149db2c689a7378d77e",
+    "symbol": "STRK/USDC",
+    "base": "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+    "quote": "0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8",
+    "baseDecimals": 18,
+    "quoteDecimals": 6
+  },
+  "at": "2026-12-07T19:24:12.336Z"
+}

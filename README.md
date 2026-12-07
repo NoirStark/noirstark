@@ -46,6 +46,19 @@ node deploy/e2e.mjs                               # deposit → seal → cross �
 `deploy/e2e-devnet.log` is a recorded run: two traders fund sealed intents through the (mock) STRK20 pool, the matcher crosses at the mid and settles on chain, both claim their fills into fresh notes. Same script targets Sepolia with `node deploy/deploy.mjs sepolia` once the deployer account is funded (see `deploy/README.md`).
 
 
+## Deployed · Starknet Mainnet
+
+| contract | address |
+|---|---|
+| NoirSettlement (public settlement, STRK/USDC) | [`0x7e116f33efabef31b375df7a08b85fab9ddae379c5d770cf0f4596546a2649d`](https://voyager.online/contract/0x7e116f33efabef31b375df7a08b85fab9ddae379c5d770cf0f4596546a2649d) |
+| STRK | [`0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d`](https://voyager.online/contract/0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d) |
+| USDC | [`0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8`](https://voyager.online/contract/0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8) |
+| Ekubo oracle extension (reference mid, 60 s TWAP) | [`0x005e470ff654d834983a46b8f29dfa99963d5044b993cb7b9c92243a69dab38f`](https://voyager.online/contract/0x005e470ff654d834983a46b8f29dfa99963d5044b993cb7b9c92243a69dab38f) |
+
+Class hash `0x1a959db3b44a78104e2904b2a98ef36a0d37bc0df419aa43336250df455587b` · pair id `0x5a530b3e7a7c9693ff7a7b8762c5592c2b6def7c79fa149db2c689a7378d77e` · operator `0x1368575fd0fd4bfe17dd97b9f6edab1ca1212488603e9a40fff948dcbd5ed7d`. Mainnet v0 settles publicly: traders approve NoirSettlement as an ERC-20 spender and sign SNIP-12 intents; pre-trade privacy (sealed orders, midpoint cross) is live, shielded STRK20 settlement runs on Sepolia until pool access lands.
+
+Matcher (24/7): `https://matcher-production-5790583a.up.railway.app` · mode `account` · reference `ekubo`.
+
 ## Deployed · Starknet Sepolia
 
 | contract | address |
