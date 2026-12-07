@@ -21,6 +21,17 @@ pub trait IShieldedToken<TState> {
     fn shielded_approve(ref self: TState, spender: ContractAddress, amount: u256) -> bool;
 }
 
+/// Plain ERC-20 surface used by the public-settlement path (`NoirSettlement`):
+/// mainnet STRK and USDC both expose snake_case `transfer_from`.
+#[starknet::interface]
+pub trait IERC20Transfer<TState> {
+    fn transfer_from(
+        ref self: TState, sender: ContractAddress, recipient: ContractAddress, amount: u256,
+    ) -> bool;
+    fn balance_of(self: @TState, account: ContractAddress) -> u256;
+    fn allowance(self: @TState, owner: ContractAddress, spender: ContractAddress) -> u256;
+}
+
 /// Ekubo oracle extension: time-weighted price of `base_token` in `quote_token`
 /// over the last `period` seconds, Q128.128.
 #[starknet::interface]

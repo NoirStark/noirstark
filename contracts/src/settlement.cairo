@@ -1,4 +1,5 @@
-//! NoirSettlement: the only contract in the NoirStark v0 path.
+//! NoirSettlement: the public-settlement path (mainnet v0). Traders approve it as an
+//! ERC-20 spender; legs move with plain `transfer_from`. Pre-trade privacy only.
 //! It trusts nobody. The matcher proposes fills; the contract re-derives every
 //! condition a fill needs and reverts the whole batch on the first bad one.
 #[starknet::contract]
@@ -11,8 +12,8 @@ pub mod NoirSettlement {
     use starknet::{ContractAddress, get_block_timestamp, get_caller_address, get_tx_info};
     use crate::hashing;
     use crate::interfaces::{
-        IEkuboOracleDispatcher, IEkuboOracleDispatcherTrait, INoirSettlement, ISRC6Dispatcher,
-        ISRC6DispatcherTrait, IShieldedTokenDispatcher, IShieldedTokenDispatcherTrait,
+        IERC20TransferDispatcher, IERC20TransferDispatcherTrait, IEkuboOracleDispatcher,
+        IEkuboOracleDispatcherTrait, INoirSettlement, ISRC6Dispatcher, ISRC6DispatcherTrait,
     };
     use crate::math;
     use crate::types::{Fill, Intent, Pair, SIDE_BUY, SIDE_SELL};
@@ -318,20 +319,20 @@ pub mod NoirSettlement {
             let quote_amt = math::quote_amount(size, price_x128);
             assert(quote_amt > 0, 'NOIR: dust');
             let fee = math::fee_amount(quote_amt, self.fee_bps.read());
-            let base_tok = IShieldedTokenDispatcher { contract_address: pair.base };
-            let quote_tok = IShieldedTokenDispatcher { contract_address: pair.quote };
+            let base_tok = IERC20TransferDispatcher { contract_address: pair.base };
+            let quote_tok = IERC20TransferDispatcher { contract_address: pair.quote };
             assert(
-                base_tok.shielded_transfer_from(sell.trader, buy.trader, size), 'NOIR: base leg',
+                base_tok.transfer_from(sell.trader, buy.trader, size), 'NOIR: base leg',
             );
             assert(
-                quote_tok.shielded_transfer_from(buy.trader, sell.trader, quote_amt - fee),
+                quote_tok.transfer_from(buy.trader, sell.trader, quote_amt - fee),
                 'NOIR: quote leg',
             );
             if fee > 0 {
                 let treasury = self.treasury.read();
                 assert(!treasury.is_zero(), 'NOIR: no treasury');
                 assert(
-                    quote_tok.shielded_transfer_from(buy.trader, treasury, fee), 'NOIR: fee leg',
+                    quote_tok.transfer_from(buy.trader, treasury, fee), 'NOIR: fee leg',
                 );
             }
 

@@ -6,7 +6,7 @@ export function loadPairs(path = new URL('../pairs.json', import.meta.url)) {
   if (process.env.DEPLOYMENT) {
     const d = JSON.parse(readFileSync(process.env.DEPLOYMENT, 'utf8'));
     const base = { symbol: 'STRK', address: d.pair.base, decimals: d.pair.baseDecimals }, quote = { symbol: 'USDC', address: d.pair.quote, decimals: d.pair.quoteDecimals };
-    return [{ symbol: d.pair.symbol, base, quote, id: d.pair.id, network: 'SN_SEPOLIA', demoPrice: '0.066', refSizeBase: '1000', minFillBase: '1' }];
+    return [{ symbol: d.pair.symbol, base, quote, id: d.pair.id, network: d.network === 'mainnet' ? 'SN_MAIN' : 'SN_SEPOLIA', demoPrice: '0.066', refSizeBase: '1000', minFillBase: '1' }];
   }
   const cfg = JSON.parse(readFileSync(path, 'utf8'));
   return cfg.pairs.map((p) => {

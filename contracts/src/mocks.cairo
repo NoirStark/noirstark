@@ -18,6 +18,32 @@ pub mod MockShieldedToken {
     }
 
     #[abi(embed_v0)]
+    impl Erc20Impl of crate::interfaces::IERC20Transfer<ContractState> {
+        fn transfer_from(
+            ref self: ContractState,
+            sender: ContractAddress,
+            recipient: ContractAddress,
+            amount: u256,
+        ) -> bool {
+            let spender = get_caller_address();
+            let allowed = self.allowances.read((sender, spender));
+            assert(allowed >= amount, 'MOCK: allowance');
+            self.allowances.write((sender, spender), allowed - amount);
+            let bal = self.balances.read(sender);
+            assert(bal >= amount, 'MOCK: balance');
+            self.balances.write(sender, bal - amount);
+            self.balances.write(recipient, self.balances.read(recipient) + amount);
+            true
+        }
+        fn balance_of(self: @ContractState, account: ContractAddress) -> u256 {
+            self.balances.read(account)
+        }
+        fn allowance(self: @ContractState, owner: ContractAddress, spender: ContractAddress) -> u256 {
+            self.allowances.read((owner, spender))
+        }
+    }
+
+    #[abi(embed_v0)]
     impl Impl of IShieldedToken<ContractState> {
         fn shielded_transfer_from(
             ref self: ContractState,
