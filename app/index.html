@@ -99,6 +99,17 @@ dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px
     <button class="submit" id="submit">Seal &amp; submit</button>
     <p class="note" id="hint">Signs a SNIP-12 intent with your account, seals it to the matcher's X25519 key, and posts the envelope. No funds move until a cross is verified on chain.</p>
     <div class="env" id="env" hidden><b>LAST SEALED ENVELOPE</b><span id="envTxt"></span></div>
+    <div id="strk20" hidden style="margin-top:16px;border:1px solid var(--line2);padding:14px">
+      <div class="k" style="margin-top:0">STRK20 funding · last intent</div>
+      <div class="mono" style="font-size:11px;color:var(--ink2);line-height:1.6;word-break:break-all">
+        <div>commitment <span id="sCommit" style="color:var(--ink)">—</span></div>
+        <div>secret <span id="sSecret" style="color:var(--acc)">kept in this browser</span></div>
+        <div>helper <span id="sHelper" style="color:var(--ink)">—</span></div>
+      </div>
+      <p class="note">Fund it through your STRK20 wallet: the pool moves your size to NoirStark under the commitment. Copy the actions below into <span class="mono">account.strk20InvokeTransaction(actions)</span>.</p>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="copyDeposit">Copy deposit actions</button><button class="ghost" id="copyClaim">Copy claim actions</button></div>
+      <div class="calldata" id="sActions" style="margin-top:10px;max-height:120px">—</div>
+    </div>
   </aside>
 
   <main class="main">
@@ -133,6 +144,7 @@ dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px
 </dialog>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/starknet@10.8.0/dist/index.global.js"></script>
 <script type="module">
 import { intentTypedData, priceToX128, x128ToPrice, quoteAmount, X128 } from '../sdk/typedData.js';
 import { seal, randomFelt } from '../sdk/seal.js';
@@ -176,7 +188,7 @@ async function connectMatcher() {
   try {
     const h = await (await fetch(state.matcher + '/v1/health', { signal: AbortSignal.timeout(2500) })).json();
     const k = await (await fetch(state.matcher + '/v1/pubkey')).json();
-    state.online = true; state.pubkey = k.publicKey; state.period = h.batchMs;
+    state.online = true; state.pubkey = k.publicKey; state.period = h.batchMs; state.mode = k.mode ?? 'strk20'; state.helper = k.helper ?? null;
     pill.className = 'pill on'; pill.innerHTML = '<i></i>matcher · ' + new URL(state.matcher).host;
   } catch {
     state.online = false; state.pubkey = state.pubkey ?? (await demoKey());
@@ -208,14 +220,23 @@ $('#submit').onclick = async () => {
   let limit = $('#limit').value.trim() ? priceToX128($('#limit').value.trim(), p.base.decimals, p.quote.decimals)
     : (state.side === 0 ? state.mid + state.mid / 400n : state.mid - state.mid / 400n);
   const trader = state.wallet?.selectedAddress ?? ('0x' + randomFelt().slice(2).padStart(20, 'd'));
-  const intent = { trader, pair: pairIdOf(p), side: state.side, maxSize: maxSize.toString(), limitPxX128: limit.toString(), expiry: Math.floor(Date.now() / 1000) + Number($('#expiry').value), nonce: randomFelt() };
+  const sealedMode = (state.mode ?? 'strk20') === 'strk20';
+  let intent, secret = null;
+  if (sealedMode) {
+    secret = randomFelt();
+    const key = window.starknet.hash.computePoseidonHashOnElements([window.starknet.shortString.encodeShortString('NoirStark.key'), secret]);
+    intent = { pair: pairIdOf(p), side: state.side, maxSize: maxSize.toString(), limitPxX128: limit.toString(), expiry: Math.floor(Date.now() / 1000) + Number($('#expiry').value), key };
+  } else {
+    intent = { trader, pair: pairIdOf(p), side: state.side, maxSize: maxSize.toString(), limitPxX128: limit.toString(), expiry: Math.floor(Date.now() / 1000) + Number($('#expiry').value), nonce: randomFelt() };
+  }
   let signature = ['0x0', '0x0']; // demo placeholder; a wallet replaces it with (r, s)
-  if (state.wallet) {
+  if (state.wallet && !sealedMode) {
     try { const sig = await state.wallet.account.signMessage(intentTypedData(intent, CHAIN)); signature = Array.isArray(sig) ? sig : [sig.r, sig.s]; }
     catch (e) { return toast('Signature rejected: ' + (e.message ?? e)); }
   }
   const viewKey = randomFelt();
-  const envelope = await seal({ intent, signature, viewKey }, state.pubkey);
+  const envelope = await seal(sealedMode ? { intent, viewKey } : { intent, signature, viewKey }, state.pubkey);
+  if (sealedMode) showSealed(intent, secret, p);
   $('#env').hidden = false; $('#envTxt').textContent = JSON.stringify(envelope);
   let id;
   if (state.online) {
@@ -226,7 +247,8 @@ $('#submit').onclick = async () => {
     state.demoBook.set(id, { id, receivedAt: Date.now(), pair: intent.pair, intent, signature, remaining: maxSize, fills: [] });
     seedCounterparties(p, intent);
   }
-  state.mine.push({ id, viewKey, pair: p, intent, remaining: maxSize, fills: [], cancelled: false });
+  state.mine.push({ id, viewKey, pair: p, intent, secret, remaining: maxSize, fills: [], cancelled: false });
+  try { localStorage.setItem('noir.secrets', JSON.stringify([...JSON.parse(localStorage.getItem('noir.secrets') || '[]'), { id, secret, intent }].slice(-50))); } catch {}
   $('#size').value = ''; $('#limit').value = '';
   toast(state.online ? 'Sealed and queued for the next cross' : 'Sealed · demo cross in ' + Math.ceil((state.nextAt - Date.now()) / 1000) + ' s');
   render();
@@ -239,6 +261,27 @@ function pairIdOf(p) { // demo-only id (matcher provides canonical poseidon ids 
   return pairIds.get(p.symbol);
 }
 if (state.online) try { state.pairsRemote = await (await fetch(state.matcher + '/v1/pairs')).json(); } catch {}
+
+function u256(v) { const b = BigInt(v); return ['0x' + (b & ((1n << 128n) - 1n)).toString(16), '0x' + (b >> 128n).toString(16)]; }
+function encodeIntent8(i) { return ['0x' + BigInt(i.pair).toString(16), '0x' + BigInt(i.side).toString(16), ...u256(i.maxSize), ...u256(i.limitPxX128), '0x' + BigInt(i.expiry).toString(16), i.key]; }
+function invokeCalldata({ op, commitment = 0, token = 0, amount = 0, intent = null, secret = 0, nb = 0, nq = 0 }) {
+  const z = intent ? encodeIntent8(intent) : ['0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0'];
+  const h = (v) => (typeof v === 'string' && v.startsWith('${')) ? v : '0x' + BigInt(v).toString(16);
+  return [h(op), h(commitment), h(token), h(amount), ...z, h(secret), h(nb), h(nq)];
+}
+function showSealed(intent, secret, p) {
+  const sn = window.starknet;
+  const commitment = sn.hash.computePoseidonHashOnElements([sn.shortString.encodeShortString('NoirStark.intent.v1'), intent.pair, intent.side, ...u256(intent.maxSize), ...u256(intent.limitPxX128), intent.expiry, intent.key].map((v) => typeof v === 'string' && v.startsWith('0x') ? v : '0x' + BigInt(v).toString(16)));
+  const helper = state.helper ?? '0x<NoirAnonymizer>';
+  const inTok = intent.side === 0 ? p.quote : p.base;
+  const inAmt = intent.side === 0 ? quoteAmount(BigInt(intent.maxSize), BigInt(intent.limitPxX128)) : BigInt(intent.maxSize);
+  const deposit = [{ type: 'invoke', contract: helper, calldata: invokeCalldata({ op: 0, commitment, token: inTok.address, amount: inAmt }) }];
+  const claim = [{ type: 'transfer', token: p.base.address, amount: 'OPEN', recipient: '<you>' }, { type: 'transfer', token: p.quote.address, amount: 'OPEN', recipient: '<you>' }, { type: 'invoke', contract: helper, calldata: invokeCalldata({ op: 1, commitment, secret, nb: '${openNoteIds[0]}', nq: '${openNoteIds[1]}' }) }];
+  $('#strk20').hidden = false; $('#sCommit').textContent = commitment; $('#sHelper').textContent = helper;
+  $('#sActions').textContent = JSON.stringify(deposit);
+  $('#copyDeposit').onclick = () => { navigator.clipboard?.writeText(JSON.stringify(deposit, null, 2)); $('#sActions').textContent = JSON.stringify(deposit); toast('Deposit actions copied'); };
+  $('#copyClaim').onclick = () => { navigator.clipboard?.writeText(JSON.stringify(claim, null, 2)); $('#sActions').textContent = JSON.stringify(claim); toast('Claim actions copied (uses your secret)'); };
+}
 
 // ---------- demo counterparties: two to four resting orders on the other side ----------
 function seedCounterparties(p, mine) {

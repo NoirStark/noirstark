@@ -6,3 +6,6 @@ matcher/data/
 *.log
 .DS_Store
 .vercel
+deploy/node_modules/
+deploy/devnet.log
+deploy/matcher.log

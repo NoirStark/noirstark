@@ -20,7 +20,7 @@ export async function settle({ batchId, fills, mode = 'strk20', env = process.en
     return { mode: 'dry-run', file: file.pathname, calldataLen: call.calldata.length };
   }
   const provider = new RpcProvider({ nodeUrl: env.STARKNET_RPC });
-  const account = new Account(provider, env.OPERATOR_ADDRESS, env.OPERATOR_PRIVATE_KEY);
+  const account = new Account({ provider, address: env.OPERATOR_ADDRESS, signer: env.OPERATOR_PRIVATE_KEY });
   const tx = await account.execute(call);
   await provider.waitForTransaction(tx.transaction_hash);
   return { mode: 'onchain', txHash: tx.transaction_hash, file: file.pathname };

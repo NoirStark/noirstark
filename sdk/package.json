@@ -4,6 +4,10 @@
   "type": "module",
   "description": "NoirStark client: SNIP-12 intent typed data, sealed-order encryption, settlement calldata.",
   "main": "index.js",
-  "scripts": { "test": "node --test" },
-  "dependencies": { "starknet": "^6.11.0" }
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "starknet": "^10.8.0"
+  }
 }

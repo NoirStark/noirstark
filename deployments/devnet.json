@@ -1,0 +1,36 @@
+{
+  "network": "devnet",
+  "nodeUrl": "http://127.0.0.1:5050/rpc",
+  "deployer": "0x64b48806902a367c8598f4f95c305e8c1a1acba5f082d294a43793113115691",
+  "operator": "0x78662e7352d062084b0010068b99288486c2d8b914f6e2a55ce945f8792c8b1",
+  "classes": {
+    "MockERC20": "0x3047032252e8d3f41b12221fcf158b6ad1b160e499ff36879e9370fd7aac780",
+    "MockOracle": "0x1eeba7b50ae6cf1ef7a2498db4a2c3fdc6a1c1e636bc54b96a39250fc46344",
+    "MockPool": "0x6aed242d0c9b0e28b48f4fec5c04e3d6424b0b62f6b26acc3feb523cdeb5c0d",
+    "NoirAnonymizer": "0x74a5c99e4e17664598c54645c024d7f2269b8d44b3ce47a00c828114d00b32f",
+    "NoirSettlement": "0xabdef8a21b20bf8af332dc6ee42c4a157bfbbc67c06b6ea4b7d8d9e3afbd6f"
+  },
+  "contracts": {
+    "base": "0x33d5eaa8f5408a9cf9bc635c91b2c07475af01a7427062cb97fdf587313caa1",
+    "quote": "0x2125731d0ab7e668e6c4aa62d6ee65fe14d1a9dd1e67b5e8556fc62184486a1",
+    "oracle": "0x307c474b47bfbcc28146d7310efe54a0516ec598bab463d2fdf0f4914d5ffd0",
+    "pool": "0x218227e4cbb5d607715616faa4f57a80173147dca6c9c69d13dfba425fc5215",
+    "anonymizer": "0x22f6f7f16da1b794f50685dce1414ee505b351f7c70eb9216b3df6216f29d0f",
+    "settlement": "0x7f561982d42f7a5d57710eda323eb80c39c61a838e14d3fe75c859368e1b923"
+  },
+  "pair": {
+    "id": "0x50ce7773e3df94ae1608132c8cd1a5a2da04de6addc4ecafcf547bf63fcc0f7",
+    "symbol": "STRK/USDC",
+    "base": "0x33d5eaa8f5408a9cf9bc635c91b2c07475af01a7427062cb97fdf587313caa1",
+    "quote": "0x2125731d0ab7e668e6c4aa62d6ee65fe14d1a9dd1e67b5e8556fc62184486a1",
+    "baseDecimals": 18,
+    "quoteDecimals": 6,
+    "midX128": "22458636216781938588582724"
+  },
+  "operatorKey": "0xe1406455b7d66b1690803be066cbe5e",
+  "trader": {
+    "address": "0x49dfb8ce986e21d354ac93ea65e6a11f639c1934ea253e5ff14ca62eca0f38e",
+    "privateKey": "0xa20a02f0ac53692d144b20cb371a60d7"
+  },
+  "at": "2026-12-07T18:11:45.586Z"
+}

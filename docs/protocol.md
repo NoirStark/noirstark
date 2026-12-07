@@ -109,7 +109,11 @@ v0 trust: the operator sees opened intents in RAM and can censor. It cannot stea
 | fee_bps | 0 | 30 |
 | batch period | 60 s | — |
 
-## 8. Deploying
+## 8. Verified on chain (devnet)
+
+`deploy/e2e-devnet.log` records a full round trip on starknet-devnet 0.12 (RPC 0.10): two deposits through the mock STRK20 pool under commitments, two sealed intents, one `settle_batch` sent by the matcher as operator, two claims returning fills into fresh notes (1000 STRK to the buyer, 65.999999 USDC to the seller at a 0.066 mid). `node deploy/deploy.mjs devnet` and `node deploy/e2e.mjs` reproduce it.
+
+## 8b. Deploying
 
 ```bash
 # build + test

@@ -30,9 +30,24 @@ cd ../matcher && npm i && npm test && REFERENCE=avnu node server.js   # http://l
 npx serve .   # then open /app and point it at http://localhost:8787
 ```
 
+## End to end on a Starknet node
+
+```bash
+starknet-devnet --seed 0 --port 5050 --accounts 3 --initial-balance 1000000000000000000000000
+cd contracts && scarb build && cd ..
+node deploy/deploy.mjs devnet                     # declares + deploys everything, writes deployments/devnet.json
+# matcher in on-chain STRK20 mode against the devnet (operator = 2nd predeployed account)
+MODE=strk20 REFERENCE=fixed BATCH_MS=10000 DEPLOYMENT=$PWD/deployments/devnet.json \
+SETTLEMENT_ADDRESS=<anonymizer> OPERATOR_ADDRESS=<operator> OPERATOR_PRIVATE_KEY=<key> STARKNET_RPC=http://127.0.0.1:5050/rpc \
+node matcher/server.js
+node deploy/e2e.mjs                               # deposit → seal → cross → settle_batch on chain → claim into notes
+```
+
+`deploy/e2e-devnet.log` is a recorded run: two traders fund sealed intents through the (mock) STRK20 pool, the matcher crosses at the mid and settles on chain, both claim their fills into fresh notes. Same script targets Sepolia with `node deploy/deploy.mjs sepolia` once the deployer account is funded (see `deploy/README.md`).
+
 ## Status
 
-v0: sealed book, verified settlement, mainnet-ready contracts, **unaudited**, not yet deployed. Roadmap in [docs/protocol.md](docs/protocol.md): v1 proof-based fills with S-two (sizes leave calldata), v2 threshold matcher and settlement on Starknet L1.
+v0: sealed book, STRK20-native settlement (`NoirAnonymizer`), full round trip verified on a Starknet devnet, **unaudited**, not yet on a public network. Roadmap in [docs/protocol.md](docs/protocol.md): v1 proof-based fills with S-two (sizes leave calldata), v2 threshold matcher and settlement on Starknet L1.
 
 ## Why Starknet
 

@@ -18,6 +18,9 @@ const BATCH_MS = Number(process.env.BATCH_MS ?? 60_000);
 // 'strk20' (default): sealed intents funded through the privacy pool, no signatures.
 // 'account': SNIP-12 signed intents settled by NoirSettlement.
 const MODE = process.env.MODE ?? 'strk20';
+const RATE_LIMIT = Number(process.env.RATE_LIMIT ?? 60); // POST /v1/orders per minute per IP
+const hits = new Map();
+function limited(ip) { const now = Date.now(); const h = (hits.get(ip) ?? []).filter((t) => now - t < 60_000); h.push(now); hits.set(ip, h); return h.length > RATE_LIMIT; }
 const pairs = loadPairs();
 const pairById = new Map(pairs.map((p) => [p.id, p]));
 const book = new Book();
@@ -57,6 +60,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
     if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes
     if (url.pathname === '/v1/orders' && req.method === 'POST') {
+      if (limited(req.socket.remoteAddress ?? 'x')) return json(res, 429, { error: 'rate limited' });
       const env = await readBody(req);
       const payload = await open(env, sealKey.privateJwk);
       const v = validate(payload);
