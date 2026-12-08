@@ -22,9 +22,43 @@
     "baseDecimals": 18,
     "quoteDecimals": 6
   },
-  "at": "2026-12-08T09:20:36.922Z",
+  "at": "2026-12-08T09:22:07.756Z",
   "oracleKind": "pragma",
   "pairs": [
+    {
+      "symbol": "STRK/ETH",
+      "id": "0xe3c975ad9b987c98d163846af6191890b096df17152b621d66231a940efb11",
+      "base": {
+        "symbol": "STRK",
+        "address": "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "decimals": 18
+      },
+      "quote": {
+        "symbol": "ETH",
+        "address": "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
+        "decimals": 18
+      },
+      "refSizeBase": "1000",
+      "minFillBase": "1",
+      "demoPrice": "0.0000381"
+    },
+    {
+      "symbol": "STRK/WBTC",
+      "id": "0x190180ceb263ccc647555d702785f327a4b6db2bdc4ed02321621fdce759bc4",
+      "base": {
+        "symbol": "STRK",
+        "address": "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "decimals": 18
+      },
+      "quote": {
+        "symbol": "WBTC",
+        "address": "0x03fe2b97c1fd336e750087d68b9b867997fd64a2661ff3ca5a7c771641e8e7ac",
+        "decimals": 8
+      },
+      "refSizeBase": "1000",
+      "minFillBase": "1",
+      "demoPrice": "0.00000115"
+    },
     {
       "symbol": "STRK/USDC",
       "id": "0x5a530b3e7a7c9693ff7a7b8762c5592c2b6def7c79fa149db2c689a7378d77e",
@@ -39,7 +73,8 @@
         "decimals": 6
       },
       "refSizeBase": "1000",
-      "minFillBase": "1"
+      "minFillBase": "1",
+      "demoPrice": "0.055"
     },
     {
       "symbol": "ETH/USDC",
@@ -55,7 +90,8 @@
         "decimals": 6
       },
       "refSizeBase": "0.1",
-      "minFillBase": "0.001"
+      "minFillBase": "0.001",
+      "demoPrice": "1448"
     },
     {
       "symbol": "WBTC/USDC",
@@ -71,23 +107,8 @@
         "decimals": 6
       },
       "refSizeBase": "0.01",
-      "minFillBase": "0.0001"
-    },
-    {
-      "symbol": "STRK/ETH",
-      "id": "0xe3c975ad9b987c98d163846af6191890b096df17152b621d66231a940efb11",
-      "base": {
-        "symbol": "STRK",
-        "address": "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
-        "decimals": 18
-      },
-      "quote": {
-        "symbol": "ETH",
-        "address": "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
-        "decimals": 18
-      },
-      "refSizeBase": "1000",
-      "minFillBase": "1"
+      "minFillBase": "0.0001",
+      "demoPrice": "47840"
     }
   ],
   "tokens": {
@@ -112,5 +133,5 @@
       "feed": "WBTC/USD"
     }
   },
-  "pairsTx": "0x6e362a58febfada847ede66f7b5f5f2da83903a9a770ae11cc38318c959f7a7"
+  "pairsTx": "0x7be7f22d4501d4602fab0d3001175a917ad001aef375d485832b76ed19f0adf"
 }

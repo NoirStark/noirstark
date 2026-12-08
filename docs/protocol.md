@@ -130,12 +130,13 @@ Pairs live on mainnet (all read through the Pragma adapter):
 
 | pair | pair id |
 |---|---|
+| STRK/ETH | `0xe3c975ad9b987c98d163846af6191890b096df17152b621d66231a940efb11` |
+| STRK/WBTC | `0x190180ceb263ccc647555d702785f327a4b6db2bdc4ed02321621fdce759bc4` |
 | STRK/USDC | `0x5a530b3e7a7c9693ff7a7b8762c5592c2b6def7c79fa149db2c689a7378d77e` |
 | ETH/USDC | `0x363fed9bfc2aa259346ff4b21403dd6812f07e89d18b9226b1eba4ed0796b95` |
 | WBTC/USDC | `0x764ba45e33420d09ee0ea3617da3a56aaf735e7e920aecf4fc4577ac176d82a` |
-| STRK/ETH | `0xe3c975ad9b987c98d163846af6191890b096df17152b621d66231a940efb11` |
 
-Feeds and pairs tx: [`0x6e362a58fe…`](https://voyager.online/tx/0x6e362a58febfada847ede66f7b5f5f2da83903a9a770ae11cc38318c959f7a7).
+Feeds and pairs txs: [`0x6e362a58…`](https://voyager.online/tx/0x6e362a58febfada847ede66f7b5f5f2da83903a9a770ae11cc38318c959f7a7), [`0x7be7f22d…`](https://voyager.online/tx/0x7be7f22d4501d4602fab0d3001175a917ad001aef375d485832b76ed19f0adf).
 
 
 ## Deployed · Starknet Sepolia
