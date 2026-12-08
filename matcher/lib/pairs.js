@@ -5,8 +5,12 @@ import { hash } from 'starknet';
 export function loadPairs(path = new URL('../pairs.json', import.meta.url)) {
   if (process.env.DEPLOYMENT) {
     const d = JSON.parse(readFileSync(process.env.DEPLOYMENT, 'utf8'));
+    const network = d.network === 'mainnet' ? 'SN_MAIN' : 'SN_SEPOLIA';
+    if (Array.isArray(d.pairs) && d.pairs.length) {
+      return d.pairs.map((p) => ({ ...p, network, demoPrice: p.demoPrice ?? '1' }));
+    }
     const base = { symbol: 'STRK', address: d.pair.base, decimals: d.pair.baseDecimals }, quote = { symbol: 'USDC', address: d.pair.quote, decimals: d.pair.quoteDecimals };
-    return [{ symbol: d.pair.symbol, base, quote, id: d.pair.id, network: d.network === 'mainnet' ? 'SN_MAIN' : 'SN_SEPOLIA', demoPrice: '0.066', refSizeBase: '1000', minFillBase: '1' }];
+    return [{ symbol: d.pair.symbol, base, quote, id: d.pair.id, network, demoPrice: '0.066', refSizeBase: '1000', minFillBase: '1' }];
   }
   const cfg = JSON.parse(readFileSync(path, 'utf8'));
   return cfg.pairs.map((p) => {
