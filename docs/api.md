@@ -1,0 +1,88 @@
+# Matcher API · v1
+
+The terminal at noirstark.com is one client. Anything that can do X25519, AES-GCM and a SNIP-12 signature can be another. This page is the whole surface: six endpoints, one envelope format, one typed message.
+
+## 1. Base URL and mode
+
+| Setting | Value |
+|---|---|
+| Base URL | `https://matcher-production-5790583a.up.railway.app` |
+| Mode | `account` on mainnet: intents are signed by a Starknet account and settled with public ERC-20 transfers |
+| Chain | `0x534e5f4d41494e` (SN_MAIN) |
+| Batch period | 60 s, read it from `/v1/health` |
+| Rate limit | 60 `POST /v1/orders` per minute per IP |
+| CORS | open, `*` |
+
+Every response is JSON. Errors are `{ "error": "…" }` with a 4xx status.
+
+## 2. Endpoints
+
+| Method | Path | Returns |
+|---|---|---|
+| GET | `/v1/health` | `{ ok, batchMs, live, batches }` · live = open intents, batches = settled so far |
+| GET | `/v1/pubkey` | `{ publicKey, chainId, domain, mode, helper }` · publicKey is the X25519 key you seal to, helper is the settlement contract |
+| GET | `/v1/pairs` | `[{ id, symbol, base, quote, minFillBase }]` · id is the pair felt used inside intents |
+| GET | `/v1/batches` | last 50 settled batches: `[{ batchId, pair, fills, ts, mode, txHash }]` · counts and hashes only, never sizes |
+| POST | `/v1/orders` | body = sealed envelope · returns `{ id, hash, nextBatchIn }` |
+| GET | `/v1/orders/:id?view=<viewKey>` | `{ id, pair, side, maxSize, remaining, cancelled, fills[] }` · needs the view key you sealed in |
+| POST | `/v1/orders/:id/cancel` | body `{ viewKey }` · stops the matcher from crossing it. To make it dead on chain, call `cancel_intent` on the contract |
+
+The matcher stores hashes, sizes and fills in RAM only. Intents are dropped one hour after they expire. Signatures are never written to disk.
+
+## 3. The intent
+
+What you sign, SNIP-12 revision 1, domain `NoirStark` version `1`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| trader | ContractAddress | the account that signs and whose tokens move |
+| pair | felt | pair id from `/v1/pairs` |
+| side | u128 | 0 = buy base, 1 = sell base |
+| maxSize | u256 | base units, raw (18 decimals for STRK and ETH, 8 for WBTC) |
+| limitPxX128 | u256 | worst price you accept, quote raw units per base raw unit, Q128.128 |
+| expiry | timestamp | unix seconds, the contract refuses to settle after it |
+| nonce | felt | any random felt, makes the hash unique |
+
+The contract recomputes the same hash in Cairo (`intent_hash`) and verifies the signature through the account's `is_valid_signature`. The SDK pins both sides with a parity test.
+
+## 4. The envelope
+
+```
+payload   = { intent, signature: [r, s], viewKey }
+eph       = X25519 keypair, fresh per order
+shared    = X25519(eph.private, matcher.publicKey)
+key       = HKDF-SHA256(shared, salt = eph.public, info = "noirstark/seal/v1")
+envelope  = { v: 1, epk: b64(eph.public), iv: b64(12 random bytes), ct: b64(AES-GCM(key, iv, JSON(payload))) }
+```
+
+Only the matcher can open it. The `viewKey` is a random felt you keep: it is the only credential for reading or cancelling the order later.
+
+## 5. Before you submit
+
+The contract moves tokens with `transfer_from`, so the account must approve the settlement contract first, once per token: the quote token for buys, the base token for sells. Allowance must cover size × limit price. The terminal shows the exact amount; the contract address is in `/v1/pubkey` as `helper`.
+
+## 6. Minimal client
+
+```js
+import { intentTypedData } from './sdk/typedData.js';
+import { seal, randomFelt } from './sdk/seal.js';
+
+const M = 'https://matcher-production-5790583a.up.railway.app';
+const pub = await (await fetch(`${M}/v1/pubkey`)).json();
+const pair = (await (await fetch(`${M}/v1/pairs`)).json()).find((p) => p.symbol === 'STRK/USDC');
+
+const intent = { trader: account.address, pair: pair.id, side: 0, maxSize: '20000000000000000000',
+  limitPxX128: '…', expiry: Math.floor(Date.now() / 1000) + 1800, nonce: randomFelt() };
+const sig = await account.signMessage(intentTypedData(intent, pub.chainId));
+const viewKey = randomFelt();
+const env = await seal({ intent, signature: [sig.r, sig.s], viewKey }, pub.publicKey);
+
+const { id } = await (await fetch(`${M}/v1/orders`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(env) })).json();
+const status = await (await fetch(`${M}/v1/orders/${id}?view=${viewKey}`)).json();
+```
+
+`deploy/mainnet-cross.mjs` in the repository is a complete example: two accounts, a buy and a sell, allowances, submission and the wait for the batch.
+
+## 7. What the matcher can and cannot do
+
+It sees opened intents in RAM and can refuse to cross you. It cannot move funds, set a price outside the oracle band, overfill, replay a batch or settle an intent you did not sign. Every one of those is checked by the contract, not by the matcher. Read the [protocol](./) for the full list.

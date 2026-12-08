@@ -127,6 +127,16 @@ section{padding:120px 0}
 @media(max-width:820px){.parts{grid-template-columns:1fr}}
 
 /* spec strip */
+.oracle{margin-top:56px;border:1px solid var(--line2);padding:26px 28px 22px;background:var(--noir)}
+.ohead{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ohead .mono{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.oracle table{width:100%;border-collapse:collapse;margin-top:18px;font-family:var(--mono);font-size:13.5px}
+.oracle th{text-align:left;font-weight:500;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding:10px 8px;border-bottom:1px solid var(--line2)}
+.oracle td{padding:12px 8px;border-bottom:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.oracle td:first-child{color:var(--ink)}.oracle td.v{color:#fff}
+.oracle td.ok{color:#8fd3a6}.oracle td.bad{color:var(--coral)}
+.onote{margin:16px 0 0;font-size:13.5px;color:var(--mute)}.onote code{font-family:var(--mono);color:var(--ink2)}
+@media(max-width:820px){.oracle{overflow-x:auto}.oracle table{min-width:640px}}
 .spec{margin-top:80px;display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .spec div{flex:1 1 180px;padding:22px 24px 22px 0;margin-right:24px;border-right:1px solid var(--line)}
 .spec div:last-child{border-right:0}
@@ -230,7 +240,7 @@ footer nav a:hover{color:var(--tint)}
   <div class="parts">
     <div class="reveal"><div class="tag">STRK20</div><h3>Shielded settlement, native</h3><p>STRK20 gives every ERC-20 a shielded mode with viewing keys. Both legs of a fill move inside it, so the pool brings no notes, no mixer and no trust assumptions of its own.</p></div>
     <div class="reveal"><div class="tag">STRK20 anonymizers</div><h3>A helper the pool calls, not you</h3><p>NoirStark is a STRK20 anonymizer: the pool withdraws your size to it and calls <code>privacy_invoke</code>. Your fills come back as fresh private notes. No account, no signature, no address.</p></div>
-    <div class="reveal"><div class="tag">Ekubo oracle</div><h3>A mid the chain reads itself</h3><p>The settlement contract calls the Ekubo TWAP and rejects any fill more than 50 bps away. The matcher cannot cheat on price, even if it wanted to.</p></div>
+    <div class="reveal"><div class="tag">Pragma oracle</div><h3>A mid the chain reads itself</h3><p>The settlement contract reads Pragma's multi-source medians through a small adapter and rejects any fill more than 50 bps away. The matcher cannot cheat on price, even if it wanted to.</p></div>
     <div class="reveal"><div class="tag">S-two</div><h3>The road to fully dark fills</h3><p>With S-two in WASM, a trader proves a fill is valid without publishing its size. That is v1: sizes leave calldata, and settlement follows Starknet to its post-quantum L1.</p></div>
   </div>
   <div class="spec reveal">
@@ -239,6 +249,11 @@ footer nav a:hover{color:var(--tint)}
     <div><div class="v">0</div><div class="l">price discovery in the pool</div></div>
     <div><div class="v">5</div><div class="l">pairs live on mainnet · STRK, ETH, WBTC, USDC</div></div>
     <div><div class="v">28<b>+9</b></div><div class="l">Cairo + JS tests, hash parity pinned</div></div>
+  </div>
+  <div class="oracle reveal" id="oracle">
+    <div class="ohead"><div class="eyebrow">Oracle · mainnet · live</div><span class="mono" id="oracleAt">reading the chain…</span></div>
+    <table><thead><tr><th>pair</th><th>reference mid</th><th>feeds</th><th>sources</th><th>age</th></tr></thead><tbody id="oracleRows"></tbody></table>
+    <p class="onote">Mids come from <code>reference_mid_x128</code> on the settlement contract, the same call it makes before every fill. Feed age and source counts come straight from Pragma. A feed older than one hour or with fewer than three sources makes the contract refuse to settle.</p>
   </div>
 </div></section>
 
@@ -260,7 +275,7 @@ footer nav a:hover{color:var(--tint)}
 
 <footer><div class="wrap">
   <div>
-    <nav aria-label="Footer"><a href="docs/">Protocol</a><a href="https://x.com/NoirStarkHQ">X</a><a href="app/">Terminal</a></nav>
+    <nav aria-label="Footer"><a href="docs/">Protocol</a><a href="docs/api.html">API</a><a href="https://x.com/NoirStarkHQ">X</a><a href="app/">Terminal</a></nav>
     <div class="ca" id="ca"><span class="k">$NOIRSTARK · Solana · CA</span><code>C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir</code><button type="button" onclick="navigator.clipboard.writeText('C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir');this.textContent='Copied'">Copy</button></div>
     <p class="disc">The token confers no rights over the protocol, no revenue and no governance. NoirStark is experimental, unaudited software. v0 runs with a single matcher operator who can see sealed orders and can refuse to cross, but cannot move funds, change prices or settle a fill you did not sign. The settlement tape above lists real batches settled on Starknet mainnet, read from the matcher. Nothing here is financial advice.</p>
   </div>
@@ -298,7 +313,7 @@ footer nav a:hover{color:var(--tint)}
     if (!reduce) { lx += (tx - lx) * .06; ly += (ty - ly) * .06; }
     const breathe = reduce ? 0 : Math.sin(t * .8) * .06;
     let Lx = lx, Ly = ly, Lz = .78 + breathe; const ll = Math.hypot(Lx, Ly, Lz); Lx /= ll; Ly /= ll; Lz /= ll;
-    if (!reduce && now - lastPulse > PERIOD) { lastPulse = now; pulse = now; printRow(); }
+    if (!reduce && now - lastPulse > PERIOD) { lastPulse = now; pulse = now; }
     const pp = pulse < 0 ? 1 : Math.min(1, (now - pulse) / 1400);
     const step = R / 23;
     for (let gy = -R; gy <= R; gy += step) for (let gx = -R; gx <= R; gx += step) {
@@ -332,7 +347,7 @@ footer nav a:hover{color:var(--tint)}
     rim.addColorStop(0, 'rgba(236,121,107,0)'); rim.addColorStop(.45, '#EC796B'); rim.addColorStop(1, 'rgba(225,117,177,.0)');
     ctx.beginPath(); ctx.arc(cx, cy, R + 1.5, -.18, 1.75); ctx.strokeStyle = rim; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.stroke();
     // batch pulse
-    if (!reduce && now - lastPulse > PERIOD) { lastPulse = now; pulse = now; pick(); printRow(); }
+    if (!reduce && now - lastPulse > PERIOD) { lastPulse = now; pulse = now; pick(); }
     const pp = pulse < 0 ? 1 : Math.min(1, (now - pulse) / 1400);
     // points
     const proj = [];
@@ -359,6 +374,30 @@ footer nav a:hover{color:var(--tint)}
     if (!reduce) requestAnimationFrame(frame);
   }
   function pick() { pairs = []; for (let i = 0; i < 7; i++) pairs.push([Math.floor(Math.random() * N), Math.floor(Math.random() * N)]); }
+  /* ---- oracle panel: reference mids from the contract, feed health from Pragma ---- */
+  (async function oracle() {
+    const RPC = 'https://starknet-rpc.publicnode.com', SETTLEMENT = '0x2f670c7bbd1ddee48691c6c2abb6ddcaeafc78304468d4105160440dbdfafe', PRAGMA = '0x2a85bd616f912537c50a49a4076db02c00b29b2cdc8a197ce92ed1837fa875b';
+    const PAIRS = [['STRK/ETH','0xe3c975ad9b987c98d163846af6191890b096df17152b621d66231a940efb11',18,18,'STRK/USD','ETH/USD'],['STRK/WBTC','0x190180ceb263ccc647555d702785f327a4b6db2bdc4ed02321621fdce759bc4',18,8,'STRK/USD','WBTC/USD'],['STRK/USDC','0x5a530b3e7a7c9693ff7a7b8762c5592c2b6def7c79fa149db2c689a7378d77e',18,6,'STRK/USD','USDC/USD'],['ETH/USDC','0x363fed9bfc2aa259346ff4b21403dd6812f07e89d18b9226b1eba4ed0796b95',18,6,'ETH/USD','USDC/USD'],['WBTC/USDC','0x764ba45e33420d09ee0ea3617da3a56aaf735e7e920aecf4fc4577ac176d82a',8,6,'WBTC/USD','USDC/USD']];
+    const rows = document.getElementById('oracleRows'), at = document.getElementById('oracleAt'); if (!rows) return;
+    const call = async (to, selector, calldata) => { const r = await (await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'starknet_call', params: [{ contract_address: to, entry_point_selector: selector, calldata }, 'latest'] }) })).json(); if (r.error) throw new Error(r.error.message); return r.result.map(BigInt); };
+    const feltOf = (str) => '0x' + Array.from(new TextEncoder().encode(str), (b) => b.toString(16).padStart(2, '0')).join('');
+    const MID = '0x3d4b877384d3993a46550ba49855bd4837330a0cc8782dbe4fde9af0e7c094d', MED = '0x24b869ce68dd257b370701ca16e4aaf9c6483ff6805d04ba7661f3a0b6ce59'; // reference_mid_x128 · get_data_median
+    const price = (x, bd, qd) => { const v = x * 10n ** BigInt(bd) * 100000000n / 10n ** BigInt(qd) / (1n << 128n); const n = Number(v) / 1e8; return n >= 100 ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : n >= 1 ? n.toFixed(4) : n.toPrecision(4); };
+    const ago = (s) => s < 90 ? s + ' s' : Math.round(s / 60) + ' min';
+    async function refresh() {
+      try {
+        const now = Math.floor(Date.now() / 1000); const feeds = {}; let html = '';
+        for (const f of ['STRK/USD', 'USDC/USD', 'ETH/USD', 'WBTC/USD']) { const r = await call(PRAGMA, MED, ['0x0', feltOf(f)]); feeds[f] = { age: now - Number(r[2]), n: Number(r[3]) }; }
+        for (const [sym, id, bd, qd, fb, fq] of PAIRS) {
+          const m = await call(SETTLEMENT, MID, [id]); const x = m[0] + (m[1] << 128n);
+          const a = Math.max(feeds[fb].age, feeds[fq].age), n = Math.min(feeds[fb].n, feeds[fq].n), ok = a < 3600 && n >= 3;
+          html += `<tr><td>${sym}</td><td class="v">${price(x, bd, qd)} <span style="color:var(--mute)">${sym.split('/')[1]}</span></td><td>${fb} · ${fq}</td><td class="${ok ? 'ok' : 'bad'}">${feeds[fb].n} · ${feeds[fq].n}</td><td class="${ok ? 'ok' : 'bad'}">${ago(a)}</td></tr>`;
+        }
+        rows.innerHTML = html; at.textContent = 'read at ' + new Date().toISOString().slice(11, 19) + ' UTC · refreshes every 60 s';
+      } catch (e) { at.textContent = 'rpc unreachable · ' + (e.message || '').slice(0, 40); }
+    }
+    refresh(); setInterval(refresh, 60000);
+  })();
   /* ---- the tape: real batches from the hosted matcher (hashes and a count, nothing else) ---- */
   const list = document.getElementById('tapeList'), tape = document.getElementById('tape'), lbl = document.getElementById('tapeLbl');
   const MATCHER = 'https://matcher-production-5790583a.up.railway.app';
