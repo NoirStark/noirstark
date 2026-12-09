@@ -1,6 +1,6 @@
 # Matcher API · v1
 
-The terminal at noirstark.com is one client. Anything that can do X25519, AES-GCM and a SNIP-12 signature can be another. This page is the whole surface: six endpoints, one envelope format, one typed message.
+The terminal at noirstark.com is one client. Anything that can do X25519, AES-GCM and a SNIP-12 signature can be another. This page is the whole surface: seven endpoints, one envelope format, one typed message.
 
 ## 1. Base URL and mode
 
