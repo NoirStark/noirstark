@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.h{font-size:70px;max-width:900px}.p{margin-top:24px;max-width:860px}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:16px}
+.tbl{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{border:1px solid rgba(237,235,245,.16);background:#090924;padding:20px 26px;font-family:"Spline Sans Mono",monospace;font-size:15.5px;line-height:1.5;color:#A9ACC9}
+.col .t{font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(237,235,245,.12)}
+.col.no .t{color:#EC796B}.col.yes .t{color:#6F73A0}
+.col div+div{margin-top:7px}.col b{color:#fff;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">Update 08 · 17 Dec 2026 · shipped</div>
+<div class="mid">
+<div class="h">The trust model, <b>written down.</b></div>
+<div class="p">One page: what the matcher can do, what the owner can do, and the line of Cairo that stops everything else. <b>No upgrade function, no proxy.</b> What is deployed is what runs.</div>
+<div class="tbl">
+<div class="col yes"><div class="t">the matcher can</div><div>see your side, size and limit before the cross (v0, single operator)</div><div>refuse or delay your intent · it expires on its own</div></div>
+<div class="col no"><div class="t">the matcher cannot</div><div><b>move funds</b> without a fill you signed</div><div><b>pick a price</b> · contract reads the oracle, 50 bps band</div><div><b>fabricate or resize</b> a fill · both signatures checked</div><div><b>overfill, replay</b> or fill a cancelled intent</div><div><b>keep the fee</b> · it goes to the treasury in the same tx</div></div>
+</div></div>
+<div class="foot"><span>Trust model · <b>noirstark.com/docs/trust</b></span><span>@NoirStarkHQ</span></div></div></body></html>

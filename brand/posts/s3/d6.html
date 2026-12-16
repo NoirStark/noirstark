@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;flex:1;margin-top:10px}
+.h{font-size:64px;max-width:720px}.p{margin-top:26px;max-width:660px}
+.vs{display:grid;grid-template-columns:1fr;gap:14px}
+.vs div{border:1px solid rgba(237,235,245,.16);background:#090924;padding:22px 26px;font-family:"Spline Sans Mono",monospace;font-size:14.5px;line-height:1.55;color:#A9ACC9}
+.vs small{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:10px;color:#6F73A0}
+.vs b{color:#fff;font-weight:500}.vs div.us{border-color:#EC796B}.vs div.us small{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 13 · 17 Dec 2026 · the reference price</div>
+<div class="split"><div>
+<div class="h">A pool mid is one swap away. <b>A median is not.</b></div>
+<div class="p">We could have read the mid from a DEX pool. One large swap moves it, every cross in the batch follows, and the swapper is on the other side. Pragma's feeds are a <b>median of independent sources</b>, and the contract refuses any feed with fewer than three.</div>
+</div>
+<div class="vs">
+<div><small>single pool mid</small>one trade moves it · whoever moves it sets the price for the whole batch, and takes the other side</div>
+<div class="us"><small>pragma median · what we use</small><b>≥ 3 sources, ≤ 1 h old</b>, median of all of them · moving it means moving several venues at once · stale or thin feed = <b>contract refuses to settle</b></div>
+</div></div>
+<div class="foot"><span>Oracle panel · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

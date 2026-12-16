@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.b.center{align-items:center;text-align:center}
+.b.center .eyebrow{justify-content:center}.b.center .eyebrow::before{display:none}
+.h{font-size:62px;max-width:1300px;margin-left:auto;margin-right:auto}
+.b.center .foot{width:100%}
+.p{margin:26px auto 0;max-width:820px}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-bottom:16px}
+.ex{margin-top:44px;display:grid;grid-template-columns:repeat(3,300px);gap:16px}
+.ex div{border:1px solid rgba(237,235,245,.16);background:#090924;padding:22px 20px;font-family:"Spline Sans Mono",monospace}
+.ex small{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0;margin-bottom:10px}
+.ex b{display:block;font-size:26px;font-weight:500;color:#fff}.ex span{display:block;font-size:13.5px;color:#A9ACC9;margin-top:8px}
+.ex div:last-child{border-color:#EC796B}.ex div:last-child b{color:#EC796B}
+</style></head><body><div class="b center">
+<div class="eyebrow">Tech 10 · 17 Dec 2026 · the fee leg</div>
+<div class="mid">
+<div class="h">The buyer pays the mid.<br><b>The seller gets the mid minus 10 bps.</b></div>
+<div class="p">The fee lives on the quote leg, inside the same transaction as the fill. The contract moves <b>quote − fee</b> to the seller and <b>fee</b> to the treasury, then emits the fill. There is no separate payment, no invoice, nothing to collect later.</div>
+<div class="ex"><div><small>buyer pays</small><b>1,000.00 USDC</b><span>exactly size × mid</span></div><div><small>seller receives</small><b>999.00 USDC</b><span>quote − 10 bps</span></div><div><small>treasury receives</small><b>1.00 USDC</b><span>same tx, public address</span></div></div>
+</div>
+<div class="foot"><span>Starknet mainnet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>
