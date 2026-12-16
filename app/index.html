@@ -46,7 +46,7 @@ select:focus,input:focus{border-color:var(--acc)}
 .env::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,var(--bg2))}
 .env b{color:var(--acc);font-weight:500;display:block;margin-bottom:6px;letter-spacing:.2em}
 .main{display:grid;grid-template-rows:auto 1fr;}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
 .stats div{padding:18px 22px;border-right:1px solid var(--line)}
 .stats div:last-child{border-right:0}
 .stats .v{font-family:var(--sans);font-weight:300;font-size:30px;letter-spacing:-.02em;line-height:1}
@@ -96,6 +96,7 @@ dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px
     <select id="expiry"><option value="900">15 minutes</option><option value="3600" selected>1 hour</option><option value="14400">4 hours</option><option value="86400">24 hours</option></select>
     <div class="ref"><span>reference mid</span><b id="mid">—</b></div>
     <div class="ref" style="border-top:0;margin-top:0"><span>next cross</span><b class="cd" id="next">—</b></div>
+    <div class="ref" style="border-top:0;margin-top:0"><span>protocol fee</span><b id="feeLine">—</b></div>
     <button class="ghost" id="approve" hidden style="width:100%;margin-top:18px;padding:13px">Approve NoirStark to spend</button>
     <button class="submit" id="submit">Seal &amp; submit</button>
     <p class="note" id="hint">Signs a SNIP-12 intent with your account, seals it to the matcher's X25519 key, and posts the envelope. No funds move until a cross is verified on chain.</p>
@@ -119,6 +120,7 @@ dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px
       <div><div class="v" id="sBatches">0</div><div class="l">batches settled</div></div>
       <div><div class="v" id="sFills">0</div><div class="l">fills · yours</div></div>
       <div><div class="v" id="sBand">±50</div><div class="l">bps oracle band</div></div>
+      <div><div class="v" id="sFee">—</div><div class="l">bps protocol fee</div></div>
     </div>
     <div class="panes">
       <section class="pane">
@@ -213,6 +215,22 @@ async function connectWallet() {
   catch (e) { toast('Wallet refused: ' + (e.message ?? e)); }
 }
 $('#connect').onclick = connectWallet;
+
+// ---------- risk parameters straight from the chain: band, batch period, fee ----------
+const SETTLEMENT_MAINNET = '0x2f670c7bbd1ddee48691c6c2abb6ddcaeafc78304468d4105160440dbdfafe';
+const SEL_RISK = '0x357fefc88a574608aedf857c111706f4dd28d0b0a424b2f635238079852687a';
+async function pullRisk() {
+  try {
+    const rpc = state.rpc ?? 'https://starknet-rpc.publicnode.com';
+    const r = await (await fetch(rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'starknet_call', params: [{ contract_address: state.helper ?? SETTLEMENT_MAINNET, entry_point_selector: SEL_RISK, calldata: [] }, 'latest'] }) })).json();
+    if (!r.result) return;
+    const band = Number(r.result[0]), fee = Number(r.result[2]);
+    state.feeBps = fee;
+    $('#sBand').textContent = '±' + band; $('#sFee').textContent = fee;
+    $('#feeLine').textContent = fee === 0 ? 'none' : fee + ' bps · on the quote leg';
+  } catch {}
+}
+pullRisk(); setInterval(pullRisk, 120000);
 
 // ---------- account mode (mainnet): approve the settlement contract as ERC-20 spender ----------
 const u256cd = (v) => { const b = BigInt(v); return ['0x' + (b & ((1n << 128n) - 1n)).toString(16), '0x' + (b >> 128n).toString(16)]; };

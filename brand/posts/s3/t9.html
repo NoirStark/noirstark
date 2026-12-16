@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 600px;gap:80px;align-items:center;flex:1;margin-top:10px}
+.h{font-size:68px;max-width:760px}.p{margin-top:28px;max-width:700px}
+.q{margin-top:30px;padding-left:22px;border-left:2px solid #EC796B;font-family:"Spline Sans Mono",monospace;font-size:15px;line-height:1.6;color:#A9ACC9;max-width:640px}
+.q b{color:#fff;font-weight:500}.q small{display:block;margin-top:8px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0}
+.stack{display:flex;flex-direction:column;gap:0}
+.lay{border:1px solid rgba(237,235,245,.16);background:#090924;padding:24px 28px;font-family:"Spline Sans Mono",monospace}
+.lay small{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0;margin-bottom:10px}
+.lay b{display:block;font-size:22px;font-weight:500;color:#fff}
+.lay span{display:block;font-size:14px;color:#A9ACC9;margin-top:6px;line-height:1.5}
+.lay.us{border-color:#EC796B}.lay.us small{color:#EC796B}
+.link{display:flex;align-items:center;gap:14px;padding:12px 28px;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#EC796B}
+.link::before{content:"";width:1px;height:26px;background:#EC796B;margin-left:6px}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 09 · 16 Dec 2026 · on Starknet L1</div>
+<div class="split"><div>
+<div class="h">Apps stay on L2.<br><b>That is where we live.</b></div>
+<div class="p">Starknet's new post-quantum L1 will hold STRK and do almost nothing else. <b>Contracts stay on L2</b>, and L2 settles to L1 with STARK proofs. NoirStark is an L2 contract that re-verifies every fill. When native settlement lands, every cross inherits the L1's guarantees. No migration, no new code.</div>
+<div class="q">"Applications and smart contracts will run on Starknet L2. Once native settlement is in place, L1 will use STARK proofs to verify that L2 transactions were processed correctly."<small>@Starknet · Inside Starknet L1 · 15 Dec 2026</small></div>
+</div>
+<div class="stack">
+<div class="lay us"><small>Starknet L2 · today</small><b>NoirStark settlement</b><span>Cairo contract. Reads the Pragma mid, checks the band, verifies every SNIP-12 signature, settles the batch.</span></div>
+<div class="link">STARK proof of every L2 block</div>
+<div class="lay"><small>Starknet L1 · 2027</small><b>Hash-based base layer</b><span>Holds STRK. Hash-only signatures and proofs. Verifies that L2 ran correctly, including our fills.</span></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>
