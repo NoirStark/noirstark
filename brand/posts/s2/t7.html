@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base2.css"></head><body><div class="b">
+<div class="spine"><span class="n">TECH 07</span><span class="dot"></span><span class="s">expiry</span></div>
+<div class="main"><div class="kick">Getting out</div>
+<div class="h">Intents <b>die on their own.</b></div>
+<div class="p">Every intent carries a deadline you chose. After it, the contract will not settle it, whatever the matcher sends. <b>Nothing can get stuck</b>, because nothing was ever locked: your tokens stay in your account until the moment a fill moves them.</div>
+<div class="p">Want it dead now? Tell the matcher with your view key, or call <b>cancel_intent</b> on chain and no operator can ever fill it.</div></div>
+<div class="card"><div class="t">three ways out</div>
+<div class="row"><span class="v">expiry passes</span><span class="k">automatic · on chain</span></div>
+<div class="row"><span class="v">POST /orders/:id/cancel</span><span class="k">instant · matcher</span></div>
+<div class="row"><span class="v">cancel_intent(intent)</span><span class="k">final · on chain</span></div>
+<div class="row" style="margin-top:12px"><span class="k">custody</span><span class="c">none, ever</span></div>
+<div class="row"><span class="k">matcher memory</span><span class="v">dropped at expiry + 1 h</span></div></div>
+<div class="foot"><span>NoirSettlement · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

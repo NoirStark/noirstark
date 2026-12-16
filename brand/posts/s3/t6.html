@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 1fr;gap:80px;flex:1;align-items:center}
+.h{font-size:88px}.p{margin-top:26px;font-size:20px}
+.fields{font-family:"Spline Sans Mono",monospace;font-size:18px}
+.fields div{display:grid;grid-template-columns:40px 1fr auto;gap:18px;padding:13px 0;border-bottom:1px solid rgba(237,235,245,.1);color:#A9ACC9;align-items:baseline}
+.fields div:first-child{border-top:1px solid rgba(237,235,245,.2)}
+.fields i{font-style:normal;color:#EC796B;font-size:12px;letter-spacing:.2em}.fields b{color:#fff;font-weight:500}.fields span{color:#6F73A0;font-size:15px}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 06 · what your wallet actually signs</div>
+<div class="split"><div><div class="h">Seven fields.<br><b>Nothing else.</b></div>
+<div class="p">A SNIP-12 typed message. Your wallet shows every field before you sign; the contract recomputes the same hash in Cairo before it trusts the signature. <b>No blanket approval of whatever the matcher sends.</b></div></div>
+<div class="fields">
+<div><i>01</i><b>trader</b><span>ContractAddress</span></div>
+<div><i>02</i><b>pair</b><span>felt</span></div>
+<div><i>03</i><b>side</b><span>u128 · 0 buy · 1 sell</span></div>
+<div><i>04</i><b>maxSize</b><span>u256 · base units</span></div>
+<div><i>05</i><b>limitPxX128</b><span>u256 · worst price</span></div>
+<div><i>06</i><b>expiry</b><span>timestamp</span></div>
+<div><i>07</i><b>nonce</b><span>felt · random</span></div>
+</div></div>
+<div class="foot"><span>sdk/typedData.js · hashing.cairo · parity test · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

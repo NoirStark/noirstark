@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base2.css"></head><body><div class="b">
+<div class="spine"><span class="n">TECH 05</span><span class="dot"></span><span class="s">the envelope</span></div>
+<div class="main"><div class="kick">How an order travels</div>
+<div class="h">Sealed to one key,<br><b>opened by one process.</b></div>
+<div class="p">Your client makes a fresh X25519 key for every order, derives a shared secret with the matcher's public key, and encrypts the intent with AES-GCM. <b>The matcher is the only thing that can open it</b>, and the ephemeral key is thrown away.</div>
+<div class="p">Inside travels one more secret: a view key you keep. It is the only credential for reading or cancelling the order later.</div></div>
+<div class="card"><div class="t">sdk/seal.js</div>
+<pre><span class="k">eph    </span> = X25519 keypair, per order
+<span class="k">shared </span> = X25519(eph.priv, matcher.pub)
+<span class="k">key    </span> = HKDF(shared, salt=eph.pub,
+                info=<span class="c">"noirstark/seal/v1"</span>)
+<span class="k">ct     </span> = AES-GCM(key, iv, payload)
+
+{ v:1, epk, iv, ct }   <span class="k">← what is sent</span>
+{ intent, signature, viewKey }  <span class="k">← inside</span></pre></div>
+<div class="foot"><span>SDK · <b>noirstark.com/docs/api</b></span><span>@NoirStarkHQ</span></div></div></body></html>

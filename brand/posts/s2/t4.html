@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base2.css"></head><body><div class="b">
+<div class="spine"><span class="n">TECH 04</span><span class="dot"></span><span class="s">replay</span></div>
+<div class="main"><div class="kick">Why a fill cannot happen twice</div>
+<div class="h">Nothing <b>replays.</b></div>
+<div class="p">Every batch carries an id the contract marks as seen. Every intent carries a running <b>filled</b> counter. A fill that would push an intent past its size, or a batch id that was already used, reverts before a single token moves.</div>
+<div class="p">Your signature authorises at most <b>maxSize</b>, once, across as many batches as it takes. Not one unit more.</div></div>
+<div class="card"><div class="t">settlement.cairo</div>
+<pre>assert(!self.batch_seen.read(batch_id),
+       <span class="c">'NOIR: batch replay'</span>);
+self.batch_seen.write(batch_id, true);
+
+let buy_filled = self.filled.read(buy_hash);
+assert(buy_filled + size <= buy.max_size,
+       <span class="c">'NOIR: buy overfill'</span>);
+self.filled.write(buy_hash, buy_filled + size);</pre></div>
+<div class="foot"><span>NoirSettlement · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

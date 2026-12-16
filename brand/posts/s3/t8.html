@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.h{max-width:900px}.p{margin-top:24px;max-width:900px;font-size:20px}
+.f{margin-top:50px;font-family:"Spline Sans Mono",monospace;font-size:34px;color:#fff;letter-spacing:-.01em;line-height:1.5}
+.f .k{color:#6F73A0}.f .c{color:#EC796B}
+.sub{margin-top:26px;font-family:"Spline Sans Mono",monospace;font-size:17px;color:#A9ACC9;line-height:1.8}
+.sub .v{color:#fff}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:30px}
+.b.center .mid{align-items:center}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 08 · where the mid comes from</div>
+<div class="mid">
+<div class="h">Two medians, <b>one division.</b></div>
+<div class="p">Pragma publishes a median per asset in USD from 8 to 11 sources. The adapter divides base by quote, fixes the decimals, and hands the contract a Q128 price in raw units. <b>No single exchange decides the mid.</b></div>
+<div class="f">px<sub class="k">x128</sub> = <span class="c">P(base/USD)</span> / <span class="c">P(quote/USD)</span> · 10<sup>quote_dec</sup> / 10<sup>base_dec</sup> · 2<sup>128</sup></div>
+<div class="sub">STRK/USDC today: <span class="v">0.04843</span> / <span class="v">0.99985</span> · 10<sup>6</sup> / 10<sup>18</sup> · 2<sup>128</sup><br>max_age <span class="v">3600 s</span> · min_sources <span class="v">3</span> · live sources <span class="v">8 to 11</span> · older or thinner → <span class="c">PRAGMA: stale</span></div>
+</div>
+<div class="foot"><span>contracts/src/pragma_oracle.cairo · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

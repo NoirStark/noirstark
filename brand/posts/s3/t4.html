@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:560px 1fr;gap:70px;flex:1;align-items:center}
+.h{font-size:84px}.p{margin-top:28px;font-size:20px}
+.code{background:#090924;border:1px solid rgba(237,235,245,.16);padding:30px 34px;font-family:"Spline Sans Mono",monospace;font-size:17.5px;line-height:1.75;color:#A9ACC9}
+.code .c{color:#EC796B}.code .v{color:#fff}.code .k{color:#6F73A0}
+.code pre{margin:0;font:inherit}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 04 · why a fill cannot happen twice</div>
+<div class="split"><div><div class="h">Nothing<br><b>replays.</b></div>
+<div class="p">Every batch id is marked as seen. Every intent carries a running <b>filled</b> counter. A used id or an overfill reverts before a single token moves. Your signature authorises at most maxSize, once, across as many batches as it takes.</div></div>
+<div class="code"><pre><span class="k">// settlement.cairo</span>
+assert(!self.batch_seen.read(batch_id), <span class="c">'NOIR: batch replay'</span>);
+<span class="v">self.batch_seen.write(batch_id, true);</span>
+
+let buy_filled = self.filled.read(buy_hash);
+assert(buy_filled + size &lt;= buy.max_size, <span class="c">'NOIR: buy overfill'</span>);
+<span class="v">self.filled.write(buy_hash, buy_filled + size);</span>
+
+let sell_filled = self.filled.read(sell_hash);
+assert(sell_filled + size &lt;= sell.max_size, <span class="c">'NOIR: sell overfill'</span>);
+<span class="v">self.filled.write(sell_hash, sell_filled + size);</span></pre></div></div>
+<div class="foot"><span>NoirSettlement · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base2.css"></head><body><div class="b">
+<div class="spine"><span class="n">TECH 02</span><span class="dot"></span><span class="s">pro-rata</span></div>
+<div class="main"><div class="kick">When the two sides do not match</div>
+<div class="h">Pro-rata, <b>not priority.</b></div>
+<div class="p">If buyers bring more size than sellers, every buyer fills the same fraction of their intent. <b>No queue, no time priority, no reason to be first.</b> Arriving a millisecond earlier buys you nothing, so nobody races.</div>
+<div class="p">What is left over stays sealed and waits for the next batch, until it fills or expires.</div></div>
+<div class="card"><div class="t">a heavy buy side</div>
+<pre><span class="k">buys  </span> A 60 000   B 40 000   = <span class="v">100 000</span>
+<span class="k">sells </span>                        = <span class="v"> 40 000</span>
+<span class="k">ratio </span> 40 000 / 100 000       = <span class="c">40 %</span>
+
+<span class="k">A fills</span> 24 000   <span class="k">rest</span> 36 000 → next batch
+<span class="k">B fills</span> 16 000   <span class="k">rest</span> 24 000 → next batch
+<span class="k">rounding</span> floor, dust to the last fill</pre></div>
+<div class="foot"><span>matcher/lib/auction.js · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

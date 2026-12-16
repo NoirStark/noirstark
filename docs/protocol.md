@@ -106,7 +106,7 @@ v0 trust: the operator sees opened intents in RAM and can censor. It cannot stea
 |---|---|---|
 | max_deviation_bps | 50 | 500 |
 | oracle_period (s) | 60 | — |
-| fee_bps | 0 | 30 |
+| fee_bps | 0 (mainnet: 10 since 16 Dec 2026) | 30 |
 | batch period | 60 s | — |
 
 ## 8. Verified on chain (devnet)

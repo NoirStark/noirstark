@@ -22,7 +22,7 @@
     "baseDecimals": 18,
     "quoteDecimals": 6
   },
-  "at": "2026-12-08T09:22:07.756Z",
+  "at": "2026-12-16T19:04:15.463Z",
   "oracleKind": "pragma",
   "pairs": [
     {
@@ -133,5 +133,8 @@
       "feed": "WBTC/USD"
     }
   },
-  "pairsTx": "0x7be7f22d4501d4602fab0d3001175a917ad001aef375d485832b76ed19f0adf"
+  "pairsTx": "0x7be7f22d4501d4602fab0d3001175a917ad001aef375d485832b76ed19f0adf",
+  "treasury": "0x8116c2e3a45a3e2006a79a301505fbc300a855d0cbee7398e766946a92f59e",
+  "feeBps": 10,
+  "feeTx": "0x1fabf6cd04fc0ab28a3c283ff77eec53c90e9c87215897d737b312b475b44ec"
 }

@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.h{font-size:60px}.p{font-size:19px;max-width:620px;padding-bottom:6px}
+.code{margin-top:44px;background:#090924;border:1px solid rgba(237,235,245,.16);padding:30px 36px;font-family:"Spline Sans Mono",monospace;font-size:19px;line-height:1.7;color:#A9ACC9;display:grid;grid-template-columns:auto 1fr;gap:0 30px}
+.code .n{color:#3F4270;text-align:right;user-select:none}
+.code .c{color:#EC796B}.code .k{color:#6F73A0}.code .v{color:#fff}
+.code .hl{background:rgba(236,121,107,.08);margin:0 -36px;padding:0 36px}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 03 · what stops a bad price</div>
+<div class="top"><div class="h">The chain reads the mid.<br><b>The matcher proposes.</b></div>
+<div class="p">Before anything moves, the contract calls the oracle on its own and checks the proposed price sits within <b>50 bps</b>. Outside the band the whole batch reverts. The owner can tighten the band, never widen it past 500.</div></div>
+<div class="code">
+<span class="n">286</span><span class="k">// 3. price: inside both limits and inside the oracle band</span>
+<span class="n">287</span><span>assert(price_x128 &lt;= buy.limit_px_x128, <span class="c">'NOIR: buy limit'</span>);</span>
+<span class="n">288</span><span>assert(price_x128 &gt;= sell.limit_px_x128, <span class="c">'NOIR: sell limit'</span>);</span>
+<span class="n">289</span><span class="v">let mid = self._oracle_mid(pair);</span>
+<span class="n">290</span><span>assert(</span>
+<span class="n">291</span><span class="v">    math::within_band(price_x128, mid, self.max_deviation_bps.read()),</span>
+<span class="n">292</span><span>    <span class="c">'NOIR: off reference'</span>,</span>
+<span class="n">293</span><span>);</span>
+</div>
+<div class="foot"><span>contracts/src/settlement.cairo · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

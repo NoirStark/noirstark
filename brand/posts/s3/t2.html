@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.h{max-width:1100px}
+.p{margin-top:26px;max-width:960px;font-size:20px}
+table{margin-top:48px;width:100%;border-collapse:collapse;font-family:"Spline Sans Mono",monospace;font-size:19px}
+th{text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;padding:0 0 14px;border-bottom:1px solid rgba(237,235,245,.2)}
+td{padding:16px 0;border-bottom:1px solid rgba(237,235,245,.08);color:#A9ACC9}td.v{color:#fff}td.c{color:#EC796B}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:30px}
+.b.center .mid{align-items:center}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 02 · when the sides do not match</div>
+<div class="mid">
+<div class="h"><b>Pro-rata,</b> not priority.</div>
+<div class="p">If buyers bring more size than sellers, every buyer fills the same fraction. <b>No queue, no time priority, no reason to be first</b>, so nobody races. What is left stays sealed for the next batch.</div>
+<table><thead><tr><th>intent</th><th>size</th><th>ratio</th><th>fills now</th><th>waits</th></tr></thead><tbody>
+<tr><td class="v">buy A</td><td>60 000</td><td class="c">40 %</td><td class="v">24 000</td><td>36 000 → next batch</td></tr>
+<tr><td class="v">buy B</td><td>40 000</td><td class="c">40 %</td><td class="v">16 000</td><td>24 000 → next batch</td></tr>
+<tr><td class="v">sells, total</td><td>40 000</td><td class="c">100 %</td><td class="v">40 000</td><td>0</td></tr>
+</tbody></table>
+</div>
+<div class="foot"><span>matcher/lib/auction.js · floor, dust to the last fill · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

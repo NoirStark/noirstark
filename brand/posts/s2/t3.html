@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base2.css"></head><body><div class="b">
+<div class="spine"><span class="n">TECH 03</span><span class="dot"></span><span class="s">the band</span></div>
+<div class="main"><div class="kick">What stops a bad price</div>
+<div class="h">The chain reads the mid.<br><b>The matcher proposes.</b></div>
+<div class="p">A fill arrives with a price. Before anything moves, the contract calls the oracle on its own and checks the price sits within <b>50 basis points</b> of what it just read. Outside the band, the whole batch reverts.</div>
+<div class="p">The owner can tighten the band, never widen it past 500. There is no code path where the matcher's number is trusted.</div></div>
+<div class="card"><div class="t">settlement.cairo</div>
+<pre><span class="k">// 3. price: inside both limits</span>
+<span class="k">//    and inside the oracle band</span>
+assert(px <= buy.limit,  <span class="c">'NOIR: buy limit'</span>);
+assert(px >= sell.limit, <span class="c">'NOIR: sell limit'</span>);
+let mid = self._oracle_mid(pair);
+assert(
+  math::within_band(px, mid, 50),
+  <span class="c">'NOIR: off reference'</span>,
+);</pre></div>
+<div class="foot"><span>NoirSettlement · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

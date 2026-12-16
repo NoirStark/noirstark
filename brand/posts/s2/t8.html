@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base2.css"></head><body><div class="b">
+<div class="spine"><span class="n">TECH 08</span><span class="dot"></span><span class="s">oracle math</span></div>
+<div class="main"><div class="kick">Where the mid comes from</div>
+<div class="h">Two medians, <b>one division.</b></div>
+<div class="p">Pragma publishes a median per asset in USD, aggregated from 8 to 11 sources. The adapter divides the base median by the quote median, fixes the decimals, and hands the contract a Q128 price in raw units. <b>No single exchange decides the mid.</b></div>
+<div class="p">Feeds older than an hour or with fewer than three sources are rejected, and the fill with them.</div></div>
+<div class="card"><div class="t">pragma_oracle.cairo</div>
+<pre><span class="k">px_x128</span> = P(base/USD) / P(quote/USD)
+        · 10^quote_dec / 10^base_dec
+        · 2^128
+
+<span class="k">STRK/USDC</span> = 0.04843 / 0.99985
+        · 10^6 / 10^18 · 2^128
+
+<span class="k">max_age    </span> <span class="v">3600 s</span>
+<span class="k">min_sources</span> <span class="v">3</span>        <span class="k">live: 8 – 11</span></pre></div>
+<div class="foot"><span>PragmaOracle adapter · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>

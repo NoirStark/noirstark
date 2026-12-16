@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.h{max-width:1000px}.p{margin-top:24px;max-width:900px;font-size:20px}
+.flow{margin-top:52px;display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch}
+.box{border:1px solid rgba(237,235,245,.18);background:#090924;padding:24px 26px;font-family:"Spline Sans Mono",monospace;font-size:15.5px;line-height:1.7;color:#A9ACC9}
+.box small{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#EC796B;margin-bottom:12px}
+.box .v{color:#fff}.box .c{color:#EC796B}
+.arr{display:flex;align-items:center;justify-content:center;color:#EC796B;font-size:22px}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 05 · how an order travels</div>
+<div class="h">Sealed to one key, <b>opened by one process.</b></div>
+<div class="p">A fresh X25519 key per order, a shared secret with the matcher's public key, AES-GCM on top. <b>Only the matcher can open it</b>, and the ephemeral key is thrown away. Inside travels a view key you keep: the only credential for reading or cancelling later.</div>
+<div class="flow">
+<div class="box"><small>your client</small><span class="v">payload</span> = { intent, signature, viewKey }<br><span class="v">eph</span> = X25519 keypair, per order<br><span class="v">shared</span> = X25519(eph.priv, matcher.pub)<br><span class="v">key</span> = HKDF(shared, eph.pub, <span class="c">"noirstark/seal/v1"</span>)</div>
+<div class="arr">→</div>
+<div class="box"><small>on the wire</small>{<br>&nbsp;&nbsp;v: <span class="v">1</span>,<br>&nbsp;&nbsp;epk: <span class="v">b64</span>,<br>&nbsp;&nbsp;iv: <span class="v">12 bytes</span>,<br>&nbsp;&nbsp;ct: <span class="v">AES-GCM(key, iv, payload)</span><br>}</div>
+<div class="arr">→</div>
+<div class="box"><small>matcher, in RAM</small>opens with its private key<br>keeps: <span class="v">hash, size, fills</span><br>never writes: <span class="c">signature</span><br>drops at <span class="v">expiry + 1 h</span></div>
+</div>
+<div class="foot"><span>sdk/seal.js · <b>noirstark.com/docs/api</b></span><span>@NoirStarkHQ</span></div></div></body></html>
