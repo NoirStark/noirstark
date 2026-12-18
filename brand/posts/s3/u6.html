@@ -1,32 +1,40 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
-.split{display:grid;grid-template-columns:1fr 620px;gap:80px;align-items:center;flex:1;margin-top:6px}
-.h{font-size:70px;max-width:700px}.p{margin-top:28px;max-width:660px}
-.repo{border:1px solid rgba(237,235,245,.16);background:#090924;font-family:"Spline Sans Mono",monospace;font-size:15px;color:#A9ACC9}
-.repo .t{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid rgba(237,235,245,.12);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
-.repo .t i{width:9px;height:9px;border-radius:50%;background:rgba(237,235,245,.14)}.repo .t span{margin-left:8px}.repo .t em{margin-left:auto;font-style:normal;color:#EC796B}
-.tree{padding:18px 22px 10px;line-height:1.85}
-.tree div{display:grid;grid-template-columns:150px 1fr}
-.tree b{color:#fff;font-weight:500}.tree span{color:#6F73A0}
-.cmd{margin:10px 22px 20px;padding:14px 18px;border:1px solid #EC796B;color:#fff;font-size:15px;letter-spacing:.02em}
-.cmd .c{color:#EC796B}
-.facts{display:flex;gap:40px;margin-top:22px;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#6F73A0}
-.facts b{display:block;font-size:22px;letter-spacing:-.02em;color:#fff;font-family:Manrope,sans-serif;font-weight:600;text-transform:none;margin-bottom:2px}
+.b{padding:84px 120px 80px}
+.wrap{display:grid;grid-template-columns:560px 1fr;gap:90px;flex:1;align-items:center;margin-top:0}
+.log{position:relative;font-family:"Spline Sans Mono",monospace;font-size:13.5px;color:#A9ACC9;padding-left:34px}
+.log::before{content:"";position:absolute;left:7px;top:14px;bottom:30px;width:2px;background:linear-gradient(#EC796B,#EC796B 40%,rgba(236,121,107,.12))}
+.log .cm{position:relative;padding:9px 0;white-space:nowrap}
+.log .cm::before{content:"";position:absolute;left:-32px;top:15px;width:10px;height:10px;border-radius:50%;background:#050512;border:2px solid #EC796B}
+.log .cm:first-child::before{background:#EC796B;box-shadow:0 0 16px rgba(236,121,107,.9)}
+.log .cm:first-child{color:#fff}
+.log .hs{display:inline-block;width:76px;color:#EC796B}
+.log .cm:nth-child(n+6){opacity:.75}.log .cm:nth-child(n+8){opacity:.5}.log .cm:nth-child(n+10){opacity:.3}
+.log .head{color:#6F73A0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:8px;margin-left:-34px}
+.big{font-size:78px;line-height:1.02;letter-spacing:-.05em;font-weight:200;margin:22px 0 0 -.03em}
+.big b{font-weight:800;color:#fff}
+.p{margin-top:26px;max-width:600px}
+.pill{margin-top:34px;display:inline-flex;align-items:center;gap:16px;border:1px solid #EC796B;padding:16px 24px 16px 18px;font-family:"Spline Sans Mono",monospace;font-size:16px;color:#fff;letter-spacing:.02em}
+.pill svg{width:34px;height:34px;fill:#fff}
+.pill em{font-style:normal;color:#EC796B}
 </style></head><body><div class="b">
 <div class="eyebrow">Update 09 · 18 Dec 2026 · open source</div>
-<div class="split"><div>
-<div class="h">The code is <b>public.</b></div>
-<div class="p">Contracts, matcher, SDK, terminal, docs. Everything that runs NoirStark, MIT, on GitHub. The contract on mainnet has no upgrade path, so what you read is what settles. <b>Read it, break it, fork it.</b></div>
-<div class="facts"><div><b>MIT</b>license</div><div><b>Cairo + JS</b>stack</div><div><b>32</b>contract tests</div></div>
+<div class="wrap">
+<div class="log"><div class="head">git log · main · 51 commits · MIT</div>
+<div class="cm"><span class="hs">a7ee8f9</span>Site: GitHub link in navs; roadmap: code open sourced</div>
+<div class="cm"><span class="hs">f72b6c0</span>README: mainnet status, docs links, contributing</div>
+<div class="cm"><span class="hs">06d0b97</span>Docs: roadmap page with proof links</div>
+<div class="cm"><span class="hs">0224217</span>Docs: trust model page; terminal reads fee from chain</div>
+<div class="cm"><span class="hs">a1e3fd1</span>Mainnet: protocol fee 10 bps on, public treasury</div>
+<div class="cm"><span class="hs">81578b0</span>Landing: live oracle panel, public matcher API page</div>
+<div class="cm"><span class="hs">8e63d47</span>Landing: live mainnet settlement tape from the matcher</div>
+<div class="cm"><span class="hs">c6df09e</span>mainnet: Pragma adapter, NoirSettlement redeployed</div>
+<div class="cm"><span class="hs">f79ffed</span>Sepolia: full round trip settled on the public testnet</div>
+<div class="cm"><span class="hs">422c31a</span>STRK20-native settlement, 28 Cairo tests</div>
+<div class="cm"><span class="hs">bec92da</span>NoirStark v0: midpoint dark pool on Starknet</div>
 </div>
-<div><div class="repo"><div class="t"><i></i><i></i><i></i><span>github.com/NoirStark/noirstark</span><em>public</em></div>
-<div class="tree">
-<div><b>contracts/</b><span>Cairo · NoirSettlement, oracle adapter, tests</span></div>
-<div><b>matcher/</b><span>sealed intake, 60 s batches, settle_batch</span></div>
-<div><b>sdk/</b><span>SNIP-12 intents, X25519 + AES-GCM sealing</span></div>
-<div><b>app/</b><span>terminal · sign, seal, watch the tape</span></div>
-<div><b>docs/</b><span>protocol · API · trust model · roadmap</span></div>
-<div><b>deploy/</b><span>devnet, Sepolia and mainnet scripts, logs</span></div>
-</div>
-<div class="cmd"><span class="c">$</span> git clone https://github.com/NoirStark/noirstark</div>
-</div></div></div>
+<div>
+<div class="big">Open source,<br><b>on GitHub.</b></div>
+<div class="p">For transparency, every line that runs NoirStark is now public: contracts, matcher, SDK, terminal, docs. The contract on mainnet has no upgrade path, so what you read is what settles. <b>Read it, break it, fork it.</b></div>
+<div class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>github.com/<em>NoirStark</em>/noirstark</span></div>
+</div></div>
 <div class="foot"><span>Starknet mainnet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>
