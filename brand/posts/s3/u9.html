@@ -1,33 +1,33 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
 .b{padding:84px 120px 80px}
 .wrap{display:grid;grid-template-columns:520px 1fr;gap:80px;flex:1;align-items:center}
-.num{font-size:150px;line-height:.9;letter-spacing:-.06em;font-weight:200;color:#EC796B;margin:26px 0 0 -.04em}
+.num{font-size:150px;line-height:.9;letter-spacing:-.06em;font-weight:200;color:#fff;margin:26px 0 0 -.04em}
 .num b{font-weight:800}
-.sub{font-size:30px;letter-spacing:-.03em;font-weight:200;margin-top:18px;color:#fff}
-.sub b{font-weight:800}
+.sub{font-size:30px;letter-spacing:-.03em;font-weight:200;margin-top:18px;color:#A9ACC9}
+.sub b{font-weight:800;color:#fff}
 .p{margin-top:22px;max-width:500px;font-size:19px}
 .stats{display:flex;gap:34px;margin-top:26px;font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#6F73A0}
-.stats b{display:block;font-size:26px;letter-spacing:-.02em;color:#fff;font-weight:500;text-transform:none;margin-bottom:6px}
+.stats b{display:block;font-size:26px;letter-spacing:-.02em;color:#fff;font-weight:300;text-transform:none;margin-bottom:6px}
 .chart{position:relative;padding-bottom:0}
 .chart .head{display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;margin-bottom:22px}
-.chart .head span:last-child{color:#EC796B}
-.bars{display:flex;align-items:flex-end;gap:10px;height:300px;border-bottom:1px solid rgba(237,235,245,.18);padding:0 4px}
-.bar{flex:1;background:rgba(237,235,245,.28);position:relative}
-.bar.today{background:#EC796B;box-shadow:0 0 22px rgba(236,121,107,.35)}
+.chart .head span:last-child{color:#A9ACC9}
+.bars{display:flex;align-items:flex-end;gap:12px;height:300px;border-bottom:1px solid rgba(237,235,245,.22);padding:0 4px;position:relative;background:repeating-linear-gradient(to top,transparent 0 110px,rgba(237,235,245,.08) 110px 111px)}
+.bar{flex:1;background:rgba(237,235,245,.22);position:relative}
+.bar.today{background:#EDEBF5}
 .bar.launch{background:repeating-linear-gradient(-45deg,rgba(237,235,245,.22) 0 6px,rgba(237,235,245,.08) 6px 12px);flex:1.4}
 .bar.launch::after{content:"";position:absolute;left:-6px;right:-6px;top:28px;height:10px;background:#050512;transform:skewY(-8deg)}
 .bar.launch i{position:absolute;top:4px;left:calc(100% + 12px);font-style:normal;font-family:"Spline Sans Mono",monospace;font-size:13px;color:#A9ACC9;line-height:1.3;white-space:nowrap}
 .bar.launch i span{color:#6F73A0;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .axis{display:flex;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6F73A0;margin-top:12px;padding:0 4px}
 .axis span{flex:1;text-align:center;white-space:nowrap}
-.axis span.t{color:#EC796B}
+.axis span.t{color:#fff}
 .supply{margin-top:38px}
 .supply .lbl{display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;margin-bottom:10px}
-.supply .lbl span:last-child{color:#EC796B}
+.supply .lbl span:last-child{color:#fff}
 .track{height:14px;background:rgba(237,235,245,.16);position:relative}
-.track i{position:absolute;right:0;top:0;bottom:0;width:3.47%;background:#EC796B;box-shadow:0 0 18px rgba(236,121,107,.6)}
+.track i{position:absolute;right:0;top:0;bottom:0;width:3.47%;background:#EC796B}
 </style></head><body><div class="b">
-<div class="eyebrow">Buyback and burn · 18 Dec 2026 · receipts on Solscan</div>
+<div class="eyebrow">Buyback and burn · 18 Dec 2026</div>
 <div class="wrap">
 <div>
 <div class="num">34<b>.68</b>M</div>
@@ -36,7 +36,7 @@
 <div class="stats"><div><b>18</b>burns</div><div><b>17.61M</b>since launch day</div><div><b>8.63M</b>today</div></div>
 </div>
 <div class="chart">
-<div class="head"><span>every burn · size · chronological</span><span>today in coral</span></div>
+<div class="head"><span>every burn · size · chronological</span><span>today in white · 1M per line</span></div>
 <div class="bars"><div class="bar launch" style="height:290px"><i>17.07M<br><span>launch</span></i></div><div class="bar" style="height:111px"></div><div class="bar" style="height:88px"></div><div class="bar" style="height:83px"></div><div class="bar" style="height:112px"></div><div class="bar" style="height:78px"></div><div class="bar" style="height:117px"></div><div class="bar" style="height:55px"></div><div class="bar" style="height:82px"></div><div class="bar" style="height:82px"></div><div class="bar" style="height:183px"></div><div class="bar today" style="height:192px"></div><div class="bar today" style="height:94px"></div><div class="bar today" style="height:109px"></div><div class="bar today" style="height:89px"></div><div class="bar today" style="height:250px"></div><div class="bar today" style="height:143px"></div><div class="bar today" style="height:75px"></div></div>
 <div class="axis"><span style="flex:6">8 Dec</span><span style="flex:4">9 Dec</span><span style="flex:1.6">17 Dec</span><span class="t" style="flex:6.4">18 Dec</span></div>
 <div class="supply"><div class="lbl"><span>supply · 1,000,000,000 at launch</span><span>965,319,175 now</span></div><div class="track"><i></i></div></div>
