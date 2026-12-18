@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;flex:1;align-items:center}
+.h{font-size:84px}.p{margin-top:28px;font-size:20px;max-width:560px}
+.tb{font-family:"Spline Sans Mono",monospace;font-size:14px;border-top:1px solid rgba(237,235,245,.2)}
+.tb .hd,.tb .r{display:grid;grid-template-columns:1.25fr 1fr .7fr 1fr 1.1fr;gap:18px;padding:16px 0;border-bottom:1px solid rgba(237,235,245,.1);align-items:baseline}
+.tb .hd{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0;padding:12px 0}
+.tb .r{color:#A9ACC9}.tb .r b{color:#fff;font-weight:500}.tb .r small{display:block;color:#6F73A0;font-size:11px;margin-top:3px}
+.tb .r .tx{color:#F6C7BF;border-bottom:1px solid rgba(246,199,191,.3);display:inline}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(237,235,245,.18);border:1px solid rgba(237,235,245,.18);margin-bottom:26px}
+.stats div{background:#050512;padding:16px 18px}.stats .k{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0}
+.stats .v{font-size:30px;letter-spacing:-.04em;font-weight:700;color:#fff;margin-top:4px}.stats .v small{font-family:"Spline Sans Mono",monospace;font-size:11px;color:#6F73A0;font-weight:400;letter-spacing:.04em;margin-left:8px}
+.src{margin-top:18px;font-family:"Spline Sans Mono",monospace;font-size:12.5px;color:#6F73A0;letter-spacing:.04em}.src b{color:#A9ACC9;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">Update 11 · 18 Dec 2026 · noirstark.com/prints</div>
+<div class="split"><div><div class="h">Every fill,<br><b>from the chain.</b></div>
+<div class="p">A new page on the site. Every fill NoirStark has settled, read straight from the contract's <span class="mono">FillSettled</span> events through a public RPC, <b>in your browser</b>. No server in between, nothing from the matcher. Two intent hashes, a size, a price, a transaction. No addresses.</div></div>
+<div>
+<div class="stats"><div><div class="k">Batches</div><div class="v">2</div></div><div><div class="k">Fills</div><div class="v">2</div></div><div><div class="k">Pairs printed</div><div class="v">1<small>of 5</small></div></div><div><div class="k">Last print</div><div class="v">5 h ago</div></div></div>
+<div class="tb">
+<div class="hd"><span>Settled (UTC)</span><span>Pair · size</span><span>Price</span><span>Buy · sell intent</span><span>Transaction</span></div>
+<div class="r"><span><b>2026-12-18 15:43</b><small>block 19,704,724</small></span><span><b>STRK/USDC</b><small>40 STRK</small></span><span><b>0.041345</b><small>USDC</small></span><span>0x331943…<small>0xdc70b3…</small></span><span><span class="tx">0x32f9c5…ead1e8</span></span></div>
+<div class="r"><span><b>2026-12-08 18:43</b><small>block 19,196,256</small></span><span><b>STRK/USDC</b><small>20 STRK</small></span><span><b>0.049274</b><small>USDC</small></span><span>0x23996f…<small>0x6b1049…</small></span><span><span class="tx">0x4476a6…53ed4c</span></span></div>
+</div>
+<div class="src">source <b>starknet_getEvents</b> · NoirSettlement 0x2f67…fafe · <b>starknet-rpc.publicnode.com</b> · no matcher, no database</div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b>noirstark.com/prints</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

@@ -9,5 +9,44 @@
   },
   "dependencies": {
     "starknet": "^10.8.0"
+  },
+  "license": "MIT",
+  "homepage": "https://www.noirstark.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NoirStark/noirstark.git",
+    "directory": "sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/NoirStark/noirstark/issues"
+  },
+  "keywords": [
+    "starknet",
+    "dark-pool",
+    "snip-12",
+    "midpoint",
+    "sealed-orders",
+    "noirstark"
+  ],
+  "files": [
+    "index.js",
+    "typedData.js",
+    "seal.js",
+    "calldata.js",
+    "sealed.js",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./typedData": "./typedData.js",
+    "./seal": "./seal.js",
+    "./calldata": "./calldata.js",
+    "./sealed": "./sealed.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
