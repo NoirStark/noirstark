@@ -1,10 +1,10 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
 .b{padding:84px 120px 80px}
 .wrap{display:grid;grid-template-columns:600px 1fr;gap:80px;flex:1;align-items:center}
-.big{font-size:84px;line-height:1.0;letter-spacing:-.05em;font-weight:200;margin:22px 0 0 -.03em}
-.big b{font-weight:800;color:#fff}
-.p{margin-top:28px;max-width:580px}
-.tools{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px;max-width:600px}
+.big{font-size:76px;line-height:1.0;letter-spacing:-.05em;font-weight:200;margin:22px 0 0 -.03em}
+.big b{font-weight:800;color:#fff}.big b.coral{color:#EC796B;letter-spacing:-.02em}
+.p{margin-top:24px;max-width:580px;font-size:20px}
+.tools{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;max-width:600px}
 .tools span{font-family:"Spline Sans Mono",monospace;font-size:13px;color:#A9ACC9;border:1px solid rgba(237,235,245,.16);padding:6px 11px}
 .tools span.on{color:#fff;border-color:#EC796B}
 .chat{display:flex;flex-direction:column;gap:14px;font-family:"Spline Sans Mono",monospace;font-size:14.5px;line-height:1.6}
@@ -22,7 +22,7 @@
 <div class="eyebrow">Update 10 · 18 Dec 2026 · MCP server</div>
 <div class="wrap">
 <div>
-<div class="big">Dark pool<br><b>for agents.</b></div>
+<div class="big"><b class="coral">MCP.</b><br>Dark pool<br><b>for agents.</b></div>
 <div class="p">An agent trading on a public book shows its hand before it fills. NoirStark now ships as an <b>MCP server</b>: any agent in Claude, Cursor or its own loop gets the pool as tools. The order is signed and sealed inside the server. <b>The model never sees it in the clear. Neither does the chain, until it crosses.</b></div>
 <div class="tools"><span>health</span><span>pairs</span><span>mid</span><span>batches</span><span>balances</span><span>prepare_order</span><span>approve_allowance</span><span class="on">place_order</span><span>order_status</span><span>cancel_order</span></div>
 </div>
