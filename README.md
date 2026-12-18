@@ -1,9 +1,9 @@
 <p align="center"><img src="brand/mark.svg" width="96" alt="NoirStark"></p>
 <h1 align="center">NoirStark</h1>
 <p align="center"><b>The dark pool on Starknet.</b> Sealed intents · one price · shielded settlement.<br>
-<a href="https://www.noirstark.com">noirstark.vercel.app</a> (noirstark.xyz soon) · <a href="https://www.noirstark.com/docs/">protocol</a> · <a href="https://www.noirstark.com/app/">terminal</a></p>
+<a href="https://www.noirstark.com">noirstark.com</a> · <a href="https://www.noirstark.com/docs/">protocol</a> · <a href="https://www.noirstark.com/docs/api.html">API</a> · <a href="https://www.noirstark.com/docs/trust.html">trust model</a> · <a href="https://www.noirstark.com/docs/roadmap.html">roadmap</a> · <a href="https://www.noirstark.com/app/">terminal</a></p>
 
-NoirStark is a midpoint dark pool. Orders are encrypted before they reach the matcher, every batch crosses at the Ekubo reference mid, and both legs settle inside STRK20 shielded balances. The Cairo settlement contract re-verifies every fill (signatures through the trader's own account contract, limits, expiry, remaining size, oracle band) so the matcher can censor but can never misprice, fabricate or overfill.
+NoirStark is a midpoint dark pool. Orders are encrypted before they reach the matcher, every batch crosses at an oracle reference mid the contract reads for itself (Pragma on mainnet), and both legs settle on chain: plain ERC-20 transfers in mainnet v0, STRK20 shielded balances on the Sepolia path. The Cairo settlement contract re-verifies every fill (signatures through the trader's own account contract, limits, expiry, remaining size, oracle band) so the matcher can censor but can never misprice, fabricate or overfill.
 
 ```
 contracts/   Cairo 2.22 · NoirSettlement, interfaces (STRK20 facade, Ekubo oracle, SRC-6), mocks, tests
@@ -88,7 +88,11 @@ Pair id `0x14005a35263462e23806857c3813c477248faa22a4cbe4a7e8cc3e7e39e53b9` · d
 
 ## Status
 
-v0: sealed book, STRK20-native settlement (`NoirAnonymizer`), full round trip verified on a Starknet devnet, **unaudited**, not yet on a public network. Roadmap in [docs/protocol.md](docs/protocol.md): v1 proof-based fills with S-two (sizes leave calldata), v2 threshold matcher and settlement on Starknet L1.
+v0 is live on Starknet mainnet since 8 Dec 2026: `NoirSettlement` with no upgrade path, five pairs, 60 s batches at the Pragma mid, a 10 bps protocol fee to a public treasury. **Unaudited.** What the matcher and the owner can and cannot do is written down in the [trust model](https://www.noirstark.com/docs/trust.html); what comes next, with proof links, in the [roadmap](https://www.noirstark.com/docs/roadmap.html): v1 proof-based fills with S-two (sizes leave calldata), v2 threshold decryption and settlement on Starknet L1.
+
+## Contributing
+
+Issues and pull requests are welcome. Keep changes to the contract small and covered by a test in `contracts/tests`; anything that touches settlement logic needs a reproducible devnet run.
 
 ## Why Starknet
 
