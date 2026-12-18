@@ -14,6 +14,7 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | Terminal that reads band and fee from the chain | [terminal](../app/) |
 | Protocol fee of 10 bps (cap 30) to a public treasury, 16 Dec 2026 | [tx](https://voyager.online/tx/0x1fabf6cd04fc0ab28a3c283ff77eec53c90e9c87215897d737b312b475b44ec) |
 | Trust model, line by line | [trust](trust.html) |
+| Code open sourced, 18 Dec 2026 | [github.com/NoirStark/noirstark](https://github.com/NoirStark/noirstark) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now
