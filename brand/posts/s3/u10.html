@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:96px;flex:1;align-items:center}
+.h{font-size:86px}.h b{color:#fff}
+.p{margin-top:28px;font-size:20px;max-width:620px}
+.led{font-family:"Spline Sans Mono",monospace;font-size:17px}
+.led .cap{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;display:grid;grid-template-columns:1fr auto;padding-bottom:12px;border-bottom:1px solid rgba(237,235,245,.2)}
+.led .r{display:grid;grid-template-columns:1fr auto;gap:24px;padding:15px 0;border-bottom:1px solid rgba(237,235,245,.1);color:#EDEBF5;align-items:baseline}
+.led .r span{color:#6F73A0;font-size:15px;text-align:right}
+.led .r span b{color:#A9ACC9;font-weight:500}
+.led .no{display:grid;grid-template-columns:1fr auto;gap:24px;padding:22px 0 0;align-items:center}
+.led .no .q{color:#fff;font-size:19px;font-weight:500}
+.led .no .a{font-family:Manrope,sans-serif;font-size:72px;font-weight:800;letter-spacing:-.05em;color:#EC796B;line-height:1}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 19 · 18 Dec 2026 · no upgrade path</div>
+<div class="split"><div><div class="h">What is deployed<br><b>is what runs.</b></div>
+<div class="p">Most contracts keep a door open: a proxy, an admin key, a <span class="mono">replace_class</span> the owner can call later. NoirSettlement has none. The owner turns five knobs, each with a cap written into the code, and <b>cannot settle a single fill.</b> A new version is a new contract at a new address, announced and documented. The rules you read today are the rules forever.</div></div>
+<div class="led">
+<div class="cap"><span>what the owner can touch</span><span>bound</span></div>
+<div class="r">Register or disable a pair<span>new pairs only · <b>tokens fixed</b></span></div>
+<div class="r">Change the operator<span>inherits <b>the same limits</b></span></div>
+<div class="r">Oracle band<span>≤ 500 bps · <b>now 50</b></span></div>
+<div class="r">Protocol fee<span>≤ 30 bps · <b>now 10</b></span></div>
+<div class="r">Treasury address<span>any · <b>public on the site</b></span></div>
+<div class="no"><div class="q">Upgrade the contract</div><div class="a">No.</div></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">0x2f67…fafe</b></span><span>settlement.cairo · docs/trust.md · noirstark.com</span></div></div></body></html>
