@@ -9,6 +9,7 @@ NoirStark is a midpoint dark pool. Orders are encrypted before they reach the ma
 contracts/   Cairo 2.22 · NoirSettlement, interfaces (STRK20 facade, Ekubo oracle, SRC-6), mocks, tests
 sdk/         SNIP-12 typed data, X25519+AES-GCM sealing, calldata encoders (browser + Node, 0 deps at runtime)
 matcher/     node server: sealed intake, 60 s midpoint batches, settlement (dry-run or on chain)
+mcp/         MCP server: the pool as tools for AI agents (read, prepare, seal, place, follow, cancel)
 app/         terminal (wallet signing, sealing, live tape; demo mode runs the auction in-browser)
 docs/        protocol.md · the spec
 brand/       mark (Higgsfield · Recraft vector), OG, banner, favicons
@@ -22,8 +23,9 @@ fonts/       Manrope + Spline Sans Mono (variable)
 curl --proto '=https' --tlsv1.2 -sSf https://docs.swmansion.com/scarb/install.sh | sh
 cd contracts && scarb build && scarb test        # 12 tests, incl. SNIP-12 hash parity with starknet.js
 
-# sdk + matcher
+# sdk + matcher + mcp
 cd sdk && npm i && npm test
+cd ../mcp && npm i && npm test        # then add mcp/server.js to Claude Desktop, Claude Code or Cursor (see mcp/README.md)
 cd ../matcher && npm i && npm test && REFERENCE=avnu node server.js   # http://localhost:8787
 
 # site

@@ -15,6 +15,7 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | Protocol fee of 10 bps (cap 30) to a public treasury, 16 Dec 2026 | [tx](https://voyager.online/tx/0x1fabf6cd04fc0ab28a3c283ff77eec53c90e9c87215897d737b312b475b44ec) |
 | Trust model, line by line | [trust](trust.html) |
 | Code open sourced, 18 Dec 2026 | [github.com/NoirStark/noirstark](https://github.com/NoirStark/noirstark) |
+| MCP server: AI agents place sealed orders as tools. First agent order crossed on mainnet, 18 Dec 2026 | [mcp/](https://github.com/NoirStark/noirstark/tree/main/mcp) · [tx](https://voyager.online/tx/0x32f9c5fdc1b95d1cb5b1838be58bf5fc5c7800c47654a04eb6dfe7ba7ead1e8) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now

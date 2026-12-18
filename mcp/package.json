@@ -1,0 +1,17 @@
+{
+  "name": "@noirstark/mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "NoirStark MCP server: lets an AI agent read the dark pool and place sealed orders on Starknet mainnet.",
+  "bin": { "noirstark-mcp": "./server.js" },
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "starknet": "^10.8.0",
+    "zod": "^3.25.0"
+  }
+}

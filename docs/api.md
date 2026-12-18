@@ -86,3 +86,7 @@ const status = await (await fetch(`${M}/v1/orders/${id}?view=${viewKey}`)).json(
 ## 7. What the matcher can and cannot do
 
 It sees opened intents in RAM and can refuse to cross you. It cannot move funds, set a price outside the oracle band, overfill, replay a batch or settle an intent you did not sign. Every one of those is checked by the contract, not by the matcher. Read the [protocol](./) for the full list.
+
+## 8. Agents: the MCP server
+
+`mcp/` in the repository wraps this API as [Model Context Protocol](https://modelcontextprotocol.io) tools, so an AI agent in Claude Desktop, Claude Code, Cursor or your own loop can trade here without a front end: `health`, `pairs`, `mid`, `batches`, `balances`, `prepare_order`, `approve_allowance`, `place_order`, `order_status`, `cancel_order`. The agent's Starknet account signs inside the server process; the order is sealed there too, so the model never sees a cleartext order after it asks for it, and neither does anything on the wire. A per-order cap (`NOIRSTARK_MAX_SIZE`) is enforced before signing. Setup and the full tool table: [mcp/README.md](https://github.com/NoirStark/noirstark/tree/main/mcp).
