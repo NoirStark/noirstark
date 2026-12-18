@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoirStark · Prints</title>
+<meta name="description" content="Every fill NoirStark settled on Starknet mainnet, read from the chain in your browser. Two intent hashes, a size, a price. No names.">
+<link rel="icon" type="image/png" href="brand/favicon-64.png">
+<style>
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;font-display:swap;src:url(fonts/spline-sans-mono-var.woff2) format("woff2")}
+:root{--noir:#050512;--panel:#090924;--navy2:#12125A;--line:rgba(237,235,245,.09);--line2:rgba(237,235,245,.18);--ink:#EDEBF5;--ink2:#A9ACC9;--mute:#6F73A0;--coral:#EC796B;--tint:#F6C7BF;--sans:Manrope,ui-sans-serif,system-ui,sans-serif;--mono:"Spline Sans Mono",ui-monospace,SFMono-Regular,monospace;--gut:clamp(20px,4.6vw,80px);--max:1360px}
+*{box-sizing:border-box}
+html{background:var(--noir)}
+body{margin:0;background:var(--noir);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.nav{display:flex;align-items:center;gap:32px;padding:22px 0}
+.nav .brand{display:flex;align-items:center;gap:12px;font-weight:300;font-size:20px;letter-spacing:-.02em}.nav .brand b{font-weight:800}.nav .brand img{width:26px;height:26px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}.nav ul a:hover{color:var(--tint)}
+@media(max-width:720px){.nav ul li:not(:last-child){display:none}}
+header{padding:64px 0 40px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--coral)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--coral);box-shadow:0 0 10px var(--coral);display:inline-block}
+h1{font-size:clamp(38px,6vw,76px);line-height:1.02;letter-spacing:-.05em;font-weight:200;margin:22px 0 0 -.03em;max-width:14ch}h1 b{font-weight:800;color:#fff}
+.lede{font-size:clamp(16px,1.5vw,20px);color:var(--ink2);max-width:62ch;margin:24px 0 0}.lede b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);margin:44px 0 0}
+.stats div{background:var(--noir);padding:22px 24px}
+.stats .k{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.stats .v{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;font-weight:300;margin-top:8px;font-variant-numeric:tabular-nums}.stats .v b{font-weight:700;color:#fff}
+.stats .v small{display:block;font-size:12px;color:var(--mute);letter-spacing:.04em;margin:8px 0 0;font-family:var(--mono)}
+.stats .v.sm{font-size:clamp(22px,2.4vw,30px)}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+section{padding:40px 0 80px}
+.tbl{overflow-x:auto;border-top:1px solid var(--line2)}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px;min-width:960px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:400;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);padding:14px 14px 12px 0;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:15px 14px 15px 0;border-bottom:1px solid var(--line);color:var(--ink2);white-space:nowrap;vertical-align:top}
+td.w{color:#fff}td.r,th.r{text-align:right;padding-right:34px;padding-left:14px}
+td .sub{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+td a{color:var(--tint);border-bottom:1px solid rgba(246,199,191,.3)}td a:hover{border-bottom-color:var(--tint)}
+.side{display:inline-block;padding:2px 8px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line2);color:var(--ink2)}
+.empty{padding:40px 0;color:var(--mute);font-family:var(--mono);font-size:13px}
+.note{margin-top:34px;font-size:13.5px;color:var(--mute);max-width:78ch;line-height:1.7}.note code{font-family:var(--mono);font-size:12px;color:var(--ink2)}.note a{color:var(--ink2);border-bottom:1px solid var(--line2)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mute);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><img src="brand/mark.png" alt=""><span>noir<b>Stark</b></span></a>
+  <ul>
+    <li><a href="docs/">Protocol</a></li>
+    <li><a href="docs/trust.html">Trust</a></li>
+    <li><a href="https://github.com/NoirStark/noirstark">GitHub</a></li>
+    <li><a href="app/">Terminal</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="eyebrow"><span>Prints · Starknet mainnet</span><i id="dot" hidden></i><span id="src" style="color:var(--mute)">reading the chain…</span></div>
+  <h1>Every fill,<br><b>as the chain printed it.</b></h1>
+  <p class="lede">When a batch settles, the contract emits one print per fill: two intent hashes, a size, a price. <b>No addresses, no names.</b> This page reads those events straight from a public RPC in your browser. Nothing here comes from the matcher.</p>
+  <div class="stats">
+    <div><div class="k">Batches</div><div class="v" id="s-batches">—</div></div>
+    <div><div class="k">Fills</div><div class="v" id="s-fills">—</div></div>
+    <div><div class="k">Pairs printed</div><div class="v" id="s-pairs">—</div></div>
+    <div><div class="k">Last print</div><div class="v sm" id="s-last">—</div></div>
+  </div>
+</header>
+
+<section>
+  <div class="tbl">
+    <table aria-label="Fills settled on Starknet mainnet">
+      <thead><tr><th>Settled (UTC)</th><th>Pair</th><th class="r">Size</th><th class="r">Price</th><th>Batch</th><th>Buy intent</th><th>Sell intent</th><th>Transaction</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="empty">Reading <code>FillSettled</code> events…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="note">Source: <code>starknet_getEvents</code> on <a href="https://voyager.online/contract/0x2f670c7bbd1ddee48691c6c2abb6ddcaeafc78304468d4105160440dbdfafe" target="_blank" rel="noopener">NoirSettlement 0x2f67…fafe</a>, events <code>FillSettled</code> and <code>BatchSettled</code>, through <code>starknet-rpc.publicnode.com</code>. Price is <code>price_x128 / 2<sup>128</sup></code> in quote per base, the same number the contract measured against the oracle mid. Each intent hash is the SNIP-12 hash of a signed order; only its signer can tie it to an account. <a href="docs/trust.html">What the chain sees</a> · <a href="docs/api.html">API</a>.</p>
+</section>
+
+<footer>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="docs/">Protocol</a><a href="docs/roadmap.html">Roadmap</a><a href="https://x.com/NoirStarkHQ">X</a></nav>
+  <span>© 2026 noirStark</span>
+</footer>
+</div>
+
+<script>
+(async () => {
+  const RPC = 'https://starknet-rpc.publicnode.com';
+  const SETTLEMENT = '0x2f670c7bbd1ddee48691c6c2abb6ddcaeafc78304468d4105160440dbdfafe';
+  const FROM_BLOCK = 19150000; // a few thousand blocks before deployment, 8 Dec 2026
+  const SEL_FILL = '0x8d06e121ea0f1f4c129b925f3899c4eed5aacab794969b67d84803abd4cc4b';
+  const SEL_BATCH = '0x1eb4ef5f1d338149bcb267c5e66c135d95cfdb10c22246ab1b0e62cc7c22f27';
+  const PAIRS = {
+    '0xe3c975ad9b987c98d163846af6191890b096df17152b621d66231a940efb11': { s: 'STRK/ETH', bd: 18, qd: 18, dp: 7 },
+    '0x190180ceb263ccc647555d702785f327a4b6db2bdc4ed02321621fdce759bc4': { s: 'STRK/WBTC', bd: 18, qd: 8, dp: 8 },
+    '0x5a530b3e7a7c9693ff7a7b8762c5592c2b6def7c79fa149db2c689a7378d77e': { s: 'STRK/USDC', bd: 18, qd: 6, dp: 6 },
+    '0x363fed9bfc2aa259346ff4b21403dd6812f07e89d18b9226b1eba4ed0796b95': { s: 'ETH/USDC', bd: 18, qd: 6, dp: 2 },
+    '0x764ba45e33420d09ee0ea3617da3a56aaf735e7e920aecf4fc4577ac176d82a': { s: 'WBTC/USDC', bd: 8, qd: 6, dp: 2 },
+  };
+  const norm = (h) => '0x' + BigInt(h).toString(16);
+  const short = (h) => { const x = norm(h); return x.slice(0, 8) + '…' + x.slice(-6); };
+  const u256 = (lo, hi) => BigInt(lo) + (BigInt(hi) << 128n);
+  const fmt = (n, dp) => n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: dp });
+  const units = (v, dec, dp) => fmt(Number(v) / 10 ** dec, dp);
+  const price = (px, p) => { const q = Number((px * 10n ** 18n) >> 128n) / 1e18; return fmt(q * 10 ** (p.bd - p.qd), p.dp); };
+  const when = (ts) => { const d = new Date(ts * 1000); return d.toISOString().slice(0, 16).replace('T', ' '); };
+  const ago = (ts) => { const s = Math.max(0, Date.now() / 1000 - ts); if (s < 3600) return Math.round(s / 60) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; return Math.round(s / 86400) + ' d ago'; };
+
+  async function events() {
+    const out = []; let token;
+    do {
+      const body = { jsonrpc: '2.0', id: 1, method: 'starknet_getEvents', params: [{ from_block: { block_number: FROM_BLOCK }, to_block: 'latest', address: SETTLEMENT, chunk_size: 500, ...(token ? { continuation_token: token } : {}) }] };
+      const r = await (await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json();
+      if (r.error) throw new Error(r.error.message);
+      out.push(...r.result.events); token = r.result.continuation_token;
+    } while (token);
+    return out;
+  }
+
+  const rows = document.getElementById('rows');
+  try {
+    const ev = await events();
+    const batches = new Map();
+    for (const e of ev) if (norm(e.keys[0]) === SEL_BATCH) batches.set(norm(e.keys[1]), { fills: Number(BigInt(e.data[0])), ts: Number(BigInt(e.data[1])), tx: e.transaction_hash, block: e.block_number });
+    const fills = ev.filter((e) => norm(e.keys[0]) === SEL_FILL).map((e) => {
+      const b = batches.get(norm(e.keys[1]));
+      return { batch: norm(e.keys[1]), pair: PAIRS[norm(e.keys[2])] ?? { s: short(e.keys[2]), bd: 18, qd: 18, dp: 6 }, buy: e.data[0], sell: e.data[1], size: u256(e.data[2], e.data[3]), px: u256(e.data[4], e.data[5]), tx: e.transaction_hash, ts: b?.ts ?? 0, block: e.block_number };
+    }).sort((a, b) => b.block - a.block || b.ts - a.ts);
+    const pairs = new Set(fills.map((f) => f.pair.s));
+    document.getElementById('s-batches').innerHTML = `<b>${batches.size}</b>`;
+    document.getElementById('s-fills').innerHTML = `<b>${fills.length}</b>`;
+    document.getElementById('s-pairs').innerHTML = `<b>${pairs.size}</b><small>of 5 registered</small>`;
+    const last = fills[0];
+    document.getElementById('s-last').innerHTML = last ? `<b>${ago(last.ts)}</b><small>${when(last.ts)}</small>` : '—';
+    document.getElementById('src').textContent = `${ev.length} events · block ${FROM_BLOCK.toLocaleString('en-US')} → latest`;
+    document.getElementById('dot').hidden = false;
+    rows.innerHTML = fills.length ? fills.map((f) => `<tr>
+      <td class="w">${when(f.ts)}<span class="sub">block ${f.block.toLocaleString('en-US')}</span></td>
+      <td class="w">${f.pair.s}</td>
+      <td class="r w">${units(f.size, f.pair.bd, 6)}<span class="sub">${f.pair.s.split('/')[0]}</span></td>
+      <td class="r w">${price(f.px, f.pair)}<span class="sub">${f.pair.s.split('/')[1]} per ${f.pair.s.split('/')[0]}</span></td>
+      <td>${short(f.batch)}</td>
+      <td>${short(f.buy)}</td>
+      <td>${short(f.sell)}</td>
+      <td><a href="https://voyager.online/tx/${f.tx}" target="_blank" rel="noopener">${short(f.tx)}</a></td>
+    </tr>`).join('') : '<tr><td colspan="8" class="empty">No fills printed yet.</td></tr>';
+  } catch (err) {
+    rows.innerHTML = `<tr><td colspan="8" class="empty">Could not read the RPC: ${String(err.message || err)}. Reload, or query <code>starknet_getEvents</code> yourself.</td></tr>`;
+    document.getElementById('src').textContent = 'RPC unreachable';
+  }
+})();
+</script>
+</body>
+</html>

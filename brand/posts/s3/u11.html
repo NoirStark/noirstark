@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 1fr;gap:90px;flex:1;align-items:center}
+.h{font-size:84px}.p{margin-top:28px;font-size:20px;max-width:600px}
+.card{padding:34px 38px 30px;font-size:17px;line-height:1.8}
+.card .t{display:flex;justify-content:space-between}
+.m{color:#6F73A0}.w{color:#fff}.g{color:#A9ACC9}
+.blk{padding:14px 0;border-bottom:1px solid rgba(237,235,245,.08)}.blk:last-child{border-bottom:0}
+.no{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 20 · no accounts</div>
+<div class="split"><div><div class="h">No signup.<br>No login.<br><b>An id and a key.</b></div>
+<div class="p">The matcher has no users. When you submit, your client draws a random view key and seals it inside the envelope with the order. <b>Status and cancel answer only to that key.</b> No email, no session, no wallet prompt to read your own fill. Keep the key, and the order is yours to watch.</div></div>
+<div class="card"><div class="t"><span>matcher · v1</span><span>three calls</span></div>
+<pre class="blk"><span class="m">POST</span> <span class="w">/v1/orders</span>  <span class="g">{ sealed envelope }</span>
+<span class="m">→ 200</span>  <span class="g">{ id: </span><span class="w">"9b43c38c…8b40"</span><span class="g"> }</span></pre>
+<pre class="blk"><span class="m">GET </span> <span class="w">/v1/orders/9b43c38c…8b40</span><span class="g">?view=</span><span class="w">••••••••</span>
+<span class="m">→ 200</span>  <span class="g">{ remaining: "0", fills: [ 1 ] }</span></pre>
+<pre class="blk"><span class="m">GET </span> <span class="w">/v1/orders/9b43c38c…8b40</span>
+<span class="m">→</span> <span class="no">404</span>  <span class="g">{ error: "not found" }</span></pre>
+</div></div>
+<div class="foot"><span>matcher/lib/book.js · <b>docs/api.md</b></span><span>noirstark.com</span></div></div></body></html>

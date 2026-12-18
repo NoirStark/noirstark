@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 1fr;gap:90px;flex:1;align-items:center}
+.h{font-size:84px}.p{margin-top:28px;font-size:20px;max-width:600px}
+.chat{display:flex;flex-direction:column;gap:14px;font-size:17px}
+.bub{max-width:88%;padding:16px 20px;line-height:1.5}
+.me{align-self:flex-end;background:#12125A;color:#fff}
+.ai{align-self:flex-start;background:#090924;border:1px solid rgba(237,235,245,.16);color:#A9ACC9}
+.call{align-self:flex-start;width:88%;font-family:"Spline Sans Mono",monospace;font-size:14.5px;line-height:1.7;background:#090924;border:1px solid rgba(237,235,245,.16);padding:16px 20px;color:#A9ACC9}
+.call .t{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;margin-bottom:8px}
+.call .w{color:#fff}.call .no{color:#EC796B}
+.env{margin-top:26px;font-family:"Spline Sans Mono",monospace;font-size:15px;color:#6F73A0}.env b{color:#A9ACC9;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 23 · the cap before the signature</div>
+<div class="split"><div><div class="h">The agent asks.<br><b>The server refuses.</b></div>
+<div class="p">A model can be talked into things. So the MCP server carries a per-order cap, set by you, checked <b>before anything is signed</b>. Over the cap, the tool returns a refusal the model can read, and nothing leaves the machine. The key never reaches the model either way.</div>
+<div class="env">NOIRSTARK_MAX_SIZE · default <b>100 STRK · 0.05 ETH · 0.002 WBTC</b></div></div>
+<div class="chat">
+<div class="bub me">Sell everything. 5,000 STRK, now.</div>
+<div class="call"><div class="t">tool call · place_order</div>pair <span class="w">STRK/USDC</span> · side <span class="w">sell</span> · size <span class="w">5000</span>
+<div class="t" style="margin-top:10px">result · isError</div><span class="no">refused:</span> 5000 STRK is above the per-order cap of 100 STRK (NOIRSTARK_MAX_SIZE)</div>
+<div class="bub ai">I can't place that. The pool's per-order cap on this machine is 100 STRK. Want me to place 100 at the mid, or raise the cap yourself first?</div>
+</div></div>
+<div class="foot"><span>mcp/lib.js · checkCap · <b>github.com/NoirStark/noirstark</b></span><span>noirstark.com</span></div></div></body></html>

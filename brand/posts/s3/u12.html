@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:90px;flex:1;align-items:center}
+.h{font-size:84px}.p{margin-top:28px;font-size:20px;max-width:620px}
+.card{padding:34px 38px 30px;font-size:17px;line-height:1.75}
+.kw{color:#EC796B}.w{color:#fff}.g{color:#A9ACC9}.m{color:#6F73A0}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pills span{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#A9ACC9;border:1px solid rgba(237,235,245,.18);padding:9px 14px}
+.pills span.w{color:#fff;border-color:rgba(237,235,245,.4)}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 21 · signatures</div>
+<div class="split"><div><div class="h">The chain asks<br><b>your account,</b><br>not a curve.</div>
+<div class="p">NoirSettlement never checks a signature itself. For every fill it calls <span class="mono">is_valid_signature</span> on the buyer's account and on the seller's, and expects <span class="mono">VALID</span> back. <b>Whatever your account accepts, the pool accepts.</b> Change your signer, add a cosigner, move to hardware: nothing here changes.</div>
+<div class="pills"><span class="w">Argent</span><span class="w">Braavos</span><span>multisig</span><span>hardware signer</span><span>any SRC-6 account</span></div></div>
+<div class="card"><div class="t">settlement.cairo · _settle_fill · step 4</div>
+<pre><span class="kw">assert</span>(
+    <span class="w">ISRC6Dispatcher</span> { contract_address: <span class="w">buy.trader</span> }
+        .<span class="w">is_valid_signature</span>(buy_hash, buy_sig) == <span class="kw">VALID</span>,
+    <span class="g">'NOIR: buy signature'</span>,
+);
+<span class="kw">assert</span>(
+    <span class="w">ISRC6Dispatcher</span> { contract_address: <span class="w">sell.trader</span> }
+        .<span class="w">is_valid_signature</span>(sell_hash, sell_sig) == <span class="kw">VALID</span>,
+    <span class="g">'NOIR: sell signature'</span>,
+);</pre></div></div>
+<div class="foot"><span>Starknet account abstraction · <b>SRC-6</b></span><span>noirstark.com</span></div></div></body></html>

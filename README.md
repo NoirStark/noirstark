@@ -1,7 +1,7 @@
 <p align="center"><img src="brand/mark.svg" width="96" alt="NoirStark"></p>
 <h1 align="center">NoirStark</h1>
 <p align="center"><b>The dark pool on Starknet.</b> Sealed intents · one price · shielded settlement.<br>
-<a href="https://www.noirstark.com">noirstark.com</a> · <a href="https://www.noirstark.com/docs/">protocol</a> · <a href="https://www.noirstark.com/docs/api.html">API</a> · <a href="https://www.noirstark.com/docs/trust.html">trust model</a> · <a href="https://www.noirstark.com/docs/roadmap.html">roadmap</a> · <a href="https://www.noirstark.com/app/">terminal</a></p>
+<a href="https://www.noirstark.com">noirstark.com</a> · <a href="https://www.noirstark.com/docs/">protocol</a> · <a href="https://www.noirstark.com/docs/api.html">API</a> · <a href="https://www.noirstark.com/docs/trust.html">trust model</a> · <a href="https://www.noirstark.com/docs/roadmap.html">roadmap</a> · <a href="https://www.noirstark.com/app/">terminal</a> · <a href="https://www.noirstark.com/prints">prints</a></p>
 
 NoirStark is a midpoint dark pool. Orders are encrypted before they reach the matcher, every batch crosses at an oracle reference mid the contract reads for itself (Pragma on mainnet), and both legs settle on chain: plain ERC-20 transfers in mainnet v0, STRK20 shielded balances on the Sepolia path. The Cairo settlement contract re-verifies every fill (signatures through the trader's own account contract, limits, expiry, remaining size, oracle band) so the matcher can censor but can never misprice, fabricate or overfill.
 
@@ -11,6 +11,7 @@ sdk/         SNIP-12 typed data, X25519+AES-GCM sealing, calldata encoders (brow
 matcher/     node server: sealed intake, 60 s midpoint batches, settlement (dry-run or on chain)
 mcp/         MCP server: the pool as tools for AI agents (read, prepare, seal, place, follow, cancel)
 app/         terminal (wallet signing, sealing, live tape; demo mode runs the auction in-browser)
+prints.html  every settled fill, read from FillSettled events in the browser (no server)
 docs/        protocol.md · the spec
 brand/       mark (Higgsfield · Recraft vector), OG, banner, favicons
 fonts/       Manrope + Spline Sans Mono (variable)

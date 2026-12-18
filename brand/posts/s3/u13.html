@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 1fr;gap:90px;flex:1;align-items:center}
+.h{font-size:88px}.p{margin-top:28px;font-size:20px;max-width:600px}
+.chk{font-family:"Spline Sans Mono",monospace;font-size:17px}
+.chk .cap{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;padding-bottom:12px;border-bottom:1px solid rgba(237,235,245,.2)}
+.chk .r{display:grid;grid-template-columns:1fr auto;gap:24px;padding:20px 0;border-bottom:1px solid rgba(237,235,245,.1);align-items:baseline}
+.chk .r b{display:block;color:#fff;font-weight:500;font-size:19px}.chk .r small{display:block;color:#6F73A0;font-size:14px;margin-top:6px}
+.chk .r i{font-style:normal;color:#EC796B;font-size:14px;white-space:nowrap}
+.chk .end{padding-top:18px;color:#A9ACC9;font-size:15px}.chk .end b{color:#fff;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 22 · oracle freshness</div>
+<div class="split"><div><div class="h">A stale feed<br><b>settles nothing.</b></div>
+<div class="p">The mid comes from Pragma's median. Before every fill the oracle adapter checks the feed three ways. <b>Fail one and the whole batch reverts</b> with a named error. No fallback price, no last-known value, no number typed in by hand.</div></div>
+<div class="chk">
+<div class="cap">pragma_oracle.cairo · _median</div>
+<div class="r"><div><b>Price above zero</b><small>an empty feed is not a price</small></div><i>'PRAGMA: zero price'</i></div>
+<div class="r"><div><b>At least 3 sources aggregated</b><small>one publisher cannot move the mid</small></div><i>'PRAGMA: few sources'</i></div>
+<div class="r"><div><b>Updated within the last hour</b><small>last_updated + 3600 ≥ block time</small></div><i>'PRAGMA: stale'</i></div>
+<div class="end">Then the two medians are divided on chain, and that is the mid every fill is measured against. <b>Same call you can make yourself.</b></div>
+</div></div>
+<div class="foot"><span>Pragma · 3 sources · 3600 s · <b>on chain</b></span><span>noirstark.com</span></div></div></body></html>
