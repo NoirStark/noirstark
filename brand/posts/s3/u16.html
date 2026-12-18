@@ -1,21 +1,33 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
-.h{font-size:72px;max-width:1000px}
-.term{flex:1;margin:40px 0 0;background:#090924;border:1px solid rgba(237,235,245,.16);padding:34px 40px;font-family:"Spline Sans Mono",monospace;font-size:19px;line-height:1.9;color:#A9ACC9;display:flex;flex-direction:column;justify-content:center}
-.term .pr{color:#6F73A0}.term .w{color:#fff}.term .c{color:#EC796B}.term .m{color:#6F73A0;font-size:15px}
-.term .gap{height:18px}
-.p{font-size:19px;max-width:1000px;margin-top:26px}
+.split{display:grid;grid-template-columns:1fr 360px;gap:80px;flex:1;align-items:center;min-height:0}
+.h{font-size:78px}.p{margin-top:26px;font-size:19px;max-width:620px}
+.cmd{margin-top:28px;font-family:"Spline Sans Mono",monospace;font-size:14.5px;line-height:1.9;color:#6F73A0;border-top:1px solid rgba(237,235,245,.14);padding-top:16px}
+.cmd b{color:#EDEBF5;font-weight:500}.cmd i{font-style:normal;color:#A9ACC9}
+.ph{justify-self:center;width:296px;height:580px;border-radius:42px;background:#0B0B22;border:2px solid rgba(237,235,245,.22);box-shadow:0 0 0 8px #050512,0 0 0 9px rgba(237,235,245,.1),0 40px 80px rgba(0,0,0,.6);position:relative;padding:16px 14px 14px;display:flex;flex-direction:column;gap:10px;font-family:"Spline Sans Mono",monospace;font-size:11.5px;color:#A9ACC9}
+.ph::before{content:"";position:absolute;top:14px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#050512;border:1px solid rgba(237,235,245,.25)}
+.ph .sb{display:flex;justify-content:space-between;font-size:10.5px;color:#6F73A0;padding:0 6px}
+.ph .brand{display:flex;align-items:center;gap:8px;font-family:Manrope,sans-serif;font-size:15px;font-weight:300;color:#fff;padding:8px 6px 0}.ph .brand b{font-weight:800}.ph .brand i{width:7px;height:7px;border-radius:50%;background:#EC796B;box-shadow:0 0 8px #EC796B;margin-left:auto}
+.ph .card{background:#050512;border:1px solid rgba(237,235,245,.14);padding:10px 12px 9px;font-size:11.5px;line-height:1.6}
+.ph .card .t{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0;margin:0 0 8px;padding:0 0 6px;border-bottom:1px solid rgba(237,235,245,.1)}
+.ph .big{font-family:Manrope,sans-serif;font-size:22px;letter-spacing:-.04em;font-weight:700;color:#fff;line-height:1.1}.ph .big small{font-size:12px;font-weight:400;color:#6F73A0;letter-spacing:0;font-family:"Spline Sans Mono",monospace;margin-left:6px}
+.ph .row{display:flex;justify-content:space-between;gap:10px}.ph .row b{color:#fff;font-weight:500}
+.ph .btn{margin-top:auto;background:#12125A;border:1px solid rgba(237,235,245,.2);color:#fff;text-align:center;padding:12px;font-family:Manrope,sans-serif;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.ph .chip{text-align:center;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0;padding-bottom:4px}
+.ph .ok{color:#EC796B}
 </style></head><body><div class="b">
-<div class="eyebrow">Update 12 · 18 Dec 2026 · SDK 0.1.0</div>
-<div class="h">The SDK ships from <b>our own domain.</b></div>
-<div class="term">
-<div><span class="pr">$</span> npm i <span class="w">https://www.noirstark.com/sdk/noirstark-sdk-0.1.0.tgz</span></div>
-<div class="m">added 1 package · @noirstark/sdk@0.1.0 · 5.6 kB · integrity pinned in your lockfile</div>
-<div class="gap"></div>
-<div><span class="pr">$</span> shasum -a 256 noirstark-sdk-0.1.0.tgz</div>
-<div class="m"><span class="c">eadb7019683ae8601424f2ed5c0f0907</span><span class="c">94fb315d4466db0861195e1a5321dbee</span></div>
-<div class="gap"></div>
-<div><span class="pr">//</span> browser, from the pinned source · commit f80d0d7 = tag sdk-v0.1.0</div>
-<div>import { seal, intentTypedData } from <span class="w">'https://esm.sh/gh/NoirStark/noirstark@f80d0d7/sdk/index.js'</span></div>
+<div class="eyebrow">Update 12 · 18 Dec 2026 · SDK 0.1.0 · Android</div>
+<div class="split"><div>
+<div class="h">The SDK runs<br>on your phone.<br><b>Android included.</b></div>
+<div class="p">Plain ES modules and WebCrypto, nothing else. No app to install, no store, no account, no registry. Import it from our domain in Chrome for Android, Samsung Internet or any WebView, and <b>sign, seal and send an order from the device in your hand.</b> The same five files run in Node.</div>
+<div class="cmd"><div><i>$</i> npm i <b>https://www.noirstark.com/sdk/noirstark-sdk-0.1.0.tgz</b></div><div><i>import</i> { seal } from <b>'https://esm.sh/gh/NoirStark/noirstark@f80d0d7/sdk/index.js'</b></div><div>sha256 eadb7019…5321dbee · tag sdk-v0.1.0</div></div>
 </div>
-<div class="p">No registry, no publisher account, nothing between you and the file. A tarball on noirstark.com, a sha256, and a git tag you can diff. <b>Typed data, sealing, calldata</b>: plain ES modules, Node 20 and the browser. Only the shielded-flow helper imports anything at all.</div>
-<div class="foot"><span>sdk/ · <b>tag sdk-v0.1.0</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>
+<div class="ph">
+<div class="sb"><span>21:47</span><span>5G ▮▮▮</span></div>
+<div class="brand">noir<b>Stark</b><i></i></div>
+<div class="card"><div class="t">order · sealed on device</div><div class="big">Buy 40<small>STRK/USDC</small></div><div class="row"><span>mid</span><b>0.041346</b></div><div class="row"><span>worst</span><b>0.041553</b></div></div>
+<div class="card"><div class="t">envelope</div><div class="row"><span>signed</span><b>SNIP-12 · Argent</b></div><div class="row"><span>sealed to</span><b>OhaX…QdXg=</b></div><div class="row"><span>view key</span><b>kept on phone</b></div></div>
+<div class="card"><div class="t">matcher</div><div class="row"><span>order</span><b>9b43c38c…8b40</b></div><div class="row"><span>next batch</span><b class="ok">23 s</b></div></div>
+<div class="btn">Sent · sealed to one key</div>
+<div class="chip">Chrome · Android · WebCrypto</div>
+</div></div>
+<div class="foot"><span>sdk/ · <b>noirstark.com/sdk</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

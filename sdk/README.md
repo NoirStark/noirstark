@@ -25,6 +25,10 @@ Or copy the five files: they are plain ES modules and only `sealed.js` imports a
 | `calldata` | `encodeIntent`, `encodeFill`, `encodeSettleBatch`, `encodeCancelIntent`: the Cairo calldata layouts of `NoirSettlement`. |
 | `sealed` | Helpers for the STRK20 shielded flow (Sepolia): commitments, deposit, claim and refund actions. |
 
+## Phones
+
+Nothing here needs Node. The sealing uses WebCrypto (X25519, HKDF-SHA256, AES-256-GCM), available in Chrome 133+ and in every browser that tracks it: Chrome for Android, Samsung Internet, Android WebView, Firefox, Safari. Import the pinned URL above from a page or a WebView and the order is signed and sealed on the device. No app, no store.
+
 ## Place a sealed order
 
 ```js
