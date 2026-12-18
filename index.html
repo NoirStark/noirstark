@@ -145,6 +145,7 @@ section{padding:120px 0}
 .spec .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:8px}
 
 /* roadmap */
+.more{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);align-self:end;padding-bottom:6px}
 .road{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .road>div{border-top:1px solid var(--line2);padding-top:22px}
 .road>div.now{border-top-color:var(--coral)}
@@ -261,7 +262,7 @@ footer nav a:hover{color:var(--tint)}
 
 <section><div class="wrap">
   <div class="head">
-    <div><div class="eyebrow">Roadmap</div><h2 class="reveal" style="margin-top:20px">Darker <b>by version.</b></h2></div>
+    <div><div class="eyebrow">Roadmap</div><h2 class="reveal" style="margin-top:20px">Darker <b>by version.</b></h2></div><a class="more reveal" href="docs/roadmap.html">Full roadmap, with proof links →</a>
   </div>
   <div class="road">
     <div class="now reveal"><div class="t">v0 · now</div><h3>Sealed book, verified settlement</h3><ul><li>Cairo contracts, SNIP-12 intents, 60 s midpoint batches</li><li>STRK/ETH · STRK/WBTC · STRK/USDC · ETH/USDC · WBTC/USDC on mainnet</li><li>Hosted matcher, SDK and terminal; NoirSettlement live on mainnet, NoirAnonymizer on Sepolia</li></ul></div>
@@ -277,7 +278,7 @@ footer nav a:hover{color:var(--tint)}
 
 <footer><div class="wrap">
   <div>
-    <nav aria-label="Footer"><a href="docs/">Protocol</a><a href="docs/api.html">API</a><a href="docs/trust.html">Trust</a><a href="https://x.com/NoirStarkHQ">X</a><a href="app/">Terminal</a></nav>
+    <nav aria-label="Footer"><a href="docs/">Protocol</a><a href="docs/api.html">API</a><a href="docs/trust.html">Trust</a><a href="docs/roadmap.html">Roadmap</a><a href="https://x.com/NoirStarkHQ">X</a><a href="app/">Terminal</a></nav>
     <div class="ca" id="ca"><span class="k">$NOIRSTARK · Solana · CA</span><code>C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir</code><button type="button" onclick="navigator.clipboard.writeText('C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir');this.textContent='Copied'">Copy</button></div>
     <div class="ca" id="treasury"><span class="k">Protocol fee · 10 bps per fill · treasury · Starknet</span><code>0x8116c2e3a45a3e2006a79a301505fbc300a855d0cbee7398e766946a92f59e</code><button type="button" onclick="navigator.clipboard.writeText('0x8116c2e3a45a3e2006a79a301505fbc300a855d0cbee7398e766946a92f59e');this.textContent='Copied'">Copy</button><a href="https://voyager.online/contract/0x8116c2e3a45a3e2006a79a301505fbc300a855d0cbee7398e766946a92f59e" target="_blank" rel="noopener">Voyager</a></div>
     <p class="disc" style="margin-top:8px">The settlement contract takes 10 bps of every fill (cap 30, set on chain, <a href="https://voyager.online/tx/0x1fabf6cd04fc0ab28a3c283ff77eec53c90e9c87215897d737b312b475b44ec" target="_blank" rel="noopener">tx</a>) and pays it to the treasury above. The treasury buys back and burns $NOIRSTARK. Buyback and burn transactions are published on X with links.</p>

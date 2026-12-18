@@ -1,0 +1,42 @@
+# Roadmap
+
+What is live, what is being built, and what comes after. Dates are targets, not promises. An item only moves to "shipped" with a transaction or a page you can check yourself.
+
+## Shipped · v0 · December 2026
+
+| Item | Proof |
+|---|---|
+| `NoirSettlement` on Starknet mainnet, no upgrade path | [contract](https://voyager.online/contract/0x2f670c7bbd1ddee48691c6c2abb6ddcaeafc78304468d4105160440dbdfafe) |
+| Five pairs: STRK/ETH, STRK/WBTC, STRK/USDC, ETH/USDC, WBTC/USDC, all read through the Pragma adapter | [pairs](./#deployed-starknet-mainnet) |
+| Sealed intents (X25519 + AES-256-GCM), 60 s batch cross at the oracle mid, 50 bps band enforced by the contract | [protocol](./) |
+| Hosted matcher and public API | [API](api.html) |
+| First mainnet cross, 8 Dec 2026 | [tx](https://voyager.online/tx/0x4476a664382a7cb9004ae00b7a26faf1b51d5f89133e97e7c2745fb9b53ed4c) |
+| Terminal that reads band and fee from the chain | [terminal](../app/) |
+| Protocol fee of 10 bps (cap 30) to a public treasury, 16 Dec 2026 | [tx](https://voyager.online/tx/0x1fabf6cd04fc0ab28a3c283ff77eec53c90e9c87215897d737b312b475b44ec) |
+| Trust model, line by line | [trust](trust.html) |
+| $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
+
+## Building · now
+
+- **Buyback and burn.** Protocol fees buy $NOIRSTARK and burn it. Every leg gets a receipt: treasury out, swap, burn tx. Posted, not described.
+- **Shielded settlement on mainnet.** The STRK20 path runs on Sepolia today. Mainnet waits for pool access (screener attestation). When it lands, token legs stop being plain ERC-20 transfers and addresses leave settlement entirely.
+- **Status page.** Matcher uptime, batches, last settlement tx, read from the chain, not from us.
+- **Security review of `NoirSettlement`** before v1 replaces it. Scope published when it starts.
+
+## v1 · Q1 2027
+
+- **Proof-based fills.** The contract verifies a client-side proof (S-two) that a fill is valid, instead of reading sizes from calldata. Sizes leave the chain. Hashes, price and the fact that a fill happened remain.
+- **strkBTC pairs and Endur LSTs.**
+- **Session keys in the terminal.** Sign once per session, not once per intent.
+
+## v2 · after Starknet L1
+
+- **Threshold decryption.** The matcher key is split across operators. No single party opens an envelope, so no single party can read the book or censor it alone.
+- **Settlement on Starknet L1.** Starknet is building a hash-only, post-quantum L1 that its L2 settles to with STARK proofs. Apps stay on L2. NoirStark stays on L2 too, and takes the stronger settlement when it is live.
+- **Falcon accounts by default.** Post-quantum signatures already verify through `is_valid_signature`; the terminal will default to them.
+
+## Not on the roadmap
+
+- A token with rights over the protocol. $NOIRSTARK confers none.
+- A lit book or price discovery inside the pool. The mid comes from outside and stays there.
+- An upgrade path for the deployed contract. New versions are new contracts, announced and documented.
