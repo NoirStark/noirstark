@@ -2,9 +2,21 @@
 
 Client pieces for [NoirStark](https://www.noirstark.com), the midpoint dark pool on Starknet. No framework, no bundler, plain ES modules. Runs in Node 20+ and in the browser (WebCrypto).
 
+No registry, no account. The package is a tarball on our domain, pinned by a git tag and a hash:
+
 ```
-npm i @noirstark/sdk
+npm i https://www.noirstark.com/sdk/noirstark-sdk-0.1.0.tgz
 ```
+
+sha256 `eadb7019683ae8601424f2ed5c0f090794fb315d4466db0861195e1a5321dbee` · tag [`sdk-v0.1.0`](https://github.com/NoirStark/noirstark/tree/sdk-v0.1.0/sdk). npm records the tarball's integrity in your lockfile, so a swapped file would fail to install.
+
+In the browser, straight from the tagged source (bare imports resolved by esm.sh):
+
+```js
+import { intentTypedData, priceToX128, seal, randomFelt, SIDE } from 'https://esm.sh/gh/NoirStark/noirstark@sdk-v0.1.0/sdk/index.js';
+```
+
+Or copy the five files: they are plain ES modules and only `sealed.js` imports anything (`starknet`).
 
 | Module | What it does |
 |---|---|

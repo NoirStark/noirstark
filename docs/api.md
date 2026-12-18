@@ -90,3 +90,7 @@ It sees opened intents in RAM and can refuse to cross you. It cannot move funds,
 ## 8. Agents: the MCP server
 
 `mcp/` in the repository wraps this API as [Model Context Protocol](https://modelcontextprotocol.io) tools, so an AI agent in Claude Desktop, Claude Code, Cursor or your own loop can trade here without a front end: `health`, `pairs`, `mid`, `batches`, `balances`, `prepare_order`, `approve_allowance`, `place_order`, `order_status`, `cancel_order`. The agent's Starknet account signs inside the server process; the order is sealed there too, so the model never sees a cleartext order after it asks for it, and neither does anything on the wire. A per-order cap (`NOIRSTARK_MAX_SIZE`) is enforced before signing. Setup and the full tool table: [mcp/README.md](https://github.com/NoirStark/noirstark/tree/main/mcp).
+
+## 9. Install the SDK
+
+`npm i https://www.noirstark.com/sdk/noirstark-sdk-0.1.0.tgz` (sha256 `eadb7019683ae8601424f2ed5c0f090794fb315d4466db0861195e1a5321dbee`, tag `sdk-v0.1.0`), or in the browser `import … from 'https://esm.sh/gh/NoirStark/noirstark@sdk-v0.1.0/sdk/index.js'`. Details in [sdk/README.md](https://github.com/NoirStark/noirstark/tree/sdk-v0.1.0/sdk).
