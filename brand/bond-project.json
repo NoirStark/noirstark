@@ -1,0 +1,115 @@
+{
+  "slug": "noirstark",
+  "name": "NoirStark",
+  "ticker": "NOIRSTARK",
+  "logo": "https://www.noirstark.com/brand/avatar-1024.png",
+  "banner": "https://www.noirstark.com/brand/banner-x-1500x500.png",
+  "pitch": "A dark pool on Starknet: orders sealed before anyone sees them, crossed at the oracle mid, re-verified on chain.",
+  "category": "DeFi",
+  "links": {
+    "website": "https://www.noirstark.com",
+    "x": "https://x.com/NoirStarkHQ",
+    "docs": "https://www.noirstark.com/docs/",
+    "demo": "https://www.noirstark.com/brand/video/noirstark-intro-ocean-1080p-preview.mp4"
+  },
+  "repos": [
+    "NoirStark/noirstark"
+  ],
+  "thesis": "## The problem\n\nOn a lit order book, size is a signal. Post a large order and every bot on the venue reads it before it fills: the price walks away, and someone fills you at the worse level and calls it liquidity. Traditional finance solved this decades ago with dark pools. On-chain markets have not, because hiding an order usually means trusting whoever holds it.\n\n## The product\n\nNoirStark is a midpoint dark pool on Starknet, live on mainnet since 8 December 2026.\n\n- **Sealed intents.** You sign a SNIP-12 message with your own account (Argent, Braavos, multisigs, post-quantum accounts) and seal it with X25519 + AES-GCM. Nobody reads it before the cross, including us.\n- **One price.** Every 60 seconds all buys and sells are crossed together at the oracle mid (Pragma on mainnet). No price discovery inside the pool, so no spread to capture, no impact, nothing to front-run.\n- **A contract that trusts nobody.** The Cairo settlement contract re-verifies every fill: both signatures through the traders' own accounts, limits, expiry, no overfill, no replay, and a price within 50 bps of an oracle it reads itself. It has no upgrade path. What is deployed is what runs.\n- **Partial fills, on-chain cancel.** One signature, as many fills as it takes, capped at the size you signed. Cancel on chain at any time; the contract then rejects every fill carrying that hash.\n\nThe matcher can refuse to cross. It cannot misprice, fabricate or overfill a fill, and it cannot move funds outside a fill you signed. That whole trust model is written down line by line at noirstark.com/docs/trust.html.\n\nFive pairs are live: STRK/ETH, STRK/WBTC, STRK/USDC, ETH/USDC, WBTC/USDC. The code is open source under MIT.\n\n## Why now\n\nStarknet is the only chain where this is a small protocol instead of a large one. Account abstraction lets the contract verify any signature scheme by asking the account itself. STRK20 gives every token a shielded mode, so settlement can hide addresses without a custom mixer. S-two makes client-side proofs of a valid fill realistic, which is v1: sizes leave calldata. And Starknet is building a hash-only, post-quantum L1 that its L2 settles to, which is where v2 settles.\n\n## How the token fits\n\n$NOIRSTARK is the community token of the project, launched on Bond. It confers no rights over the protocol and is not needed to trade.\n\nThe protocol charges a 10 bps fee on the quote leg of every fill (hard cap 30 bps, set in the contract). Fees go to a public treasury address listed on the home page. The commitment: treasury fees buy $NOIRSTARK and burn it, with a receipt for every leg (treasury out, swap, burn transaction), posted, not described.\n\nRoadmap with proof links: noirstark.com/docs/roadmap.html",
+  "roadmap": [
+    {
+      "title": "NoirSettlement on Starknet mainnet, no upgrade path",
+      "status": "done",
+      "date": "8 Dec 2026",
+      "note": "Contract 0x2f67…fafe on Voyager"
+    },
+    {
+      "title": "Five pairs, 60 s batch cross at the Pragma mid",
+      "status": "done",
+      "date": "Dec 2026",
+      "note": "STRK/ETH, STRK/WBTC, STRK/USDC, ETH/USDC, WBTC/USDC"
+    },
+    {
+      "title": "First mainnet cross",
+      "status": "done",
+      "date": "8 Dec 2026",
+      "note": "20 STRK at the mid, tx on Voyager"
+    },
+    {
+      "title": "Protocol fee 10 bps to a public treasury",
+      "status": "done",
+      "date": "16 Dec 2026",
+      "note": "Cap 30 bps, enforced by the contract"
+    },
+    {
+      "title": "Trust model published, line by line",
+      "status": "done",
+      "date": "17 Dec 2026",
+      "note": "noirstark.com/docs/trust.html"
+    },
+    {
+      "title": "Code open sourced (MIT)",
+      "status": "done",
+      "date": "18 Dec 2026",
+      "note": "github.com/NoirStark/noirstark"
+    },
+    {
+      "title": "Buyback and burn of $NOIRSTARK with receipts",
+      "status": "in_progress",
+      "date": "Q1 2027",
+      "note": "Treasury out, swap, burn tx, every leg posted"
+    },
+    {
+      "title": "Shielded settlement on mainnet (STRK20)",
+      "status": "in_progress",
+      "date": "Q1 2027",
+      "note": "Runs on Sepolia; mainnet waits for pool access"
+    },
+    {
+      "title": "Status page read from the chain",
+      "status": "in_progress",
+      "date": "Q1 2027",
+      "note": "Matcher uptime, batches, last settlement tx"
+    },
+    {
+      "title": "Security review of NoirSettlement",
+      "status": "in_progress",
+      "date": "before v1",
+      "note": "Scope published when it starts"
+    },
+    {
+      "title": "v1: proof-based fills, sizes leave calldata",
+      "status": "planned",
+      "date": "Q1 2027",
+      "note": "S-two client-side proof of a valid fill"
+    },
+    {
+      "title": "strkBTC pairs, Endur LSTs",
+      "status": "planned",
+      "date": "2027"
+    },
+    {
+      "title": "Session keys in the terminal",
+      "status": "planned",
+      "date": "2027"
+    },
+    {
+      "title": "v2: threshold decryption, no single operator reads the book",
+      "status": "planned",
+      "date": "after Starknet L1"
+    },
+    {
+      "title": "v2: settlement on Starknet's post-quantum L1",
+      "status": "planned",
+      "date": "after Starknet L1"
+    }
+  ],
+  "commitments": [
+    "Protocol fee is 10 bps on the quote leg, hard-capped at 30 bps in the contract",
+    "Fees go to a public treasury address, listed on the home page",
+    "Treasury fees buy back and burn $NOIRSTARK, every leg with an on-chain receipt",
+    "The settlement contract has no upgrade path: new versions are new contracts, announced first",
+    "$NOIRSTARK confers no rights over the protocol and is never required to trade",
+    "All code is open source under MIT"
+  ]
+}
