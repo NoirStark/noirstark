@@ -1,30 +1,35 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
-.h{font-size:60px;max-width:900px}
-.line{position:relative;margin-top:54px;height:2px;background:rgba(237,235,245,.12)}
-.line .fill{position:absolute;left:0;top:0;height:2px;width:25%;background:#EC796B;box-shadow:0 0 18px rgba(236,121,107,.7)}
-.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:-9px}
-.col .dot{width:16px;height:16px;border-radius:50%;border:2px solid #6F73A0;background:#050512;margin-left:0}
-.col.done .dot{border-color:#EC796B;background:#EC796B;box-shadow:0 0 18px rgba(236,121,107,.8)}
-.col.now .dot{border-color:#EC796B}
-.col .t{margin-top:18px;font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0}
-.col.done .t,.col.now .t{color:#EC796B}
-.col h3{margin:10px 0 12px;font-size:24px;font-weight:600;letter-spacing:-.02em;color:#fff}
+.b{padding:84px 120px 70px}
+.h{font-size:62px}
+.track{position:relative;margin-top:58px;height:2px;background:rgba(237,235,245,.1)}
+.track .fill{position:absolute;left:0;top:0;height:2px;width:33.3%;background:linear-gradient(90deg,#EC796B,#EC796B 70%,rgba(236,121,107,.2));box-shadow:0 0 20px rgba(236,121,107,.6)}
+.track .now{position:absolute;left:33.3%;top:-7px;width:16px;height:16px;border-radius:50%;background:#050512;border:2px solid #EC796B;box-shadow:0 0 20px rgba(236,121,107,.9);transform:translateX(-50%)}
+.track .lbl{position:absolute;left:33.3%;top:-34px;transform:translateX(-50%);font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#EC796B;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:44px}
+.v{display:flex;align-items:baseline;gap:14px}
+.v .n{font-size:112px;line-height:1;letter-spacing:-.06em;font-weight:200;color:#fff}
+.v .n b{font-weight:800}
+.col.done .v .n{color:#EC796B}
+.v .w{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0}
+.col.done .v .w{color:#EC796B}
+.col h3{margin:14px 0 10px;font-size:22px;font-weight:600;letter-spacing:-.02em;color:#fff}
 .col ul{margin:0;padding:0;list-style:none;font-size:15.5px;line-height:1.5;color:#A9ACC9}
-.col li{padding:5px 0;border-top:1px solid rgba(237,235,245,.08)}
-.col.done li::before{content:"✓ ";color:#EC796B}
+.col li{padding:8px 0;border-top:1px solid rgba(237,235,245,.08)}
 .col li b{color:#EDEBF5;font-weight:600}
+.col.done li::before{content:"✓ ";color:#EC796B}
+.col .now{margin-top:14px;padding:10px 14px;border:1px solid #EC796B;font-family:"Spline Sans Mono",monospace;font-size:12px;line-height:1.6;color:#EDEBF5}
+.col .now i{font-style:normal;color:#EC796B;letter-spacing:.24em;text-transform:uppercase;font-size:10.5px;display:block;margin-bottom:2px}
 </style></head><body><div class="b">
 <div class="eyebrow">Roadmap · 18 Dec 2026 · noirstark.com/docs/roadmap</div>
-<div class="h">Darker by version. <b>Shipped first, promised second.</b></div>
-<div class="line"><div class="fill"></div></div>
+<div class="h">Roadmap. <b>Shipped first, promised second.</b></div>
+<div class="track"><div class="fill"></div><div class="now"></div><div class="lbl">you are here</div></div>
 <div class="cols">
-<div class="col done"><div class="dot"></div><div class="t">v0 · shipped · Dec 2026</div><h3>Sealed book, live</h3><ul>
-<li>Settlement contract on mainnet, <b>no upgrade path</b></li><li>5 pairs, 60 s cross at the Pragma mid</li><li>First mainnet cross · 8 Dec</li><li>10 bps fee → public treasury</li><li>Trust model, line by line</li><li>$NOIRSTARK verified on Bond</li></ul></div>
-<div class="col now"><div class="dot"></div><div class="t">building · now</div><h3>Receipts</h3><ul>
-<li><b>Buyback and burn</b>, every leg with a tx</li><li>Shielded settlement on mainnet (STRK20)</li><li>Status page read from the chain</li><li>Security review before v1</li></ul></div>
-<div class="col"><div class="dot"></div><div class="t">v1 · Q1 2027</div><h3>Proof-based fills</h3><ul>
-<li><b>Sizes leave calldata</b> (S-two client proof)</li><li>strkBTC pairs, Endur LSTs</li><li>Session keys in the terminal</li></ul></div>
-<div class="col"><div class="dot"></div><div class="t">v2 · after Starknet L1</div><h3>No single reader</h3><ul>
+<div class="col done"><div class="v"><div class="n">v<b>0</b></div><div class="w">shipped · Dec 2026</div></div><h3>Sealed book, live on mainnet</h3><ul>
+<li>Settlement contract, <b>no upgrade path</b></li><li>5 pairs, 60 s cross at the Pragma mid</li><li>10 bps fee to a public treasury</li><li>Trust model, line by line · code open source</li></ul>
+<div class="now"><i>building now</i><b>Buyback and burn</b> with receipts · shielded settlement on mainnet · status page · security review</div></div>
+<div class="col"><div class="v"><div class="n">v<b>1</b></div><div class="w">Q1 2027</div></div><h3>Proof-based fills</h3><ul>
+<li><b>Sizes leave calldata</b>: S-two client-side proof of a valid fill</li><li>strkBTC pairs, Endur LSTs</li><li>Session keys in the terminal</li></ul></div>
+<div class="col"><div class="v"><div class="n">v<b>2</b></div><div class="w">after Starknet L1</div></div><h3>No single reader</h3><ul>
 <li><b>Threshold decryption</b>: no operator sees the book alone</li><li>Settlement on the post-quantum L1</li><li>Falcon accounts by default</li></ul></div>
 </div>
 <div class="foot"><span>Starknet mainnet · <b>noirstark.com</b></span><span>@NoirStarkHQ</span></div></div></body></html>
