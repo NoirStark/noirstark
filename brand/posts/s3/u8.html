@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.b{padding:84px 120px 80px}
+.wrap{display:grid;grid-template-columns:600px 1fr;gap:80px;flex:1;align-items:center}
+.big{font-size:84px;line-height:1.0;letter-spacing:-.05em;font-weight:200;margin:22px 0 0 -.03em}
+.big b{font-weight:800;color:#fff}
+.p{margin-top:28px;max-width:580px}
+.tools{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px;max-width:600px}
+.tools span{font-family:"Spline Sans Mono",monospace;font-size:13px;color:#A9ACC9;border:1px solid rgba(237,235,245,.16);padding:6px 11px}
+.tools span.on{color:#fff;border-color:#EC796B}
+.chat{display:flex;flex-direction:column;gap:14px;font-family:"Spline Sans Mono",monospace;font-size:14.5px;line-height:1.6}
+.msg{max-width:88%;padding:14px 20px;border:1px solid rgba(237,235,245,.16);background:#090924;color:#EDEBF5}
+.msg.u{align-self:flex-end;background:#EDEBF5;color:#050512;border-color:#EDEBF5;font-family:Manrope,sans-serif;font-size:19px;font-weight:600}
+.msg.a{align-self:stretch;max-width:none;font-family:Manrope,sans-serif;font-size:18px;color:#EDEBF5}
+.msg.a b{color:#EC796B;font-weight:700}
+.call{align-self:flex-start;width:100%;border:1px solid rgba(236,121,107,.55);background:#090924;padding:14px 20px}
+.call .t{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#EC796B;margin-bottom:8px;display:flex;justify-content:space-between}
+.call .t i{font-style:normal;color:#6F73A0}
+.call .k{color:#6F73A0}.call .v{color:#fff}.call .c{color:#EC796B}
+.gap{align-self:center;color:#6F73A0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.gap::before,.gap::after{content:"";width:60px;height:1px;background:rgba(237,235,245,.14)}
+</style></head><body><div class="b">
+<div class="eyebrow">Update 10 · 18 Dec 2026 · MCP server</div>
+<div class="wrap">
+<div>
+<div class="big">Dark pool<br><b>for agents.</b></div>
+<div class="p">An agent trading on a public book shows its hand before it fills. NoirStark now ships as an <b>MCP server</b>: any agent in Claude, Cursor or its own loop gets the pool as tools. The order is signed and sealed inside the server. <b>The model never sees it in the clear. Neither does the chain, until it crosses.</b></div>
+<div class="tools"><span>health</span><span>pairs</span><span>mid</span><span>batches</span><span>balances</span><span>prepare_order</span><span>approve_allowance</span><span class="on">place_order</span><span>order_status</span><span>cancel_order</span></div>
+</div>
+<div class="chat">
+<div class="msg u">Buy 40 STRK at the mid. Quietly.</div>
+<div class="call"><div class="t"><span>noirstark · place_order</span><i>sealed · x25519</i></div>
+<span class="k">pair</span> <span class="v">STRK/USDC</span> · <span class="k">side</span> <span class="v">buy</span> · <span class="k">size</span> <span class="v">40 STRK</span><br>
+<span class="k">mid</span> <span class="v">0.041346</span> · <span class="k">worst</span> <span class="v">0.041553</span> · <span class="k">next batch in</span> <span class="c">23 s</span><br>
+<span class="k">order</span> <span class="v">9b43c38c…8b40</span> · <span class="k">view_key kept by the agent</span></div>
+<div class="gap">one batch later</div>
+<div class="call"><div class="t"><span>noirstark · order_status</span><i>filled</i></div>
+<span class="k">fill</span> <span class="v">40 STRK</span> <span class="k">at</span> <span class="v">0.041346 USDC</span> · <span class="k">the mid</span><br>
+<span class="k">tx</span> <span class="c">0x32f9c5fd…7ead1e8</span> · <span class="k">starknet mainnet</span></div>
+<div class="msg a">Done. 40 STRK at the mid, <b>nobody saw the order before it crossed.</b></div>
+</div>
+</div>
+<div class="foot"><span>Starknet mainnet · <b>noirstark.com</b></span><span>github.com/NoirStark/noirstark · mcp/</span></div></div></body></html>
