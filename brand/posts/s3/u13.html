@@ -1,21 +1,19 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
-.split{display:grid;grid-template-columns:1fr 1fr;gap:90px;flex:1;align-items:center}
-.h{font-size:88px}.p{margin-top:28px;font-size:20px;max-width:600px}
-.chk{font-family:"Spline Sans Mono",monospace;font-size:17px}
-.chk .cap{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;padding-bottom:12px;border-bottom:1px solid rgba(237,235,245,.2)}
-.chk .r{display:grid;grid-template-columns:1fr auto;gap:24px;padding:20px 0;border-bottom:1px solid rgba(237,235,245,.1);align-items:baseline}
-.chk .r b{display:block;color:#fff;font-weight:500;font-size:19px}.chk .r small{display:block;color:#6F73A0;font-size:14px;margin-top:6px}
-.chk .r i{font-style:normal;color:#EC796B;font-size:14px;white-space:nowrap}
-.chk .end{padding-top:18px;color:#A9ACC9;font-size:15px}.chk .end b{color:#fff;font-weight:500}
+.h{font-size:60px}
+.cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(237,235,245,.16);border-top:1px solid rgba(237,235,245,.16);border-bottom:1px solid rgba(237,235,245,.16);margin:40px 0 28px}
+.c1{background:#050512;padding:34px 36px 30px;display:flex;flex-direction:column}
+.c1 .k{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0}
+.c1 .v{font-family:"Spline Sans Mono",monospace;font-size:96px;line-height:1;letter-spacing:-.05em;color:#fff;margin:26px 0 20px;font-weight:300}.c1 .v small{font-size:30px;color:#6F73A0;margin-left:10px;letter-spacing:0}
+.c1 .d{font-size:18px;color:#A9ACC9;line-height:1.5}.c1 .d b{color:#fff;font-weight:600}
+.c1 .e{margin-top:auto;padding-top:22px;font-family:"Spline Sans Mono",monospace;font-size:13px;color:#EC796B}
+.p{font-size:19px;max-width:1000px}
 </style></head><body><div class="b">
 <div class="eyebrow">Tech 22 · oracle freshness</div>
-<div class="split"><div><div class="h">A stale feed<br><b>settles nothing.</b></div>
-<div class="p">The mid comes from Pragma's median. Before every fill the oracle adapter checks the feed three ways. <b>Fail one and the whole batch reverts</b> with a named error. No fallback price, no last-known value, no number typed in by hand.</div></div>
-<div class="chk">
-<div class="cap">pragma_oracle.cairo · _median</div>
-<div class="r"><div><b>Price above zero</b><small>an empty feed is not a price</small></div><i>'PRAGMA: zero price'</i></div>
-<div class="r"><div><b>At least 3 sources aggregated</b><small>one publisher cannot move the mid</small></div><i>'PRAGMA: few sources'</i></div>
-<div class="r"><div><b>Updated within the last hour</b><small>last_updated + 3600 ≥ block time</small></div><i>'PRAGMA: stale'</i></div>
-<div class="end">Then the two medians are divided on chain, and that is the mid every fill is measured against. <b>Same call you can make yourself.</b></div>
-</div></div>
-<div class="foot"><span>Pragma · 3 sources · 3600 s · <b>on chain</b></span><span>noirstark.com</span></div></div></body></html>
+<div class="h">A stale feed <b>settles nothing.</b></div>
+<div class="cols">
+<div class="c1"><div class="k">check 1 · price</div><div class="v">&gt; 0</div><div class="d"><b>A price exists.</b> An empty or zeroed feed is not a mid, it is an error.</div><div class="e">'PRAGMA: zero price'</div></div>
+<div class="c1"><div class="k">check 2 · sources</div><div class="v">≥ 3</div><div class="d"><b>Three publishers or more</b> behind the median. One source cannot move the mid.</div><div class="e">'PRAGMA: few sources'</div></div>
+<div class="c1"><div class="k">check 3 · age</div><div class="v">≤ 3600<small>s</small></div><div class="d"><b>Updated within the hour.</b> last_updated + 3600 must still cover block time.</div><div class="e">'PRAGMA: stale'</div></div>
+</div>
+<div class="p">Three asserts in the oracle adapter, run before every fill. <b>Fail one and the whole batch reverts</b> with a named error. No fallback price, no last-known value, no number typed in by hand. Then the two medians are divided on chain, and that is the mid every fill is measured against.</div>
+<div class="foot"><span>pragma_oracle.cairo · _median · <b>on chain</b></span><span>noirstark.com</span></div></div></body></html>

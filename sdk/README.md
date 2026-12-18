@@ -10,10 +10,10 @@ npm i https://www.noirstark.com/sdk/noirstark-sdk-0.1.0.tgz
 
 sha256 `eadb7019683ae8601424f2ed5c0f090794fb315d4466db0861195e1a5321dbee` · tag [`sdk-v0.1.0`](https://github.com/NoirStark/noirstark/tree/sdk-v0.1.0/sdk). npm records the tarball's integrity in your lockfile, so a swapped file would fail to install.
 
-In the browser, straight from the tagged source (bare imports resolved by esm.sh):
+In the browser, straight from the pinned source (commit `f80d0d7`, the one tag `sdk-v0.1.0` points at; bare imports resolved by esm.sh):
 
 ```js
-import { intentTypedData, priceToX128, seal, randomFelt, SIDE } from 'https://esm.sh/gh/NoirStark/noirstark@sdk-v0.1.0/sdk/index.js';
+import { intentTypedData, priceToX128, seal, randomFelt, SIDE } from 'https://esm.sh/gh/NoirStark/noirstark@f80d0d7/sdk/index.js';
 ```
 
 Or copy the five files: they are plain ES modules and only `sealed.js` imports anything (`starknet`).

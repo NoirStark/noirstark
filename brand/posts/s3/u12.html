@@ -1,25 +1,26 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
-.split{display:grid;grid-template-columns:1.05fr 1fr;gap:90px;flex:1;align-items:center}
-.h{font-size:84px}.p{margin-top:28px;font-size:20px;max-width:620px}
-.card{padding:34px 38px 30px;font-size:17px;line-height:1.75}
-.kw{color:#EC796B}.w{color:#fff}.g{color:#A9ACC9}.m{color:#6F73A0}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.pills span{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#A9ACC9;border:1px solid rgba(237,235,245,.18);padding:9px 14px}
-.pills span.w{color:#fff;border-color:rgba(237,235,245,.4)}
+.h{font-size:58px;max-width:1200px}
+.dia{flex:1;display:grid;align-items:center;grid-template-columns:1fr 250px 1fr;gap:0;margin:44px 0 26px}
+.arrows{justify-content:center}
+.box{min-height:330px;border:1px solid rgba(237,235,245,.22);padding:30px 34px;font-family:"Spline Sans Mono",monospace;font-size:15px;color:#A9ACC9;line-height:1.7;background:#090924}
+.box .t{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;margin-bottom:10px}
+.box .n{font-family:Manrope,sans-serif;font-size:30px;letter-spacing:-.04em;font-weight:700;color:#fff;margin-bottom:12px}
+.box.you{border-color:rgba(237,235,245,.5)}
+.arrows{display:flex;flex-direction:column;gap:34px;font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.04em;text-align:center;white-space:nowrap}
+.arrows div{position:relative;color:#A9ACC9;padding:0 6px}
+.arrows .ln{height:1px;background:rgba(237,235,245,.4);margin:8px 0;position:relative}
+.arrows .ln::after{content:"";position:absolute;top:-4px;width:8px;height:8px;border-top:1px solid rgba(237,235,245,.7);border-right:1px solid rgba(237,235,245,.7)}
+.arrows .r .ln::after{right:0;transform:rotate(45deg)}.arrows .l .ln::after{left:0;transform:rotate(-135deg)}
+.arrows .l{color:#EC796B}.arrows .l .ln{background:#EC796B}.arrows .l .ln::after{border-color:#EC796B}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pills span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(237,235,245,.18);padding:7px 11px;color:#A9ACC9}.pills span.w{color:#fff;border-color:rgba(237,235,245,.45)}
+.p{font-size:19px;max-width:980px}
 </style></head><body><div class="b">
 <div class="eyebrow">Tech 21 · signatures</div>
-<div class="split"><div><div class="h">The chain asks<br><b>your account,</b><br>not a curve.</div>
-<div class="p">NoirSettlement never checks a signature itself. For every fill it calls <span class="mono">is_valid_signature</span> on the buyer's account and on the seller's, and expects <span class="mono">VALID</span> back. <b>Whatever your account accepts, the pool accepts.</b> Change your signer, add a cosigner, move to hardware: nothing here changes.</div>
-<div class="pills"><span class="w">Argent</span><span class="w">Braavos</span><span>multisig</span><span>hardware signer</span><span>any SRC-6 account</span></div></div>
-<div class="card"><div class="t">settlement.cairo · _settle_fill · step 4</div>
-<pre><span class="kw">assert</span>(
-    <span class="w">ISRC6Dispatcher</span> { contract_address: <span class="w">buy.trader</span> }
-        .<span class="w">is_valid_signature</span>(buy_hash, buy_sig) == <span class="kw">VALID</span>,
-    <span class="g">'NOIR: buy signature'</span>,
-);
-<span class="kw">assert</span>(
-    <span class="w">ISRC6Dispatcher</span> { contract_address: <span class="w">sell.trader</span> }
-        .<span class="w">is_valid_signature</span>(sell_hash, sell_sig) == <span class="kw">VALID</span>,
-    <span class="g">'NOIR: sell signature'</span>,
-);</pre></div></div>
-<div class="foot"><span>Starknet account abstraction · <b>SRC-6</b></span><span>noirstark.com</span></div></div></body></html>
+<div class="h">The chain asks <b>your account,</b> not a curve.</div>
+<div class="dia">
+<div class="box"><div class="t">on chain · settle_batch</div><div class="n">NoirSettlement</div>For each fill: hash both intents, then ask the two signers themselves. Nothing in this contract knows what a valid signature looks like.</div>
+<div class="arrows"><div class="r">is_valid_signature(hash, sig)<div class="ln"></div></div><div class="l"><div class="ln"></div>'VALID'</div></div>
+<div class="box you"><div class="t">on chain · your account · SRC-6</div><div class="n">Whatever you run</div>Your account decides. Change the signer, add a cosigner, move to hardware: the pool never notices.<div class="pills"><span class="w">Argent</span><span class="w">Braavos</span><span>multisig</span><span>hardware signer</span><span>any SRC-6 account</span></div></div>
+</div>
+<div class="p">Account abstraction, used as intended. The pool has <b>no list of accepted wallets</b> and no curve of its own. If your account says <span class="mono">VALID</span>, the fill settles. If it does not, the batch reverts with <span class="mono">'NOIR: buy signature'</span>.</div>
+<div class="foot"><span>settlement.cairo · _settle_fill · step 4 · <b>SRC-6</b></span><span>noirstark.com</span></div></div></body></html>

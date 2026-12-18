@@ -93,4 +93,4 @@ It sees opened intents in RAM and can refuse to cross you. It cannot move funds,
 
 ## 9. Install the SDK
 
-`npm i https://www.noirstark.com/sdk/noirstark-sdk-0.1.0.tgz` (sha256 `eadb7019683ae8601424f2ed5c0f090794fb315d4466db0861195e1a5321dbee`, tag `sdk-v0.1.0`), or in the browser `import … from 'https://esm.sh/gh/NoirStark/noirstark@sdk-v0.1.0/sdk/index.js'`. Details in [sdk/README.md](https://github.com/NoirStark/noirstark/tree/sdk-v0.1.0/sdk).
+`npm i https://www.noirstark.com/sdk/noirstark-sdk-0.1.0.tgz` (sha256 `eadb7019683ae8601424f2ed5c0f090794fb315d4466db0861195e1a5321dbee`, tag `sdk-v0.1.0`), or in the browser `import … from 'https://esm.sh/gh/NoirStark/noirstark@f80d0d7/sdk/index.js'`. Details in [sdk/README.md](https://github.com/NoirStark/noirstark/tree/sdk-v0.1.0/sdk).
