@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.b{padding-top:84px}
+.num{margin-top:54px;font-family:"Spline Sans Mono",monospace;font-size:33.5px;letter-spacing:.02em;white-space:nowrap;color:#2A2D5A;line-height:1;display:flex;align-items:baseline}
+.num .w{color:#fff;font-weight:500}.num .pt{color:#EC796B;font-weight:700;font-size:44px;margin:0 2px;position:relative;top:2px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:18px;font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0}
+.lab span{border-top:1px solid rgba(237,235,245,.2);padding-top:12px}.lab b{color:#EDEBF5;font-weight:500}.lab i{font-style:normal;color:#EC796B}
+.lab span:last-child{text-align:right}
+.low{display:grid;grid-template-columns:1fr 1.05fr;gap:80px;margin-top:70px;align-items:start}
+.h{font-size:80px;margin-top:0}.dec{margin-top:26px;font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.06em;color:#6F73A0;line-height:1.9}.dec b{color:#A9ACC9;font-weight:500;letter-spacing:.02em;font-size:15px;display:block}.p{font-size:19px;max-width:620px;margin-top:6px}
+.eq{margin-top:22px;font-family:"Spline Sans Mono",monospace;font-size:14.5px;color:#6F73A0;line-height:1.9}.eq b{color:#fff;font-weight:500}.eq .c{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">Tech 24 · 19 Dec 2026 · Q128.128</div>
+<div class="num"><span>00000000000000000000000000000000</span><span class="pt">.</span><span>00000000000</span><span class="w">ba3495cda24c548cacf95</span></div>
+<div class="lab"><span><b>128 bits</b> · integer part · <i>all zero</i></span><span><b>128 bits</b> · fraction · the whole price lives here</span></div>
+<div class="low"><div>
+<div class="h">No decimal point.<br><b>256 bits.</b></div>
+<div class="dec">the same number, in decimal<b>14 069 283 055 486 680 049 569 685</b>84 significant bits · 0.041345906879610816 USDC per STRK</div>
+</div><div>
+<div class="p">Every price in <span class="mono">NoirSettlement</span> is one unsigned integer: 128 bits before the binary point, 128 after. The fill of 18 Dec, <b>40 STRK at 0.041345 USDC</b>, is the number above. Its integer half is zero. A price under one lives entirely after the point, and the contract never sees a decimal.</div>
+<div class="eq"><div>quote owed <span class="c">=</span> size <span class="c">×</span> price <span class="c">&gt;&gt;</span> 128 &nbsp;·&nbsp; <b>1.653836 USDC</b></div><div>multiplied in <b>512 bits</b> so nothing wraps · rounded <b>down</b>, in the buyer's favour</div><div>the 50 bps band is compared in 512 bits too, <b>limb by limb</b></div></div>
+</div></div>
+<div class="foot"><span>math.cairo · <b style="text-transform:none">quote = size × px >> 128</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>
