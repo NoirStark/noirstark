@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.top{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end}
+.h{font-size:76px}.p{font-size:19px;max-width:640px;padding-bottom:8px}
+.id{margin-top:58px;font-family:"Spline Sans Mono",monospace;font-size:78px;letter-spacing:.01em;line-height:1;display:flex;align-items:baseline;white-space:nowrap}
+.id .x{color:#3F4270}.id .t{color:#fff;font-weight:500}.id .pr{color:#EC796B;font-weight:500}
+.lab{display:grid;grid-template-columns:auto 1fr;gap:0 40px;margin-top:22px;font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#6F73A0}
+.lab span{border-top:1px solid rgba(237,235,245,.2);padding-top:12px;line-height:1.9}.lab b{color:#EDEBF5;font-weight:500}.lab i{font-style:normal;color:#EC796B}
+.lab span:first-child{padding-left:132px}
+.eq{margin-top:auto;padding-bottom:28px;font-family:"Spline Sans Mono",monospace;font-size:15px;color:#6F73A0;display:flex;justify-content:space-between;gap:40px}.eq b{color:#A9ACC9;font-weight:500}.eq .c{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">matcher · server.js · 19 Dec 2026 · the batch id</div>
+<div class="top"><div class="h">A batch id<br>is <b>a clock.</b></div>
+<div class="p">The contract asks one thing of a batch id: never to see it twice. Any number would do. We chose one you can read without a lookup: <b>when the batch closed, to the millisecond, and which pair it crossed.</b> The id on the chain event and the id in the API are the same string.</div></div>
+<div class="id"><span class="x">0x</span><span class="t">1a289d2c75e</span><span class="pr">5a530b3e</span></div>
+<div class="lab"><span><b>11 hex digits</b> · milliseconds since 1970<br><i>18 Dec 2026 · 15:43:41.918 UTC</i></span><span><b>8 hex digits</b> · the first 32 bits of the pair id<br><i>0x5a530b3e…d77e · STRK/USDC</i></span></div>
+<div class="eq"><span>batchId <span class="c">=</span> '0x' <span class="c">+</span> Date.now().toString(16) <span class="c">+</span> pair.id.slice(2, 10)</span><span>on chain: <b>batch_seen[id] = true</b> · a repeat reverts with <b>NOIR: batch replay</b></span></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">BatchSettled · batch_id</b></span><span>noirstark.com/status</span></div></div></body></html>

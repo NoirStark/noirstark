@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 760px;gap:70px;flex:1;align-items:center;margin-top:10px}
+.h{font-size:80px}.p{margin-top:26px;font-size:19px;max-width:600px}
+.led{font-family:"Spline Sans Mono",monospace;font-size:16px}
+.led .cap{display:grid;grid-template-columns:150px 1fr 110px;gap:20px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;padding-bottom:12px;border-bottom:1px solid rgba(237,235,245,.2)}
+.led .r{display:grid;grid-template-columns:150px 1fr 110px;gap:20px;padding:13px 0;border-bottom:1px solid rgba(237,235,245,.08);align-items:baseline}
+.led .r .s{color:#EDEBF5}.led .r .i{color:#A9ACC9;letter-spacing:.02em}.led .r .ok{color:#EC796B;text-align:right}
+.led .r.no .s,.led .r.no .i{color:#3F4270;text-decoration:line-through}.led .r.no .ok{color:#6F73A0;text-align:right;text-decoration:none}
+.led .cap span:last-child,.led .r span:last-child{text-align:right}
+.led .f{margin-top:16px;font-size:12.5px;color:#6F73A0;line-height:1.8}.led .f b{color:#A9ACC9;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">hashing.cairo · 19 Dec 2026 · pair_id</div>
+<div class="split"><div>
+<div class="h">No tickers<br><b>on chain.</b></div>
+<div class="p">The contract has never heard of STRK/USDC. A pair is <span class="mono">poseidon('NoirStark.pair', base, quote)</span>: two token addresses in, one hash out. <b>Swap the order and you get a pair that does not exist.</b> The matcher publishes five ids; the status page asks the contract for each one and compares base, quote and enabled.</div>
+</div><div class="led">
+<div class="cap"><span>matcher says</span><span>chain knows</span><span>pair_of</span></div>
+<div class="r"><span class="s">STRK/ETH</span><span class="i">0xe3c975ad9b987c98…1a940efb11</span><span class="ok">enabled</span></div>
+<div class="r"><span class="s">STRK/WBTC</span><span class="i">0x190180ceb263ccc6…fdce759bc4</span><span class="ok">enabled</span></div>
+<div class="r"><span class="s">STRK/USDC</span><span class="i">0x5a530b3e7a7c9693…9a7378d77e</span><span class="ok">enabled</span></div>
+<div class="r"><span class="s">ETH/USDC</span><span class="i">0x363fed9bfc2aa259…4ed0796b95</span><span class="ok">enabled</span></div>
+<div class="r"><span class="s">WBTC/USDC</span><span class="i">0x764ba45e33420d09…7ac176d82a</span><span class="ok">enabled</span></div>
+<div class="r no"><span class="s">USDC/STRK</span><span class="i">0x187800ee095b50fe…42e8036dd8</span><span class="ok">unknown</span></div>
+<div class="f">the same two tokens, reversed · the contract returns an empty pair · <b>the matcher would never route an order there</b></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">pair_id(base, quote)</b> · five pairs registered</span><span>noirstark.com/status</span></div></div></body></html>

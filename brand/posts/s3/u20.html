@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 640px;gap:80px;flex:1;align-items:center;margin-top:10px}
+.h{font-size:84px}.p{margin-top:28px;font-size:20px;max-width:640px}
+.pair{font-family:"Spline Sans Mono",monospace}
+.side{border:1px solid rgba(237,235,245,.16);background:#090924;padding:22px 26px;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:baseline}
+.side small{grid-column:1/-1;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0}
+.side .a{font-size:19px;color:#fff;letter-spacing:.01em}.side .s{font-size:13px;color:#A9ACC9}
+.mid{display:flex;align-items:center;gap:22px;padding:18px 26px;color:#EC796B;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.mid::before,.mid::after{content:"";flex:1;height:1px;background:rgba(236,121,107,.5)}
+.lay{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lay div{border:1px solid rgba(237,235,245,.12);padding:18px 20px;font-size:13.5px;line-height:1.6;color:#A9ACC9}
+.lay small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:8px}
+.lay b{color:#fff;font-weight:500}.lay .c{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">settlement.cairo · 19 Dec 2026 · one address, two sides</div>
+<div class="split"><div>
+<div class="h">You cannot trade with <b>yourself.</b></div>
+<div class="p">Wash trading needs one hand to buy from the other. Here that hand is refused twice. The matcher never pairs an address with itself, and if it ever did, the contract would revert the whole batch on one line. <b>Two wallets can still meet. One wallet never meets itself</b>, and the chain enforces it, not us.</div>
+</div><div class="pair">
+<div class="side"><small>buy · intent.trader</small><span class="a">0x04a1…c93e</span><span class="s">40 STRK · limit 0.0455</span></div>
+<div class="mid">must differ</div>
+<div class="side"><small>sell · intent.trader</small><span class="a">0x04a1…c93e</span><span class="s">40 STRK · limit 0.0441</span></div>
+<div class="lay"><div><small>matcher · auction.js</small>same trader on both legs → <b>skip the smaller leg</b>, never a fill</div><div><small>contract · settlement.cairo</small>assert(buy.trader != sell.trader,<br><span class="c">'NOIR: self cross'</span>) → batch reverts</div></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">settle_batch · _settle_fill</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.b{padding-top:80px}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end}
+.h{font-size:68px}.p{font-size:17.5px;max-width:640px;padding-bottom:6px}
+.grid{margin-top:40px;display:grid;grid-template-columns:repeat(6,1fr);gap:0 26px;font-family:"Spline Sans Mono",monospace}
+.g small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;padding-bottom:10px;border-bottom:1px solid rgba(237,235,245,.2);margin-bottom:6px}
+.g small b{color:#EC796B;font-weight:500}
+.g div{font-size:13.5px;color:#EDEBF5;padding:7px 0;border-bottom:1px solid rgba(237,235,245,.07);white-space:nowrap}
+.g div i{font-style:normal;color:#6F73A0}
+.vs{margin-top:auto;padding-bottom:28px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:baseline;font-family:"Spline Sans Mono",monospace;font-size:13.5px;color:#6F73A0;line-height:1.7}
+.vs small{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase}.vs b{color:#A9ACC9;font-weight:500}.vs .c{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">settlement.cairo · 19 Dec 2026 · every revert on the path</div>
+<div class="top"><div class="h">Twenty-six ways<br><b>a fill dies.</b></div>
+<div class="p">Every revert string between <span class="mono">settle_batch</span> and the token legs, in the order the contract checks them. The matcher proposes; the contract re-derives all of it. <b>One failure anywhere and the whole batch reverts</b>, every fill in it, before a single token has moved.</div></div>
+<div class="grid">
+<div class="g"><small>batch · <b>3</b></small><div>not operator</div><div>batch replay</div><div>empty batch</div></div>
+<div class="g"><small>shape · <b>7</b></small><div>zero size</div><div>zero price</div><div>buy side</div><div>sell side</div><div>pair mismatch</div><div>self cross</div><div>pair disabled</div></div>
+<div class="g"><small>time · <b>2</b></small><div>buy expired</div><div>sell expired</div></div>
+<div class="g"><small>price · <b>3</b></small><div>buy limit</div><div>sell limit</div><div>off reference</div></div>
+<div class="g"><small>identity · <b>6</b></small><div>buy cancelled</div><div>sell cancelled</div><div>buy overfill</div><div>sell overfill</div><div>buy signature</div><div>sell signature</div></div>
+<div class="g"><small>legs · <b>5</b></small><div>dust</div><div>base leg</div><div>quote leg</div><div>no treasury</div><div>fee leg</div></div>
+</div>
+<div class="vs"><small>for comparison</small><span>the matcher's own list has <b>six</b> entries and rejects only malformed input: bad payload · unknown pair · bad side · bad size/price · expired · missing signature<br>plus <b>2</b> overflow checks in math.cairo and <b>5</b> in the oracle adapter <span class="c">·</span> every string is a Cairo short string, <b>31 bytes or fewer</b></span></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">'NOIR: …'</b> · 26 asserts</span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

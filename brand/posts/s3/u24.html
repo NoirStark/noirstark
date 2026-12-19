@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 620px;gap:90px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:80px}.p{margin-top:26px;font-size:19px;max-width:620px}
+.frac{font-family:"Spline Sans Mono",monospace;display:grid;grid-template-columns:1fr auto 1fr;gap:0 34px;align-items:center}
+.num{text-align:right}.den{text-align:right}
+.frac .bar{grid-column:1;height:1px;background:#EC796B;margin:14px 0}
+.frac .big{font-size:46px;color:#fff;font-weight:500;letter-spacing:-.01em;line-height:1.1}
+.frac small{display:block;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:#6F73A0;margin-top:10px}
+.frac .eq{grid-column:2;grid-row:1/4;color:#EC796B;font-size:46px}
+.frac .res{grid-column:3;grid-row:1/4}
+.frac .res .big{color:#EC796B;text-align:left}.frac .res small{text-align:left}
+.alt{margin-top:40px;border:1px solid rgba(237,235,245,.14);background:#090924;padding:20px 26px;font-family:"Spline Sans Mono",monospace;font-size:14px;color:#A9ACC9;line-height:1.75}
+.alt small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:8px}
+.alt b{color:#fff;font-weight:500}.alt .c{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">pragma_oracle.cairo · 19 Dec 2026 · the quote leg</div>
+<div class="split"><div>
+<div class="h">USDC is not<br>a dollar <b>here.</b></div>
+<div class="p">The mid for STRK/USDC is not STRK in dollars. It is STRK in dollars <b>divided by USDC in dollars</b>, two medians, both fresh, both from at least three sources, read in the same call. Tonight the divisor is 0.999864. If it ever read 0.95, every mid in the pool would move with it, and the 50 bps band would be measured against the coin, not the label.</div>
+</div><div>
+<div class="frac">
+<div class="num"><div class="big">0.0448033</div><small>STRK/USD · median of 10</small></div>
+<div class="eq">=</div>
+<div class="res"><div class="big">0.044809</div><small>USDC per STRK · what the contract reads</small></div>
+<div class="bar"></div>
+<div class="den"><div class="big">0.999864</div><small>USDC/USD · median of 9</small></div>
+</div>
+<div class="alt"><small>same numerator · a 5 % depeg</small>0.0448033 <span class="c">÷</span> 0.95 <span class="c">=</span> <b>0.047161</b> · the mid rises 5.26 %, the band follows it · a feed older than 1 h or thinner than 3 sources settles <b>nothing</b></div>
+</div></div>
+<div class="foot"><span>Pragma · 19 Dec 2026 · 19:55 UTC · block 19,765,017</span><span>noirstark.com/status</span></div></div></body></html>
