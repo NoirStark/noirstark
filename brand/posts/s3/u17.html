@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:84px;flex:1;align-items:center}
+.h{font-size:86px}.h .dot{color:#EC796B}.p{margin-top:26px;font-size:19.5px;max-width:540px}
+.rm{margin-top:30px;font-family:"Spline Sans Mono",monospace;font-size:13.5px;color:#6F73A0;letter-spacing:.04em;line-height:1.9}
+.rm .t{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0}
+.rm s{color:#6F73A0;text-decoration-color:#EC796B}.rm b{color:#fff;font-weight:500}.rm .c{color:#EC796B}
+.led{font-family:"Spline Sans Mono",monospace;font-size:13px;margin-bottom:18px}
+.led .g{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;padding:0 0 8px;border-bottom:1px solid rgba(237,235,245,.2)}
+.led .g b{color:#EDEBF5;font-weight:500}.led .g + .r{border-top:0}
+.led .g.m{margin-top:22px}
+.led .r{display:grid;grid-template-columns:18px 190px 1fr;gap:0 16px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(237,235,245,.08);color:#A9ACC9}
+.led .r i{width:8px;height:8px;border-radius:50%;background:#EDEBF5;display:inline-block;position:relative;top:-1px;justify-self:center}
+.led .r .n{color:#EDEBF5;font-family:Manrope,sans-serif;font-size:15px}
+.led .r b{color:#fff;font-weight:500}.led .r em{font-style:normal;color:#EC796B}
+.led .r .s{color:#6F73A0}
+</style></head><body><div class="b">
+<div class="eyebrow">Update 13 · 19 Dec 2026 · noirstark.com/status</div>
+<div class="split"><div>
+<div class="h">Is it up?<br><b>Don't ask us<span class="dot">.</span></b></div>
+<div class="p">A status page with <b>no badge anyone can set by hand</b>. Your browser runs thirteen checks: seven against Starknet mainnet through a public RPC, six against the matcher's API, and what the matcher claims is checked against what the chain shows. Reload, and it runs again.</div>
+<div class="rm"><div class="t">roadmap</div><div><s>Building · now &nbsp;·&nbsp; Status page</s></div><div>Shipped &nbsp;·&nbsp; <b>19 Dec 2026</b> &nbsp;·&nbsp; <span class="c">three promises left on the list</span></div></div>
+</div>
+<div class="led">
+<div class="g"><span>from the chain · independent of us</span><b>7 / 7</b></div>
+<div class="r"><i></i><span class="n">Starknet mainnet</span><span>block <b>19,749,303</b> · 3 s ago</span></div>
+<div class="r"><i></i><span class="n">NoirSettlement</span><span>class <b>0x1a95…587b</b> · same code as declared 8 Dec</span></div>
+<div class="r"><i></i><span class="n">Risk parameters</span><span>band <b>50 bps</b> · period <b>60 s</b> · fee <b>10 bps</b> <span class="s">· within caps</span></span></div>
+<div class="r"><i></i><span class="n">Operator</span><span><b>0x130d…ba2d</b> <span class="s">· the only caller of settle_batch</span></span></div>
+<div class="r"><i></i><span class="n">Oracle</span><span>mid <b>0.046568 USDC</b> per STRK · <b>fresh</b></span></div>
+<div class="r"><i></i><span class="n">Last settlement</span><span><b>21 h ago</b> · 1 fill · tx 0x32f9…d1e8</span></div>
+<div class="r"><i></i><span class="n">Printed to date</span><span><b>2</b> batches · <b>2</b> fills</span></div>
+<div class="g m"><span>from the matcher · self-reported, cross-checked</span><b>6 / 6</b></div>
+<div class="r"><i></i><span class="n">API</span><span><b>ok</b> · answered in <b>229 ms</b></span></div>
+<div class="r"><i></i><span class="n">Batch clock</span><span>every <b>60 s</b> · next in <b>41 s</b></span></div>
+<div class="r"><i></i><span class="n">Sealing key, target</span><span><b>OhaXCP…6QdXg=</b> · SN_MAIN · settles to <b>0x2f67…fafe</b></span></div>
+<div class="r"><i></i><span class="n">Pairs served</span><span><b>5</b> · all five enabled on chain, same tokens</span></div>
+<div class="r"><i></i><span class="n">Last batch it reports</span><span>tx 0x32f9…d1e8 · <b>confirmed</b> · accepted on L1</span></div>
+<div class="r"><i></i><span class="n">Live intents</span><span><b>0</b> <span class="s">· count only, never sides or sizes</span></span></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b>noirstark.com/status</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>
