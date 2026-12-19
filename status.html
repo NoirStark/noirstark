@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoirStark · Status</title>
+<meta name="description" content="Is NoirStark up? Thirteen checks run in your browser against Starknet mainnet and the public matcher API. Every row says where it was read. No hand-set badges.">
+<link rel="icon" type="image/png" href="brand/favicon-64.png">
+<style>
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:300 700;font-display:swap;src:url(fonts/spline-sans-mono-var.woff2) format("woff2")}
+:root{--noir:#050512;--panel:#090924;--line:rgba(237,235,245,.09);--line2:rgba(237,235,245,.18);--ink:#EDEBF5;--ink2:#A9ACC9;--mute:#6F73A0;--coral:#EC796B;--tint:#F6C7BF;--sans:Manrope,ui-sans-serif,system-ui,sans-serif;--mono:"Spline Sans Mono",ui-monospace,SFMono-Regular,monospace;--gut:clamp(20px,4.6vw,80px);--max:1360px}
+*{box-sizing:border-box}
+html{background:var(--noir)}
+body{margin:0;background:var(--noir);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.nav{display:flex;align-items:center;gap:32px;padding:22px 0}
+.nav .brand{display:flex;align-items:center;gap:12px;font-weight:300;font-size:20px;letter-spacing:-.02em}.nav .brand b{font-weight:800}.nav .brand img{width:26px;height:26px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}.nav ul a:hover{color:var(--tint)}
+header{padding:64px 0 24px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--coral);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--coral)}
+.eyebrow .at{color:var(--mute);letter-spacing:.2em}
+h1{font-size:clamp(44px,8vw,112px);line-height:.98;letter-spacing:-.055em;font-weight:200;margin:22px 0 0 -.03em}
+h1 b{font-weight:800;color:#fff}h1 .dot{color:var(--coral)}
+h1.wait{color:var(--mute)}h1.wait b{color:var(--ink2)}
+.lede{font-size:clamp(16px,1.4vw,19px);color:var(--ink2);max-width:60ch;margin:22px 0 0}.lede b{color:var(--ink);font-weight:600}
+.tally{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:right;line-height:2;padding-bottom:6px}
+.tally b{color:var(--ink);font-weight:500}.tally .bad b{color:var(--coral)}
+.group{margin-top:56px}
+.group h2{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);font-weight:400;margin:0 0 6px;display:flex;gap:14px;align-items:baseline}
+.group h2 b{color:var(--ink);font-weight:500}.group h2 span{color:var(--mute);letter-spacing:.12em;text-transform:none;font-size:12px}
+.ledger{border-top:1px solid var(--line2)}
+.row{display:grid;grid-template-columns:22px minmax(170px,.9fr) minmax(0,2.1fr) 110px;gap:0 22px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .st{position:relative;top:-1px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--mute);justify-self:center}
+.row.ok .st{background:var(--ink);border-color:var(--ink)}
+.row.warn .st{background:var(--coral);border-color:var(--coral);box-shadow:0 0 12px rgba(236,121,107,.6)}
+.row.bad .st{background:transparent;border-color:var(--coral);box-shadow:0 0 0 3px rgba(236,121,107,.25)}
+.row.wait .st{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.row .n{font-size:15.5px;color:var(--ink);letter-spacing:-.01em}
+.row .n small{display:block;font-size:12px;color:var(--mute);margin-top:3px;letter-spacing:0}
+.row .v{font-family:var(--mono);font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.row .v b{color:#fff;font-weight:500}.row .v em{font-style:normal;color:var(--coral)}
+.row .v small{display:block;color:var(--mute);font-size:11.5px;margin-top:4px}
+.row .go{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);justify-self:end;border-bottom:1px solid var(--line2);padding-bottom:1px;white-space:nowrap}
+.row .go:hover{color:var(--tint);border-bottom-color:var(--tint)}
+.note{margin-top:48px;font-size:13.5px;color:var(--mute);max-width:78ch;line-height:1.7}.note code{font-family:var(--mono);font-size:12px;color:var(--ink2)}.note a{color:var(--ink2);border-bottom:1px solid var(--line2)}
+section{padding:0 0 80px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mute);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+@media(max-width:860px){header{grid-template-columns:1fr}.group h2{display:block}.group h2 b{display:block;white-space:nowrap;margin-bottom:4px}.tally{text-align:left;padding:8px 0 0}.row{grid-template-columns:22px 1fr;gap:6px 18px}.row .v{grid-column:2}.row .go{grid-column:2;justify-self:start;margin-top:4px}}
+@media(max-width:720px){.nav ul li:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){.row.wait .st{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><img src="brand/mark.png" alt=""><span>noir<b>Stark</b></span></a>
+  <ul>
+    <li><a href="docs/">Protocol</a></li>
+    <li><a href="prints">Prints</a></li>
+    <li><a href="docs/trust.html">Trust</a></li>
+    <li><a href="https://github.com/NoirStark/noirstark">GitHub</a></li>
+    <li><a href="app/">Terminal</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div>
+    <div class="eyebrow"><span>Status · Starknet mainnet</span><span class="at" id="at">running 13 checks…</span></div>
+    <h1 class="wait" id="verdict">Checking<b>.</b></h1>
+    <p class="lede">Thirteen checks, run by your browser, right now. Seven read the chain through a public RPC and <b>do not depend on us</b>. Six ask the matcher's public API and are marked as self-reported. Every row says where its number came from and links to the place you can read it yourself.</p>
+  </div>
+  <div class="tally" id="tally"><div>chain <b>—</b></div><div>matcher <b>—</b></div><div>next run <b id="next">—</b></div></div>
+</header>
+
+<section>
+  <div class="group">
+    <h2><b>From the chain</b><span>starknet-rpc.publicnode.com · independent of NoirStark</span></h2>
+    <div class="ledger" id="chain"></div>
+  </div>
+  <div class="group">
+    <h2><b>From the matcher</b><span>matcher-production-5790583a.up.railway.app · self-reported, cross-checked against the chain where it can be</span></h2>
+    <div class="ledger" id="matcher"></div>
+  </div>
+  <p class="note">This page is a static file. It keeps no history and asks you to trust none: an uptime percentage published by the operator is a number the operator chose. What it can do is run every check again each time you load it, and tell you whether the matcher's claims match what the chain shows. If the matcher is down, orders cannot be sealed or crossed, but nothing you hold is at risk: funds move only inside <code>settle_batch</code>, only against your own signed intent, and the contract has no upgrade path. <a href="docs/trust.html">Trust model</a> · <a href="prints">Prints</a> · <a href="docs/api.html">API</a> · <a href="https://github.com/NoirStark/noirstark/blob/main/status.html">source of this page</a>.</p>
+</section>
+
+<footer>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="docs/">Protocol</a><a href="docs/roadmap.html">Roadmap</a><a href="https://x.com/NoirStarkHQ">X</a></nav>
+  <span>© 2026 noirStark</span>
+</footer>
+</div>
+
+<script>
+(() => {
+  const RPC = 'https://starknet-rpc.publicnode.com';
+  const API = 'https://matcher-production-5790583a.up.railway.app';
+  const SETTLEMENT = '0x2f670c7bbd1ddee48691c6c2abb6ddcaeafc78304468d4105160440dbdfafe';
+  const ORACLE = '0x78b51cbdc4ab7503e020a9de69d8c9146b3c07b5591df44037cdf896bb9aa0f';
+  const CLASS_SETTLEMENT = '0x1a959db3b44a78104e2904b2a98ef36a0d37bc0df419aa43336250df455587b'; // declared 8 Dec 2026
+  const CLASS_ORACLE = '0x1445798678f20c68c13cd8fc7189a4661e3b3a75aae1673d53d6a607f0c7526';
+  const STRK = '0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d';
+  const USDC = '0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8';
+  const SEL = { risk: '0x357fefc88a574608aedf857c111706f4dd28d0b0a424b2f635238079852687a', operator: '0x2a52cf33029de9f84853745a87af28464c80bf0346df1b32e205fc73319f622', pair_of: '0x366505ce99419b3378b5c397ed6e2c20f2dd61d86efe4d36f5b1dab89f19864', mid: '0x350b33e650f5712a8b36ce8603d82e805471868a4a77751d1e23dbc85b8f4cf' };
+  const SEL_FILL = '0x8d06e121ea0f1f4c129b925f3899c4eed5aacab794969b67d84803abd4cc4b';
+  const SEL_BATCH = '0x1eb4ef5f1d338149bcb267c5e66c135d95cfdb10c22246ab1b0e62cc7c22f27';
+  const FROM_BLOCK = 19150000;
+  const CAPS = { band: 500, fee: 30 };
+  const VOY = 'https://voyager.online';
+
+  const norm = (h) => '0x' + BigInt(h).toString(16);
+  const short = (h) => { const x = norm(h); return x.slice(0, 6) + '…' + x.slice(-4); };
+  const ago = (s) => s < 90 ? Math.round(s) + ' s' : s < 5400 ? Math.round(s / 60) + ' min' : s < 172800 ? (s / 3600).toFixed(s < 36000 ? 1 : 0) + ' h' : Math.round(s / 86400) + ' d';
+  const utc = (ts) => new Date(ts * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  async function rpc(method, params) {
+    const r = await (await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) })).json();
+    if (r.error) throw new Error(r.error.data?.revert_error ?? r.error.data?.execution_error ?? r.error.message);
+    return r.result;
+  }
+  const call = (contract_address, entry_point_selector, calldata = []) => rpc('starknet_call', [{ contract_address, entry_point_selector, calldata }, 'latest']);
+  const reason = (e) => { const m = String(e.message).match(/'([^']+)'|0x[0-9a-f]+ \(('[^']+')\)/); return m ? (m[1] ?? m[2]) : String(e.message).slice(0, 80); };
+  async function api(path) { const t0 = performance.now(); const r = await fetch(API + path, { cache: 'no-store' }); const ms = Math.round(performance.now() - t0); if (!r.ok) throw new Error('HTTP ' + r.status); return { body: await r.json(), ms }; }
+
+  // ---- checks: each returns { state: ok|warn|bad, value, sub, href, go }
+  const chain = {
+    block: { n: 'Starknet mainnet', s: 'latest block and its age', go: 'block', run: async () => {
+      const b = await rpc('starknet_getBlockWithTxHashes', ['latest']); const age = Date.now() / 1000 - b.timestamp;
+      return { state: age < 900 ? 'ok' : 'warn', value: `block <b>${b.block_number.toLocaleString('en-US')}</b> · ${ago(age)} ago`, sub: `${b.transactions.length} transactions · ${utc(b.timestamp)}`, href: `${VOY}/block/${b.block_number}` }; } },
+    klass: { n: 'NoirSettlement', s: 'class hash of the deployed contract', go: 'contract', run: async () => {
+      const c = await rpc('starknet_getClassHashAt', ['latest', SETTLEMENT]); const same = norm(c) === norm(CLASS_SETTLEMENT);
+      return { state: same ? 'ok' : 'bad', value: same ? `class <b>${short(c)}</b> · same code as declared on 8 Dec 2026` : `class <em>${short(c)}</em> · differs from the declared class`, sub: 'no upgrade path exists, so this cannot change without a new address', href: `${VOY}/contract/${SETTLEMENT}` }; } },
+    risk: { n: 'Risk parameters', s: 'risk() · band, oracle period, fee', go: 'read', run: async () => {
+      const [band, period, fee] = (await call(SETTLEMENT, SEL.risk)).map((x) => Number(BigInt(x))); const within = band <= CAPS.band && fee <= CAPS.fee && period > 0;
+      return { state: within ? 'ok' : 'bad', value: `band <b>${band} bps</b> · period <b>${period} s</b> · fee <b>${fee} bps</b>`, sub: `caps compiled into the contract: band ≤ ${CAPS.band}, fee ≤ ${CAPS.fee}, period > 0`, href: `${VOY}/contract/${SETTLEMENT}#readContract` }; } },
+    operator: { n: 'Operator', s: 'the only account allowed to call settle_batch', go: 'account', run: async () => {
+      const [op] = await call(SETTLEMENT, SEL.operator);
+      return { state: 'ok', value: `<b>${short(op)}</b>`, sub: 'can submit batches; cannot move funds outside a signed intent, cannot change the code', href: `${VOY}/contract/${norm(op)}` }; } },
+    oracle: { n: 'Oracle', s: 'Pragma adapter · STRK/USDC mid over 60 s', go: 'adapter', run: async () => {
+      const cls = await rpc('starknet_getClassHashAt', ['latest', ORACLE]);
+      try {
+        const [lo, hi] = await call(ORACLE, SEL.mid, [STRK, USDC, '0x3c']); const px = BigInt(lo) + (BigInt(hi) << 128n); const mid = Number((px * 10n ** 18n) >> 128n) / 1e18 * 1e12;
+        return { state: 'ok', value: `mid <b>${mid.toFixed(6)} USDC</b> per STRK · fresh`, sub: `the same call settle_batch makes; it reverts on < 3 sources or data older than 3600 s · adapter class ${short(cls)}${norm(cls) === norm(CLASS_ORACLE) ? ' unchanged' : ''}`, href: `${VOY}/contract/${ORACLE}` };
+      } catch (e) { return { state: 'bad', value: `<em>reverted</em> · ${esc(reason(e))}`, sub: 'with the oracle in this state no batch can settle; nothing is at risk, nothing crosses', href: `${VOY}/contract/${ORACLE}` }; } } },
+    last: { n: 'Last settlement', s: 'latest BatchSettled event', go: 'transaction', run: async (ctx) => {
+      const ev = await events(); ctx.ev = ev; const batches = ev.filter((e) => norm(e.keys[0]) === SEL_BATCH).sort((a, b) => b.block_number - a.block_number);
+      if (!batches.length) return { state: 'warn', value: 'no batch settled yet', sub: '', href: `${VOY}/contract/${SETTLEMENT}#events` };
+      const b = batches[0]; const ts = Number(BigInt(b.data[1])); const fills = Number(BigInt(b.data[0]));
+      return { state: 'ok', value: `<b>${ago(Date.now() / 1000 - ts)} ago</b> · ${fills} fill${fills === 1 ? '' : 's'} · block ${b.block_number.toLocaleString('en-US')}`, sub: `${utc(ts)} · tx ${short(b.transaction_hash)} · a quiet book is not an outage: batches print only when two intents cross`, href: `${VOY}/tx/${b.transaction_hash}` }; } },
+    totals: { n: 'Printed to date', s: 'all events since deployment', go: 'prints', run: async (ctx) => {
+      const ev = ctx.ev ?? await events(); const nb = ev.filter((e) => norm(e.keys[0]) === SEL_BATCH).length; const nf = ev.filter((e) => norm(e.keys[0]) === SEL_FILL).length;
+      return { state: 'ok', value: `<b>${nb}</b> batch${nb === 1 ? '' : 'es'} · <b>${nf}</b> fill${nf === 1 ? '' : 's'}`, sub: `since block ${FROM_BLOCK.toLocaleString('en-US')} · every fill is listed on the prints page`, href: 'prints' }; } },
+  };
+  const matcher = {
+    health: { n: 'API', s: 'GET /v1/health', go: 'raw', run: async (ctx) => {
+      const { body, ms } = await api('/v1/health'); ctx.health = body;
+      return { state: body.ok ? 'ok' : 'bad', value: body.ok ? `<b>ok</b> · answered in <b>${ms} ms</b>${body.up != null ? ` · up ${ago(body.up)}` : ''}` : '<em>not ok</em>', sub: `${body.batches ?? 0} batch${body.batches === 1 ? '' : 'es'} since the process started · the matcher keeps no history across restarts`, href: `${API}/v1/health` }; } },
+    clock: { n: 'Batch clock', s: 'interval and time to the next cross', go: 'raw', run: async (ctx) => {
+      const h = ctx.health ?? (await api('/v1/health')).body; const ms = h.batchMs; const next = Math.ceil((ms - (Date.now() % ms)) / 1000);
+      return { state: ms === 60000 ? 'ok' : 'warn', value: `every <b>${ms / 1000} s</b> · next in <b>${next} s</b>`, sub: 'wall-clock aligned; a batch with fewer than two crossing intents settles nothing and emits nothing', href: `${API}/v1/health` }; } },
+    key: { n: 'Sealing key and target', s: 'GET /v1/pubkey', go: 'raw', run: async () => {
+      const { body } = await api('/v1/pubkey'); const main = body.chainId === '0x534e5f4d41494e'; const same = body.helper && norm(body.helper) === norm(SETTLEMENT);
+      return { state: main && same ? 'ok' : 'bad', value: `key <b>${esc(body.publicKey.slice(0, 6))}…${esc(body.publicKey.slice(-6))}</b> · chain <b>${main ? 'SN_MAIN' : esc(body.chainId)}</b> · settles to <b>${same ? short(body.helper) : '<em>another contract</em>'}</b>`, sub: 'X25519 public key your envelope is sealed to; the contract it names must be the one the chain checks above', href: `${API}/v1/pubkey` }; } },
+    pairs: { n: 'Pairs served', s: 'GET /v1/pairs · each id checked on chain with pair_of', go: 'raw', run: async () => {
+      const { body } = await api('/v1/pairs'); const res = await Promise.all(body.map(async (p) => { const [base, quote, en] = await call(SETTLEMENT, SEL.pair_of, [p.id]); return BigInt(en) === 1n && norm(base) === norm(p.base.address) && norm(quote) === norm(p.quote.address); }));
+      const okN = res.filter(Boolean).length;
+      return { state: okN === body.length ? 'ok' : 'bad', value: `<b>${body.length}</b> pairs · <b>${okN}</b> enabled on chain with the same tokens`, sub: body.map((p) => p.symbol).join(' · '), href: `${API}/v1/pairs` }; } },
+    batch: { n: 'Last batch it reports', s: 'GET /v1/batches · receipt fetched from the chain', go: 'raw', run: async () => {
+      const { body } = await api('/v1/batches'); const b = body[body.length - 1];
+      if (!b) return { state: 'ok', value: 'none since the process started', sub: 'the chain section above is the record that persists', href: `${API}/v1/batches` };
+      try { const r = await rpc('starknet_getTransactionReceipt', [b.txHash]); const good = r.execution_status === 'SUCCEEDED';
+        return { state: good ? 'ok' : 'bad', value: `tx <b>${short(b.txHash)}</b> · ${good ? '<b>confirmed</b>' : '<em>reverted</em>'} · ${esc(r.finality_status.replace('ACCEPTED_ON_', 'accepted on '))}`, sub: `${esc(b.pair)} · ${b.fills} fill${b.fills === 1 ? '' : 's'} · ${utc(b.ts)} · the matcher said it, the chain confirms it`, href: `${VOY}/tx/${b.txHash}` };
+      } catch { return { state: 'bad', value: `tx <em>${short(b.txHash)}</em> · not found on chain`, sub: 'the matcher reports a batch the chain does not know', href: `${API}/v1/batches` }; } } },
+    live: { n: 'Live intents', s: 'count only', go: 'raw', run: async (ctx) => {
+      const h = ctx.health ?? (await api('/v1/health')).body;
+      return { state: 'ok', value: `<b>${h.live}</b> waiting for the next cross`, sub: 'sides, sizes and limits stay inside the envelopes; the API never serves them', href: `${API}/v1/health` }; } },
+  };
+
+  async function events() {
+    const out = []; let token;
+    do { const r = await rpc('starknet_getEvents', [{ from_block: { block_number: FROM_BLOCK }, to_block: 'latest', address: SETTLEMENT, chunk_size: 500, ...(token ? { continuation_token: token } : {}) }]); out.push(...r.events); token = r.continuation_token; } while (token);
+    return out;
+  }
+
+  function row(id, c) {
+    return `<div class="row wait" id="${id}"><span class="st"></span><div class="n">${c.n}<small>${c.s}</small></div><div class="v">…</div><a class="go" target="_blank" rel="noopener" hidden>${c.go} ↗</a></div>`;
+  }
+  function paint(id, r) {
+    const el = document.getElementById(id); el.className = 'row ' + r.state; el.querySelector('.v').innerHTML = r.value + (r.sub ? `<small>${r.sub}</small>` : '');
+    const a = el.querySelector('.go'); if (r.href) { a.href = r.href; a.hidden = false; if (!r.href.startsWith('http')) a.removeAttribute('target'); }
+  }
+  async function runGroup(defs, prefix, ctx) {
+    const states = {};
+    await Promise.all(Object.entries(defs).map(async ([k, c]) => {
+      const id = prefix + '-' + k;
+      try { const r = await c.run(ctx); paint(id, r); states[k] = r.state; }
+      catch (e) { paint(id, { state: 'bad', value: `<em>unreachable</em> · ${esc(reason(e))}`, sub: '', href: null }); states[k] = 'bad'; }
+    }));
+    return states;
+  }
+
+  const chainEl = document.getElementById('chain'), matchEl = document.getElementById('matcher');
+  chainEl.innerHTML = Object.entries(chain).map(([k, c]) => row('c-' + k, c)).join('');
+  matchEl.innerHTML = Object.entries(matcher).map(([k, c]) => row('m-' + k, c)).join('');
+
+  let timer;
+  async function run() {
+    clearInterval(timer);
+    document.querySelectorAll('.row').forEach((r) => { r.className = 'row wait'; });
+    document.getElementById('at').textContent = 'running 13 checks…';
+    const v = document.getElementById('verdict'); v.className = 'wait'; v.innerHTML = 'Checking<b>.</b>';
+    const ctx = {};
+    // chain first for `last`→`totals` sharing, then the matcher (its pairs/batch checks also hit the chain)
+    const [cs, ms] = await Promise.all([runGroup(chain, 'c', ctx), runGroup(matcher, 'm', ctx)]);
+    const count = (s) => Object.values(s).filter((x) => x === 'ok').length;
+    const bad = [...Object.values(cs), ...Object.values(ms)].filter((x) => x === 'bad').length;
+    const chainBad = Object.values(cs).includes('bad'), matchBad = Object.values(ms).includes('bad');
+    document.getElementById('tally').innerHTML = `<div class="${chainBad ? 'bad' : ''}">chain <b>${count(cs)} / ${Object.keys(chain).length}</b></div><div class="${matchBad ? 'bad' : ''}">matcher <b>${count(ms)} / ${Object.keys(matcher).length}</b></div><div>next run <b id="next">60 s</b></div>`;
+    const now = new Date().toISOString().slice(11, 19) + ' UTC';
+    document.getElementById('at').textContent = `checked at ${now}`;
+    v.className = '';
+    if (!bad) v.innerHTML = 'All <b>thirteen</b> checks pass<span class="dot">.</span>';
+    else if (matchBad && !chainBad) v.innerHTML = 'Chain fine<span class="dot">.</span><br><b>Matcher degraded.</b>';
+    else if (chainBad && !matchBad) v.innerHTML = 'Matcher up<span class="dot">.</span><br><b>Chain read failed.</b>';
+    else v.innerHTML = `<b>${bad}</b> check${bad === 1 ? '' : 's'} failing<span class="dot">.</span>`;
+    let left = 60; timer = setInterval(() => { left -= 1; const n = document.getElementById('next'); if (n) n.textContent = left + ' s'; if (left <= 0) run(); }, 1000);
+  }
+  run();
+})();
+</script>
+</body>
+</html>

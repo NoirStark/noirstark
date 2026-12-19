@@ -15,6 +15,7 @@ import { settle } from './lib/settle.js';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const BATCH_MS = Number(process.env.BATCH_MS ?? 60_000);
+const STARTED_AT = Date.now();
 // 'strk20' (default): sealed intents funded through the privacy pool, no signatures.
 // 'account': SNIP-12 signed intents settled by NoirSettlement.
 const MODE = process.env.MODE ?? 'strk20';
@@ -55,7 +56,7 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
     if (req.method === 'OPTIONS') return json(res, 204, {});
-    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, live: book.live().length, batches: book.batches.length });
+    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, live: book.live().length, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
     if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null });
     if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
     if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes

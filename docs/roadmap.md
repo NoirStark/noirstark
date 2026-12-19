@@ -18,13 +18,13 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | MCP server: AI agents place sealed orders as tools. First agent order crossed on mainnet, 18 Dec 2026 | [mcp/](https://github.com/NoirStark/noirstark/tree/main/mcp) · [tx](https://voyager.online/tx/0x32f9c5fdc1b95d1cb5b1838be58bf5fc5c7800c47654a04eb6dfe7ba7ead1e8) |
 | Prints page: every fill read from `FillSettled` events in the browser, no server, 18 Dec 2026 | [prints](../prints) |
 | SDK distributed from the domain: tarball + sha256 + git tag, no registry account, 18 Dec 2026 | [sdk/](https://github.com/NoirStark/noirstark/tree/sdk-v0.1.0/sdk) |
+| Status page: thirteen checks run in your browser, seven against the chain and six against the matcher, with the matcher's claims cross-checked on chain, 19 Dec 2026 | [status](../status) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now
 
 - **Buyback and burn.** Protocol fees buy $NOIRSTARK and burn it. Every leg gets a receipt: treasury out, swap, burn tx. Posted, not described.
 - **Shielded settlement on mainnet.** The STRK20 path runs on Sepolia today. Mainnet waits for pool access (screener attestation). When it lands, token legs stop being plain ERC-20 transfers and addresses leave settlement entirely.
-- **Status page.** Matcher uptime, batches, last settlement tx, read from the chain, not from us.
 - **Security review of `NoirSettlement`** before v1 replaces it. Scope published when it starts.
 
 ## v1 · Q1 2027
