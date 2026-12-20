@@ -177,9 +177,10 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
       try { const r = await rpc('starknet_getTransactionReceipt', [b.txHash]); const good = r.execution_status === 'SUCCEEDED';
         return { state: good ? 'ok' : 'bad', value: `tx <b>${short(b.txHash)}</b> · ${good ? '<b>confirmed</b>' : '<em>reverted</em>'} · ${esc(r.finality_status.replace('ACCEPTED_ON_', 'accepted on '))}`, sub: `${esc(b.pair)} · ${b.fills} fill${b.fills === 1 ? '' : 's'} · ${utc(b.ts)} · the matcher said it, the chain confirms it`, href: `${VOY}/tx/${b.txHash}` };
       } catch { return { state: 'bad', value: `tx <em>${short(b.txHash)}</em> · not found on chain`, sub: 'the matcher reports a batch the chain does not know', href: `${API}/v1/batches` }; } } },
-    live: { n: 'Live intents', s: 'count only', go: 'raw', run: async (ctx) => {
+    live: { n: 'Resting interest', s: 'must not be served', go: 'raw', run: async (ctx) => {
       const h = ctx.health ?? (await api('/v1/health')).body;
-      return { state: 'ok', value: `<b>${h.live}</b> waiting for the next cross`, sub: 'sides, sizes and limits stay inside the envelopes; the API never serves them', href: `${API}/v1/health` }; } },
+      if (h.live !== undefined) return { state: 'bad', value: `<em>${esc(String(h.live))}</em> resting intents served`, sub: 'the API should not say whether anyone is in the pool; this is a regression', href: `${API}/v1/health` };
+      return { state: 'ok', value: '<b>no count</b> in the answer', sub: 'whether anyone is waiting, how many, their sides, sizes and limits: none of it leaves the matcher', href: `${API}/v1/health` }; } },
   };
 
   async function events() {

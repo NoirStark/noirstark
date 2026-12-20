@@ -19,7 +19,7 @@ Every response is JSON. Errors are `{ "error": "…" }` with a 4xx status.
 
 | Method | Path | Returns |
 |---|---|---|
-| GET | `/v1/health` | `{ ok, batchMs, live, batches }` · live = open intents, batches = settled so far |
+| GET | `/v1/health` | `{ ok, batchMs, batches, up }` · batches = settled since the process started, up = seconds. It never says how many intents are resting: whether anyone is in the pool is not served |
 | GET | `/v1/pubkey` | `{ publicKey, chainId, domain, mode, helper }` · publicKey is the X25519 key you seal to, helper is the settlement contract |
 | GET | `/v1/pairs` | `[{ id, symbol, base, quote, minFillBase }]` · id is the pair felt used inside intents |
 | GET | `/v1/batches` | last 50 settled batches: `[{ batchId, pair, fills, ts, mode, txHash }]` · counts and hashes only, never sizes |

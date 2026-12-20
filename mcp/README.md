@@ -35,7 +35,7 @@ Without `STARKNET_ACCOUNT` and `STARKNET_PRIVATE_KEY` the server is read-only: `
 
 | Tool | What it does | On chain? |
 |---|---|---|
-| `health` | matcher up, chain, mode, live intents, settled batches | no |
+| `health` | matcher up, chain, mode, settled batches (never the number of resting intents) | no |
 | `pairs` | the five pairs, token addresses, decimals, minimum fill | no |
 | `mid` | the reference mid the contract will use for a pair, right now | read |
 | `batches` | last settled batches: pair, fill count, time, settlement tx | no |

@@ -19,6 +19,7 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | Prints page: every fill read from `FillSettled` events in the browser, no server, 18 Dec 2026 | [prints](../prints) |
 | SDK distributed from the domain: tarball + sha256 + git tag, no registry account, 18 Dec 2026 | [sdk/](https://github.com/NoirStark/noirstark/tree/sdk-v0.1.0/sdk) |
 | Status page: thirteen checks run in your browser, seven against the chain and six against the matcher, with the matcher's claims cross-checked on chain, 19 Dec 2026 | [status](../status) |
+| Health without a count: the API no longer says how many intents are resting, 20 Dec 2026 | [health](https://matcher-production-5790583a.up.railway.app/v1/health) · [status](../status) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now

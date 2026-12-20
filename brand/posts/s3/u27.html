@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 660px;gap:80px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:86px}.h .dot{color:#EC796B}.p{margin-top:26px;font-size:19px;max-width:600px}
+.rm{margin-top:28px;font-family:"Spline Sans Mono",monospace;font-size:13.5px;color:#6F73A0;letter-spacing:.04em;line-height:1.9}
+.rm .t{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase}.rm b{color:#fff;font-weight:500}.rm .c{color:#EC796B}
+.js{font-family:"Spline Sans Mono",monospace;display:grid;gap:12px}
+.js > div{border:1px solid rgba(237,235,245,.14);background:#090924;padding:20px 26px;font-size:17px;line-height:1.6;color:#A9ACC9}
+.js small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:10px}
+.js .k{color:#6F73A0}.js .v{color:#fff}.js s{color:#EC796B;text-decoration-color:#EC796B}
+.js > div.now{border-color:#EC796B}.js > div.now small{color:#EC796B}
+.leak{font-size:13px;line-height:1.7;color:#A9ACC9;padding:16px 26px}.leak b{color:#fff;font-weight:500}.leak i{font-style:normal;color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">Update 14 · Matcher · 20 Dec 2026</div>
+<div class="split"><div>
+<div class="h">The pool got<br><b>darker.</b></div>
+<div class="p">Until today the health endpoint answered with a number: how many intents were resting. One number, and a watcher polling it every second could <b>timestamp every order that entered the pool</b> and know when it was empty. Today the number is gone. The API says it is up, how long, how many batches it settled. <b>Whether anyone is waiting is no longer served.</b> The status page now checks that it stays that way.</div>
+<div class="rm"><div class="t">roadmap</div><div>Shipped &nbsp;·&nbsp; <b>20 Dec 2026</b> &nbsp;·&nbsp; <span class="c">one field removed, one check added</span></div></div>
+</div><div class="js">
+<div><small>GET /v1/health · before</small>{ <span class="k">"ok"</span>: <span class="v">true</span>, <span class="k">"batchMs"</span>: <span class="v">60000</span>, <s>"live": 0</s>, <span class="k">"batches"</span>: <span class="v">0</span>, <span class="k">"up"</span>: <span class="v">99549</span> }</div>
+<div class="now"><small>GET /v1/health · now</small>{ <span class="k">"ok"</span>: <span class="v">true</span>, <span class="k">"batchMs"</span>: <span class="v">60000</span>, <span class="k">"batches"</span>: <span class="v">0</span>, <span class="k">"up"</span>: <span class="v">14</span> }</div>
+<div class="leak">what one count leaked: <i>the pool is not empty</i> · <i>an order arrived at 15:43:12</i> · <i>three are waiting on this cross</i><br>what still shows: batches settled since the process started, all on the chain anyway · <b>status page: "Resting interest · must not be served"</b></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b>noirstark.com/status</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

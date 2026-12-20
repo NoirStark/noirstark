@@ -56,7 +56,8 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
     if (req.method === 'OPTIONS') return json(res, 204, {});
-    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, live: book.live().length, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
+    if (url.pathname === '/v1/health') return // no resting-interest count: whether anyone is in the pool is not served
+       json(res, 200, { ok: true, batchMs: BATCH_MS, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
     if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null });
     if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
     if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes

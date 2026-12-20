@@ -87,7 +87,7 @@ const server = new McpServer({ name: 'noirstark', version: '0.1.0' }, {
   instructions: 'NoirStark is a midpoint dark pool on Starknet mainnet. Orders are sealed to the matcher, crossed every 60 s at the oracle mid, and re-verified by the settlement contract. Use prepare_order before place_order, keep the view_key that place_order returns (it is the only way to read or cancel the order), and never place an order above what the trader asked for.',
 });
 
-server.registerTool('health', { title: 'Matcher health', description: 'Is the matcher up, what chain and mode, how many live intents and settled batches, batch period in ms.' },
+server.registerTool('health', { title: 'Matcher health', description: 'Is the matcher up, what chain and mode, settled batches since the process started, batch period in ms. It never says how many intents are resting.' },
   wrap(async () => {
     const [h, k] = await Promise.all([api('/v1/health'), api('/v1/pubkey')]);
     return { ...h, chainId: k.chainId, mode: k.mode, settlement: k.helper, matcher: MATCHER, account: account ? account.address : 'read-only', caps: CAPS };
