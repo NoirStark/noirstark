@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 700px;gap:72px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:80px}.p{margin-top:26px;font-size:19px;max-width:600px}
+.lc{font-family:"Spline Sans Mono",monospace;border:1px solid rgba(237,235,245,.14);background:#090924}
+.lc .r{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:15px 24px;border-bottom:1px solid rgba(237,235,245,.08);font-size:13.5px;line-height:1.6;color:#A9ACC9;align-items:start}
+.lc .r:last-child{border-bottom:0}
+.lc .w{color:#fff;font-size:15px;font-weight:500}.lc .w i{font-style:normal;display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0;margin-top:4px}
+.lc b{color:#fff;font-weight:500}.lc .c{color:#EC796B}
+.lc .r.x{background:#0d0d2e}.lc .r.x .w{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">matcher · lib/book.js · 20 Dec 2026 · the book</div>
+<div class="split"><div>
+<div class="h">There is<br><b>no database.</b></div>
+<div class="p">The sealed book is a JavaScript <b>Map in the matcher's RAM</b>. An order that never crosses is never written anywhere: it waits in memory, it is swept one hour after it expires, and a restart erases it. We restarted the matcher today, and its counters came back at zero. What does reach disk is the batch file, and that is <b>the same calldata the chain gets</b>. A fill is public by design. A miss leaves nothing.</div>
+</div><div class="lc">
+<div class="r"><div class="w">intake<i>POST /v1/orders</i></div><div>envelope opened · intent, signature and view key go into <b>Map&lt;id, order&gt;</b> · nothing else, nowhere else</div></div>
+<div class="r"><div class="w">fill<i>every 60 s</i></div><div>sizes and signatures become <b>settle_batch calldata</b> · the batch file on disk holds that same call and the public view of each fill · all of it is on chain minutes later</div></div>
+<div class="r"><div class="w">cancel<i>POST …/cancel</i></div><div>one flag in RAM, <b>cancelled: true</b> · needs the view key · the matcher skips it from the next cross on</div></div>
+<div class="r"><div class="w">expiry + 3 600 s<i>sweep()</i></div><div><b>orders.delete(id)</b> · hash, size, limit, signature: gone · an hour of grace so you can still read your status</div></div>
+<div class="r x"><div class="w">restart<i>today</i></div><div>new process, <span class="c">empty Map</span> · live orders must be re-sent · <b>batches: 0 · up: 85</b> is what health answered</div></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">Book · orders = new Map() · sweep · sameKey</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>
