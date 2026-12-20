@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 700px;gap:72px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:80px}.p{margin-top:26px;font-size:19px;max-width:600px}
+.st{display:grid;grid-template-columns:1fr;gap:10px;font-family:"Spline Sans Mono",monospace}
+.st > div{border:1px solid rgba(237,235,245,.14);background:#090924;padding:14px 22px;font-size:13px;line-height:1.6;color:#A9ACC9;display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+.st small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:6px}
+.st .who{font-size:17px;color:#fff;font-weight:500;line-height:1.3}
+.st .who i{font-style:normal;display:block;font-size:11px;color:#6F73A0;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.st b{color:#fff;font-weight:500}.st .c{color:#EC796B}
+.st > div.x{border-color:#EC796B;display:block}.st > div.x small{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">settlement.cairo · pragma_oracle.cairo · 20 Dec 2026 · register_pair</div>
+<div class="split"><div>
+<div class="h">Listing a pair<br><b>is not enough.</b></div>
+<div class="p">One owner transaction lists a pair. It stores two addresses and a flag, emits an event, and <b>never asks the oracle</b>. Trading needs two more hands: the adapter must map both tokens to a Pragma feed, and Pragma must answer with enough sources, fresh enough, at every single fill. Miss any one and the pair exists, enabled, and settles nothing. <b>The owner can list. Only the oracle can make it trade.</b></div>
+</div><div class="st">
+<div><div class="who">owner<i>settlement</i></div><div><small>register_pair(base, quote)</small>poseidon id · <b>enabled: true</b> · PairRegistered · checks: not zero, not the same token, not listed twice · <b>no oracle call</b></div></div>
+<div><div class="who">adapter owner<i>pragma_oracle</i></div><div><small>register_feed(token, feed, decimals)</small>STRK → <b>'STRK/USD'</b> · USDC → <b>'USDC/USD'</b> · both tokens, or the fill dies with <span class="c">PRAGMA: unknown token</span></div></div>
+<div><div class="who">Pragma<i>every fill</i></div><div><small>two medians, at settlement time</small>each ≥ <b>3 sources</b> · each ≤ <b>3 600 s</b> old · else <span class="c">PRAGMA: few sources</span> · <span class="c">PRAGMA: stale</span></div></div>
+<div class="x"><small>and one thing the owner cannot do</small>the oracle address is written once, in the constructor. <b>There is no set_oracle.</b> The pairs can change. The source of truth cannot.</div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">register_pair · register_feed · two medians</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>
