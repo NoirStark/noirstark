@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 680px;gap:80px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:80px}.p{margin-top:26px;font-size:19px;max-width:620px}
+.vs{display:grid;grid-template-columns:1fr;gap:14px;font-family:"Spline Sans Mono",monospace}
+.vs div{border:1px solid rgba(237,235,245,.14);background:#090924;padding:22px 26px;font-size:14px;line-height:1.7;color:#A9ACC9}
+.vs small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:10px}
+.vs .seq{font-size:26px;color:#3F4270;letter-spacing:.08em;margin:2px 0 10px}.vs .seq i{font-style:normal;color:#6F73A0}
+.vs .rnd{font-size:20px;color:#fff;letter-spacing:.01em;margin:2px 0 10px;font-weight:500}.vs .rnd i{font-style:normal;color:#EC796B}
+.vs div.us{border-color:#EC796B}.vs div.us small{color:#EC796B}.vs b{color:#fff;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">types.cairo · 20 Dec 2026 · intent.nonce</div>
+<div class="split"><div>
+<div class="h">Your nonce is<br><b>not a counter.</b></div>
+<div class="p">An account nonce on most chains is a sequence: 41, 42, 43. It tells the world how many things you have signed, and a gap blocks everything behind it. Here every intent carries <b>128 random bits</b>. The contract never reads them; it only needs the hash to be unique. Sign ten orders at once, cancel the fourth, the other nine stand. <b>Nothing on chain says how many you have placed.</b></div>
+</div><div class="vs">
+<div><small>a counter · what we did not do</small><div class="seq">… 41 <i>→</i> 42 <i>→</i> 43 …</div>public order count · strict sequence · one stuck order blocks the rest · two orders can never be signed in parallel</div>
+<div class="us"><small>random · what every intent carries</small><div class="rnd">0x<i>9f3e</i>c0a1…<i>7b2d</i></div>randomFelt() · 128 bits from the browser's CSPRNG · independent per intent · hash = poseidon(domain, trader, struct) <b>· unique without ever being read</b></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">nonce: felt252 · sdk/seal.js · randomFelt</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>
