@@ -1,0 +1,169 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NoirStark matcher API",
+    "version": "0.1.0",
+    "summary": "Sealed intake for a midpoint dark pool on Starknet mainnet.",
+    "description": "Orders are sealed to the matcher's X25519 key (HKDF-SHA256, AES-256-GCM), crossed about every 60 s at the Pragma oracle mid and settled by NoirSettlement, which re-verifies every fill. No accounts, no API keys. The API never serves resting interest: not the count, not sides, sizes or limits, and not the second the next cross closes.",
+    "license": { "name": "MIT", "url": "https://github.com/NoirStark/noirstark/blob/main/LICENSE" }
+  },
+  "externalDocs": { "description": "API guide", "url": "https://www.noirstark.com/docs/api.html" },
+  "servers": [{ "url": "https://matcher-production-5790583a.up.railway.app", "description": "mainnet matcher · mode account · SN_MAIN" }],
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "operationId": "health", "summary": "Is the matcher up",
+        "description": "batches counts settlements since the process started; the matcher keeps no history across restarts. There is no count of resting intents on purpose.",
+        "responses": { "200": { "description": "ok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Health" } } } } }
+      }
+    },
+    "/v1/pubkey": {
+      "get": {
+        "operationId": "pubkey", "summary": "The key to seal to, the chain and the settlement contract",
+        "responses": { "200": { "description": "ok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Pubkey" } } } } }
+      }
+    },
+    "/v1/pairs": {
+      "get": {
+        "operationId": "pairs", "summary": "Pairs the pool crosses",
+        "description": "id is the Poseidon pair id the contract knows: poseidon('NoirStark.pair', base, quote). Use it inside intents.",
+        "responses": { "200": { "description": "ok", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Pair" } } } } } }
+      }
+    },
+    "/v1/batches": {
+      "get": {
+        "operationId": "batches", "summary": "Last 50 settled batches, counts and hashes only",
+        "responses": { "200": { "description": "ok", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Batch" } } } } } }
+      }
+    },
+    "/v1/orders": {
+      "post": {
+        "operationId": "placeOrder", "summary": "Submit a sealed intent",
+        "description": "Body is the envelope produced by sdk/seal.js: { intent, signature, viewKey } sealed to the matcher's public key. Rate limit 60 per minute per IP, body at most 64 KB. The matcher only rejects malformed input; the contract re-verifies signature, limits, expiry and band at settlement.",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+        "responses": {
+          "201": { "description": "queued for the next cross", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Placed" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "description": "rate limited", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    },
+    "/v1/orders/{id}": {
+      "get": {
+        "operationId": "orderStatus", "summary": "Read your own order",
+        "description": "Needs the view key sealed into the envelope. Without it the order does not exist to the API.",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } },
+          { "name": "view", "in": "query", "required": true, "schema": { "type": "string" }, "description": "the view key you sealed in" }
+        ],
+        "responses": {
+          "200": { "description": "ok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OrderStatus" } } } },
+          "404": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/v1/orders/{id}/cancel": {
+      "post": {
+        "operationId": "cancelOrder", "summary": "Stop the matcher from crossing an order",
+        "description": "Needs the view key. This only removes the order from future crosses at the matcher; to make the intent dead on chain, call cancel_intent on NoirSettlement from the trader's account.",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["viewKey"], "properties": { "viewKey": { "type": "string" } } } } } },
+        "responses": {
+          "200": { "description": "cancelled", "content": { "application/json": { "schema": { "type": "object", "properties": { "cancelled": { "type": "boolean", "const": true } } } } } },
+          "404": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": { "Error": { "description": "error", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } } },
+    "schemas": {
+      "Error": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } },
+      "Health": {
+        "type": "object", "required": ["ok", "batchMs", "jitterMs", "batches", "up"],
+        "properties": {
+          "ok": { "type": "boolean" },
+          "batchMs": { "type": "integer", "description": "nominal batch period in ms (60000)" },
+          "jitterMs": { "type": "integer", "description": "each cross is scheduled batchMs ± a draw of up to jitterMs after the previous one; the draw is never served" },
+          "batches": { "type": "integer", "description": "settled since the process started" },
+          "up": { "type": "integer", "description": "seconds since the process started" }
+        }
+      },
+      "Pubkey": {
+        "type": "object", "required": ["publicKey", "chainId", "domain", "mode"],
+        "properties": {
+          "publicKey": { "type": "string", "description": "X25519 public key, base64" },
+          "chainId": { "type": "string", "description": "0x534e5f4d41494e = SN_MAIN" },
+          "domain": { "type": "string", "const": "NoirStark", "description": "SNIP-12 domain name" },
+          "mode": { "type": "string", "enum": ["account", "strk20"] },
+          "helper": { "type": ["string", "null"], "description": "NoirSettlement address in account mode" }
+        }
+      },
+      "Token": { "type": "object", "properties": { "symbol": { "type": "string" }, "address": { "type": "string" }, "decimals": { "type": "integer" } } },
+      "Pair": {
+        "type": "object", "required": ["id", "symbol", "base", "quote", "minFillBase"],
+        "properties": {
+          "id": { "type": "string", "description": "felt252, hex" },
+          "symbol": { "type": "string", "examples": ["STRK/USDC"] },
+          "base": { "$ref": "#/components/schemas/Token" },
+          "quote": { "$ref": "#/components/schemas/Token" },
+          "minFillBase": { "type": "string", "description": "smallest fill, in whole base tokens, decimal string (1 = 1 STRK)" }
+        }
+      },
+      "Batch": {
+        "type": "object",
+        "properties": {
+          "batchId": { "type": "string", "description": "0x + ms since epoch in hex + first 8 hex digits of the pair id" },
+          "pair": { "type": "string" },
+          "fills": { "type": "integer" },
+          "ts": { "type": "integer", "description": "unix seconds" },
+          "mode": { "type": "string" },
+          "txHash": { "type": ["string", "null"] }
+        }
+      },
+      "Intent": {
+        "type": "object", "required": ["trader", "pair", "side", "maxSize", "limitPxX128", "expiry", "nonce"],
+        "description": "SNIP-12 rev 1 struct, domain NoirStark v1. Hashed with Poseidon; signed by the trader's account.",
+        "properties": {
+          "trader": { "type": "string", "description": "Starknet account address" },
+          "pair": { "type": "string", "description": "pair id from /v1/pairs" },
+          "side": { "type": "integer", "enum": [0, 1], "description": "0 = buy base, 1 = sell base" },
+          "maxSize": { "type": "string", "description": "u256 base units, decimal string" },
+          "limitPxX128": { "type": "string", "description": "u256 Q128.128 price, quote units per base unit" },
+          "expiry": { "type": "integer", "description": "unix seconds" },
+          "nonce": { "type": "string", "description": "felt252, 128 random bits; not a counter" }
+        }
+      },
+      "Envelope": {
+        "type": "object", "required": ["v", "epk", "iv", "ct"],
+        "description": "Output of seal() in sdk/seal.js. The cleartext is { intent, signature, viewKey } and only the matcher process can open it.",
+        "properties": {
+          "v": { "type": "integer", "const": 1, "description": "envelope version" },
+          "epk": { "type": "string", "description": "ephemeral X25519 public key, base64" },
+          "iv": { "type": "string", "description": "AES-GCM nonce, base64" },
+          "ct": { "type": "string", "description": "ciphertext with tag, base64" }
+        }
+      },
+      "Placed": {
+        "type": "object", "required": ["id", "hash", "nextBatchWithin"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "hash": { "type": "string", "description": "SNIP-12 message hash of the intent; the key the contract tracks fills and cancels under" },
+          "nextBatchWithin": { "type": "integer", "description": "upper bound in ms until the next cross; the actual second is drawn" }
+        }
+      },
+      "OrderStatus": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "pair": { "type": "string" },
+          "side": { "type": "integer" },
+          "maxSize": { "type": "string" },
+          "remaining": { "type": "string" },
+          "cancelled": { "type": "boolean" },
+          "fills": { "type": "array", "items": { "type": "object", "properties": { "batchId": { "type": "string" }, "size": { "type": "string" }, "priceX128": { "type": "string" } } } }
+        }
+      }
+    }
+  }
+}

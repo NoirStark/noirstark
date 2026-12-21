@@ -162,8 +162,8 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
       const { body, ms } = await api('/v1/health'); ctx.health = body;
       return { state: body.ok ? 'ok' : 'bad', value: body.ok ? `<b>ok</b> · answered in <b>${ms} ms</b>${body.up != null ? ` · up ${ago(body.up)}` : ''}` : '<em>not ok</em>', sub: `${body.batches ?? 0} batch${body.batches === 1 ? '' : 'es'} since the process started · the matcher keeps no history across restarts`, href: `${API}/v1/health` }; } },
     clock: { n: 'Batch clock', s: 'interval and time to the next cross', go: 'raw', run: async (ctx) => {
-      const h = ctx.health ?? (await api('/v1/health')).body; const ms = h.batchMs; const next = Math.ceil((ms - (Date.now() % ms)) / 1000);
-      return { state: ms === 60000 ? 'ok' : 'warn', value: `every <b>${ms / 1000} s</b> · next in <b>${next} s</b>`, sub: 'wall-clock aligned; a batch with fewer than two crossing intents settles nothing and emits nothing', href: `${API}/v1/health` }; } },
+      const h = ctx.health ?? (await api('/v1/health')).body; const ms = h.batchMs; const j = h.jitterMs ?? 0;
+      return { state: ms === 60000 && j > 0 ? 'ok' : 'warn', value: `every <b>${ms / 1000} s ± ${j / 1000} s</b> · the second is <b>drawn</b>, not published`, sub: j > 0 ? 'each cross is scheduled after the previous one plus a random draw; nobody can time the last order into a batch' : 'no jitter: the close is predictable', href: `${API}/v1/health` }; } },
     key: { n: 'Sealing key and target', s: 'GET /v1/pubkey', go: 'raw', run: async () => {
       const { body } = await api('/v1/pubkey'); const main = body.chainId === '0x534e5f4d41494e'; const same = body.helper && norm(body.helper) === norm(SETTLEMENT);
       return { state: main && same ? 'ok' : 'bad', value: `key <b>${esc(body.publicKey.slice(0, 6))}…${esc(body.publicKey.slice(-6))}</b> · chain <b>${main ? 'SN_MAIN' : esc(body.chainId)}</b> · settles to <b>${same ? short(body.helper) : '<em>another contract</em>'}</b>`, sub: 'X25519 public key your envelope is sealed to; the contract it names must be the one the chain checks above', href: `${API}/v1/pubkey` }; } },

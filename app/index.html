@@ -192,7 +192,7 @@ async function connectMatcher() {
   try {
     const h = await (await fetch(state.matcher + '/v1/health', { signal: AbortSignal.timeout(2500) })).json();
     const k = await (await fetch(state.matcher + '/v1/pubkey')).json();
-    state.online = true; state.pubkey = k.publicKey; state.period = h.batchMs; state.mode = k.mode ?? 'strk20'; state.helper = k.helper ?? null; state.chainId = k.chainId; $('#net').innerHTML = '<i></i>' + (k.chainId === '0x534e5f4d41494e' ? 'MAINNET' : 'SEPOLIA'); refreshApprove?.();
+    state.online = true; state.pubkey = k.publicKey; state.period = h.batchMs; state.jitter = h.jitterMs ?? 0; state.mode = k.mode ?? 'strk20'; state.helper = k.helper ?? null; state.chainId = k.chainId; $('#net').innerHTML = '<i></i>' + (k.chainId === '0x534e5f4d41494e' ? 'MAINNET' : 'SEPOLIA'); refreshApprove?.();
     pill.className = 'pill on'; pill.innerHTML = '<i></i>matcher · ' + new URL(state.matcher).host;
   } catch {
     state.online = false; state.pubkey = state.pubkey ?? (await demoKey());
@@ -352,7 +352,7 @@ function seedCounterparties(p, mine) {
 // ---------- batch loop ----------
 async function tick() {
   const left = state.nextAt - Date.now();
-  $('#next').textContent = left > 0 ? Math.ceil(left / 1000) + ' s' : 'crossing…';
+  $('#next').textContent = state.online ? 'drawn · ≤ ' + Math.ceil((state.period + (state.jitter ?? 0)) / 1000) + ' s' : left > 0 ? Math.ceil(left / 1000) + ' s' : 'crossing…';
   if (left > 0) return;
   state.nextAt = Date.now() + state.period;
   if (state.online) return syncRemote();

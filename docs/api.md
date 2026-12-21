@@ -9,21 +9,21 @@ The terminal at noirstark.com is one client. Anything that can do X25519, AES-GC
 | Base URL | `https://matcher-production-5790583a.up.railway.app` |
 | Mode | `account` on mainnet: intents are signed by a Starknet account and settled with public ERC-20 transfers |
 | Chain | `0x534e5f4d41494e` (SN_MAIN) |
-| Batch period | 60 s, read it from `/v1/health` |
+| Batch period | 60 s ± 15 s. Each cross is scheduled after the previous one plus a random draw of up to `jitterMs`; the draw is never served, so nobody can time the last order into a batch |
 | Rate limit | 60 `POST /v1/orders` per minute per IP |
 | CORS | open, `*` |
 
-Every response is JSON. Errors are `{ "error": "…" }` with a 4xx status.
+Every response is JSON. Errors are `{ "error": "…" }` with a 4xx status. Machine-readable description: [openapi.json](https://www.noirstark.com/openapi.json) (OpenAPI 3.1).
 
 ## 2. Endpoints
 
 | Method | Path | Returns |
 |---|---|---|
-| GET | `/v1/health` | `{ ok, batchMs, batches, up }` · batches = settled since the process started, up = seconds. It never says how many intents are resting: whether anyone is in the pool is not served |
+| GET | `/v1/health` | `{ ok, batchMs, jitterMs, batches, up }` · batches = settled since the process started, up = seconds. It never says how many intents are resting, nor when the next cross closes |
 | GET | `/v1/pubkey` | `{ publicKey, chainId, domain, mode, helper }` · publicKey is the X25519 key you seal to, helper is the settlement contract |
 | GET | `/v1/pairs` | `[{ id, symbol, base, quote, minFillBase }]` · id is the pair felt used inside intents |
 | GET | `/v1/batches` | last 50 settled batches: `[{ batchId, pair, fills, ts, mode, txHash }]` · counts and hashes only, never sizes |
-| POST | `/v1/orders` | body = sealed envelope · returns `{ id, hash, nextBatchIn }` |
+| POST | `/v1/orders` | body = sealed envelope · returns `{ id, hash, nextBatchWithin }` · nextBatchWithin = upper bound in ms, the actual second is drawn |
 | GET | `/v1/orders/:id?view=<viewKey>` | `{ id, pair, side, maxSize, remaining, cancelled, fills[] }` · needs the view key you sealed in |
 | POST | `/v1/orders/:id/cancel` | body `{ viewKey }` · stops the matcher from crossing it. To make it dead on chain, call `cancel_intent` on the contract |
 

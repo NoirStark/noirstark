@@ -2,7 +2,7 @@
 // env: PORT, BATCH_MS (default 60000), REFERENCE (avnu|ekubo|fixed), SEAL_PRIVATE_JWK,
 //      SEAL_PUBLIC_KEY, STARKNET_RPC, SETTLEMENT_ADDRESS, OPERATOR_ADDRESS, OPERATOR_PRIVATE_KEY
 import { createServer } from 'node:http';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, randomInt } from 'node:crypto';
 import { typedData as td, shortString } from 'starknet';
 import { open, generateSealKeypair } from '../sdk/seal.js';
 import { intentTypedData } from '../sdk/typedData.js';
@@ -15,6 +15,9 @@ import { settle } from './lib/settle.js';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const BATCH_MS = Number(process.env.BATCH_MS ?? 60_000);
+// Each cross is scheduled BATCH_MS after the previous one, plus or minus a draw of up to JITTER_MS.
+// The draw is never served: nobody outside the process knows the second a batch closes.
+const JITTER_MS = Math.min(Number(process.env.JITTER_MS ?? 15_000), Math.floor(BATCH_MS / 2));
 const STARTED_AT = Date.now();
 // 'strk20' (default): sealed intents funded through the privacy pool, no signatures.
 // 'account': SNIP-12 signed intents settled by NoirSettlement.
@@ -57,7 +60,7 @@ const server = createServer(async (req, res) => {
   try {
     if (req.method === 'OPTIONS') return json(res, 204, {});
     // health carries no resting-intent count: whether anyone is in the pool is not served
-    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
+    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, jitterMs: JITTER_MS, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
     if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null });
     if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
     if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes
@@ -67,7 +70,7 @@ const server = createServer(async (req, res) => {
       const payload = await open(env, sealKey.privateJwk);
       const v = validate(payload);
       const order = book.add({ id: randomUUID(), receivedAt: Date.now(), pair: v.pair.id, intent: v.intent, signature: v.signature, viewKey: v.viewKey, hash: v.hash, remaining: BigInt(v.intent.maxSize), fills: [] });
-      return json(res, 201, { id: order.id, hash: v.hash, nextBatchIn: BATCH_MS - (Date.now() % BATCH_MS) });
+      return json(res, 201, { id: order.id, hash: v.hash, nextBatchWithin: BATCH_MS + JITTER_MS });
     }
     const m = url.pathname.match(/^\/v1\/orders\/([0-9a-f-]+)(\/cancel)?$/);
     if (m && req.method === 'GET') { const s = book.status(m[1], url.searchParams.get('view')); return s ? json(res, 200, s) : json(res, 404, { error: 'not found' }); }
@@ -98,5 +101,9 @@ async function runBatch() {
   }
 }
 
-setInterval(runBatch, BATCH_MS).unref();
-server.listen(PORT, () => console.log(`[noir] matcher on :${PORT} · batch ${BATCH_MS}ms · ${pairs.map((p) => p.symbol).join(', ')}`));
+function scheduleBatch() {
+  const wait = BATCH_MS + (JITTER_MS > 0 ? randomInt(-JITTER_MS, JITTER_MS + 1) : 0);
+  setTimeout(async () => { try { await runBatch(); } catch (e) { console.error(`[noir] batch failed: ${e.message}`); } scheduleBatch(); }, wait).unref();
+}
+scheduleBatch();
+server.listen(PORT, () => console.log(`[noir] matcher on :${PORT} · batch ${BATCH_MS}ms ± ${JITTER_MS}ms · ${pairs.map((p) => p.symbol).join(', ')}`));

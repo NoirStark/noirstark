@@ -84,10 +84,10 @@ async function allowance(token, amount) {
 
 // ---- server ---------------------------------------------------------------------------------
 const server = new McpServer({ name: 'noirstark', version: '0.1.0' }, {
-  instructions: 'NoirStark is a midpoint dark pool on Starknet mainnet. Orders are sealed to the matcher, crossed every 60 s at the oracle mid, and re-verified by the settlement contract. Use prepare_order before place_order, keep the view_key that place_order returns (it is the only way to read or cancel the order), and never place an order above what the trader asked for.',
+  instructions: 'NoirStark is a midpoint dark pool on Starknet mainnet. Orders are sealed to the matcher, crossed about every 60 s at the oracle mid (the exact second of each cross is drawn at random and never published), and re-verified by the settlement contract. Use prepare_order before place_order, keep the view_key that place_order returns (it is the only way to read or cancel the order), and never place an order above what the trader asked for.',
 });
 
-server.registerTool('health', { title: 'Matcher health', description: 'Is the matcher up, what chain and mode, settled batches since the process started, batch period in ms. It never says how many intents are resting.' },
+server.registerTool('health', { title: 'Matcher health', description: 'Is the matcher up, what chain and mode, settled batches since the process started, batch period and jitter in ms. It never says how many intents are resting, nor when the next cross closes.' },
   wrap(async () => {
     const [h, k] = await Promise.all([api('/v1/health'), api('/v1/pubkey')]);
     return { ...h, chainId: k.chainId, mode: k.mode, settlement: k.helper, matcher: MATCHER, account: account ? account.address : 'read-only', caps: CAPS };
@@ -181,7 +181,7 @@ server.registerTool('place_order', { title: 'Place a sealed order', description:
     const envelope = await seal({ intent: p.intent, signature, viewKey }, k.publicKey);
     const r = await api('/v1/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(envelope) });
     return {
-      order_id: r.id, view_key: viewKey, intent_hash: h, next_batch_in_s: Math.round((r.nextBatchIn ?? 0) / 1000),
+      order_id: r.id, view_key: viewKey, intent_hash: h, next_batch_within_s: Math.round((r.nextBatchWithin ?? 0) / 1000),
       pair: p.pair.symbol, side: a.side, size: `${fromUnits(p.sizeU, p.pair.base.decimals)} ${p.pair.base.symbol}`,
       worst_price: `${pricePretty(p.limit, p.pair)} ${p.pair.quote.symbol}`, expires: new Date(p.expiry * 1000).toISOString(),
       sealed_to: short(k.publicKey), note: 'sealed: only the matcher can open it. Use order_status with the view_key.',

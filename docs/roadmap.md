@@ -20,6 +20,8 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | SDK distributed from the domain: tarball + sha256 + git tag, no registry account, 18 Dec 2026 | [sdk/](https://github.com/NoirStark/noirstark/tree/sdk-v0.1.0/sdk) |
 | Status page: thirteen checks run in your browser, seven against the chain and six against the matcher, with the matcher's claims cross-checked on chain, 19 Dec 2026 | [status](../status) |
 | Health without a count: the API no longer says how many intents are resting, 20 Dec 2026 | [health](https://matcher-production-5790583a.up.railway.app/v1/health) · [status](../status) |
+| Drawn batch close: each cross is scheduled 60 s ± 15 s after the previous one and the draw is never served, so nobody can time the last order into a batch, 21 Dec 2026 | [health](https://matcher-production-5790583a.up.railway.app/v1/health) · [status](../status) |
+| OpenAPI 3.1 description of the matcher API, 21 Dec 2026 | [openapi.json](https://www.noirstark.com/openapi.json) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now

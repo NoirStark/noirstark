@@ -33,7 +33,7 @@ Signed as SNIP-12 revision 1 typed data, domain `NoirStark / 1 / <chainId> / 1`.
 
 ## 4. Batch auction
 
-Every `BATCH_MS` (60 s mainnet default) per pair:
+Every `BATCH_MS` (60 s mainnet default) plus a random draw of up to `JITTER_MS` (15 s) since the previous cross, per pair. The draw is never published:
 
 1. `mid` = reference provider (`ekubo`: `get_price_x128_over_last(base, quote, period)` on the Ekubo oracle extension via `starknet_call`; `avnu`: midpoint of a two-way aggregator quote; `fixed`: tests).
 2. Eligible: not expired, remaining > 0, buy limit ≥ mid, sell limit ≤ mid.
