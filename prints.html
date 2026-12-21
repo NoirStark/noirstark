@@ -62,7 +62,7 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
 </nav>
 
 <header>
-  <div class="eyebrow"><span>Prints · Starknet mainnet</span><i id="dot" hidden></i><span id="src" style="color:var(--mute)">reading the chain…</span></div>
+  <div class="eyebrow"><span>Prints · Starknet mainnet</span><i id="dot" hidden></i><span id="src" style="color:var(--mute)">reading the chain…</span><a id="csv" hidden download="noirstark-fills.csv" href="#" style="margin-left:auto;color:var(--mute);text-decoration:underline;text-underline-offset:3px">download CSV</a></div>
   <h1>Every fill,<br><b>as the chain printed it.</b></h1>
   <p class="lede">When a batch settles, the contract emits one print per fill: two intent hashes, a size, a price. <b>No addresses, no names.</b> This page reads those events straight from a public RPC in your browser. Nothing here comes from the matcher.</p>
   <div class="stats">
@@ -140,6 +140,11 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
     document.getElementById('s-last').innerHTML = last ? `<b>${ago(last.ts)}</b><small>${when(last.ts)}</small>` : '—';
     document.getElementById('src').textContent = `${ev.length} events · block ${FROM_BLOCK.toLocaleString('en-US')} → latest`;
     document.getElementById('dot').hidden = false;
+    // the same rows as a file: full hashes, raw integers next to the formatted numbers, nothing from the matcher
+    const csvCell = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+    const csv = [['settled_utc', 'block', 'pair', 'size_base', 'size_base_units', 'price_quote_per_base', 'price_x128', 'batch_id', 'buy_intent_hash', 'sell_intent_hash', 'tx_hash'].join(',')]
+      .concat(fills.map((f) => [when(f.ts), f.block, f.pair.s, units(f.size, f.pair.bd, f.pair.bd).replace(/,/g, ''), f.size.toString(), price(f.px, f.pair).replace(/,/g, ''), f.px.toString(), f.batch, f.buy, f.sell, f.tx].map(csvCell).join(','))).join('\n');
+    const csvA = document.getElementById('csv'); csvA.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); csvA.hidden = fills.length === 0;
     rows.innerHTML = fills.length ? fills.map((f) => `<tr>
       <td class="w">${when(f.ts)}<span class="sub">block ${f.block.toLocaleString('en-US')}</span></td>
       <td class="w">${f.pair.s}</td>

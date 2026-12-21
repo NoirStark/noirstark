@@ -22,6 +22,8 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | Health without a count: the API no longer says how many intents are resting, 20 Dec 2026 | [health](https://matcher-production-5790583a.up.railway.app/v1/health) · [status](../status) |
 | Drawn batch close: each cross is scheduled 60 s ± 15 s after the previous one and the draw is never served, so nobody can time the last order into a batch, 21 Dec 2026 | [health](https://matcher-production-5790583a.up.railway.app/v1/health) · [status](../status) |
 | OpenAPI 3.1 description of the matcher API, 21 Dec 2026 | [openapi.json](https://www.noirstark.com/openapi.json) |
+| Prints page: every fill downloadable as CSV, full hashes and raw integers, built in the browser from the chain, 21 Dec 2026 | [prints](../prints) |
+| llms.txt: the project in one plain-text file for agents and crawlers, 21 Dec 2026 | [llms.txt](https://www.noirstark.com/llms.txt) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now

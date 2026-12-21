@@ -1,0 +1,50 @@
+# NoirStark
+
+> A midpoint dark pool on Starknet mainnet. Orders are sealed before anyone sees them, crossed about every 60 s at the Pragma oracle mid, and settled by a Cairo contract that re-verifies every fill. No accounts, no API keys, no price discovery inside the pool.
+
+Live since 8 Dec 2026. Unaudited v0. The settlement contract has no upgrade path: new versions are new contracts.
+
+## What it is
+
+- Traders sign SNIP-12 intents (pair, side, max size, limit price, expiry, random nonce) with their Starknet account and seal them to the matcher's X25519 key.
+- The matcher opens envelopes in RAM, crosses eligible buys and sells at one price (the oracle mid), lighter side in full, heavier side pro-rata, and submits a batch.
+- NoirSettlement checks signature, limits, expiry, remaining size, self-cross and a 50 bps band around the oracle, then moves the legs with ERC-20 transfer_from. One fill emits two intent hashes, a size and a price. No addresses in events.
+- A 10 bps protocol fee goes to a public treasury.
+
+## Read first
+
+- [Protocol](https://www.noirstark.com/docs/): intents, sealing, batch auction, settlement, addresses.
+- [Trust model](https://www.noirstark.com/docs/trust.html): what the operator and the owner can and cannot do.
+- [API guide](https://www.noirstark.com/docs/api.html) and [OpenAPI 3.1](https://www.noirstark.com/openapi.json): seven endpoints, every schema. No securitySchemes.
+- [Roadmap](https://www.noirstark.com/docs/roadmap.html): shipped with proof links, building now, v1 and v2.
+
+## Use it
+
+- Matcher API: https://matcher-production-5790583a.up.railway.app (mode account, chain SN_MAIN).
+- Terminal: https://www.noirstark.com/app/
+- MCP server for AI agents (tools: health, pairs, mid, batches, balances, prepare_order, approve_allowance, place_order, order_status, cancel_order): https://github.com/NoirStark/noirstark/tree/main/mcp
+- SDK (tarball + sha256 + git tag, no registry): https://github.com/NoirStark/noirstark/tree/sdk-v0.1.0/sdk
+
+## Verify it
+
+- Status: https://www.noirstark.com/status (checks run in your browser, seven against the chain, six against the matcher).
+- Prints: https://www.noirstark.com/prints (every fill read from FillSettled events, CSV download).
+- Source: https://github.com/NoirStark/noirstark (MIT).
+
+## Addresses (Starknet mainnet)
+
+- NoirSettlement: 0x2f670c7bbd1ddee48691c6c2abb6ddcaeafc78304468d4105160440dbdfafe
+- Pragma adapter: 0x78b51cbdc4ab7503e020a9de69d8c9146b3c07b5591df44037cdf896bb9aa0f
+- Operator (only caller of settle_batch): 0x130d667a8b127e60e361e29ff102b3d85cadd316567897b83f62e33a3e8ba2d
+- Pairs: STRK/ETH, STRK/WBTC, STRK/USDC, ETH/USDC, WBTC/USDC
+
+## Token
+
+- $NOIRSTARK on Solana, mint C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir, verified on Bond: https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir
+- It confers no rights over the protocol.
+
+## What the API never serves
+
+- How many intents are resting, their sides, sizes or limits.
+- The second the next cross closes (60 s ± 15 s after the previous one, drawn in the process).
+- Anything about an order without its view key.
