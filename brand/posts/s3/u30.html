@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 720px;gap:70px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:84px}.h .dot{color:#EC796B}.p{margin-top:26px;font-size:19px;max-width:600px}
+.rm{margin-top:28px;font-family:"Spline Sans Mono",monospace;font-size:13.5px;color:#6F73A0;letter-spacing:.04em;line-height:1.9}
+.rm .t{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase}.rm b{color:#fff;font-weight:500}.rm .c{color:#EC796B}
+.tl{font-family:"Spline Sans Mono",monospace;color:#A9ACC9;font-size:13px}
+.tl small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:14px}
+.bar{position:relative;height:84px;margin:0 0 10px}
+.bar .ax{position:absolute;left:0;right:0;top:40px;height:1px;background:rgba(237,235,245,.22)}
+.bar .tick{position:absolute;top:28px;width:1px;height:25px;background:rgba(237,235,245,.35)}
+.bar .lab{position:absolute;top:60px;transform:translateX(-50%);white-space:nowrap;color:#6F73A0;font-size:11.5px;letter-spacing:.06em}
+.bar .lab.w{color:#fff}
+.bar .win{position:absolute;top:30px;height:21px;background:rgba(236,121,107,.16);border:1px solid #EC796B}
+.bar .q{position:absolute;top:0;transform:translateX(-50%);color:#EC796B;font-size:20px;font-weight:500}
+.bar .pin{position:absolute;top:26px;width:2px;height:29px;background:#fff}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.vs div{border:1px solid rgba(237,235,245,.14);background:#090924;padding:16px 20px;line-height:1.65;font-size:12.5px}
+.vs div.us{border-color:#EC796B}.vs div.us small{color:#EC796B;margin-bottom:8px}.vs div small{margin-bottom:8px}.vs b{color:#fff;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">Update 15 · Matcher · 21 Dec 2026</div>
+<div class="split"><div>
+<div class="h">Nobody knows<br><b>the second.</b></div>
+<div class="p">Until today the pool crossed on the minute, wall-clock aligned. Anyone could send the last order at second 59 against an oracle that had not caught up. Now each cross is scheduled <b>60 s ± 15 s after the previous one</b>, from a random draw the process keeps to itself. The API serves the window, never the draw. <b>You cannot time the last order into a batch.</b></div>
+<div class="rm"><div class="t">roadmap</div><div>Shipped &nbsp;·&nbsp; <b>21 Dec 2026</b> &nbsp;·&nbsp; <span class="c">jitterMs: 15000 in /v1/health</span></div></div>
+</div><div class="tl">
+<small>time since the previous cross</small>
+<div class="bar">
+<div class="ax"></div>
+<div class="pin" style="left:0"></div><div class="lab w" style="left:0;transform:none">previous cross · 0 s</div>
+<div class="win" style="left:60%;width:40%"></div>
+<div class="tick" style="left:60%"></div><div class="lab" style="left:60%">45 s</div>
+<div class="tick" style="left:80%"></div><div class="lab w" style="left:80%">60 s</div>
+<div class="tick" style="left:100%"></div><div class="lab" style="left:100%;transform:translateX(-100%)">75 s</div>
+<div class="q" style="left:80%">?</div>
+</div>
+<div class="vs">
+<div><small>before · on the minute</small>next cross = <b>next multiple of 60 s</b> · same for everyone · health told you the seconds left · the last order could be timed against a stale mid</div>
+<div class="us"><small>now · drawn</small>next cross = previous + 60 s + <b>randomInt(−15 s, +15 s)</b> · drawn in the process, from the OS randomness · <b>never served</b> · an order's receipt says only: within 75 s</div>
+</div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">scheduleBatch · JITTER_MS · nextBatchWithin</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

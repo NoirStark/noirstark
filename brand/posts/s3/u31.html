@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 700px;gap:70px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:84px}.p{margin-top:26px;font-size:19px;max-width:600px}
+.rm{margin-top:28px;font-family:"Spline Sans Mono",monospace;font-size:13.5px;color:#6F73A0;letter-spacing:.04em;line-height:1.9}
+.rm .t{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase}.rm b{color:#fff;font-weight:500}.rm .c{color:#EC796B}
+.spec{font-family:"Spline Sans Mono",monospace;font-size:13.5px;line-height:1.75;color:#A9ACC9;border:1px solid rgba(237,235,245,.14);background:#090924;padding:22px 28px}
+.spec .hd{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;border-bottom:1px solid rgba(237,235,245,.12);padding-bottom:10px;margin-bottom:14px}
+.spec .m{color:#EC796B;display:inline-block;width:58px}.spec .pth{color:#fff}.spec .op{color:#6F73A0}
+.spec .row{display:grid;grid-template-columns:270px 1fr;gap:12px}
+.spec .nt{margin-top:14px;padding-top:12px;border-top:1px solid rgba(237,235,245,.12);color:#6F73A0;font-size:12px;line-height:1.7}.spec .nt b{color:#fff;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">Update 16 · API · 21 Dec 2026</div>
+<div class="split"><div>
+<div class="h">The API,<br><b>as a spec.</b></div>
+<div class="p">Seven endpoints, every schema, every error, in one OpenAPI 3.1 file served from the domain. Point a code generator at it, drop it into Postman, or hand it to an agent that reads specs instead of prose. <b>What the API never serves is written in the spec too:</b> no resting count, no draw of the next cross.</div>
+<div class="rm"><div class="t">roadmap</div><div>Shipped &nbsp;·&nbsp; <b>21 Dec 2026</b> &nbsp;·&nbsp; <span class="c">noirstark.com/openapi.json</span></div></div>
+</div><div class="spec">
+<div class="hd"><span>openapi.json · 3.1.0 · NoirStark matcher API</span><span>0.1.0</span></div>
+<div class="row"><span><span class="m">GET</span><span class="pth">/v1/health</span></span><span class="op">health · up, batchMs, jitterMs, batches</span></div>
+<div class="row"><span><span class="m">GET</span><span class="pth">/v1/pubkey</span></span><span class="op">pubkey · the X25519 key you seal to</span></div>
+<div class="row"><span><span class="m">GET</span><span class="pth">/v1/pairs</span></span><span class="op">pairs · poseidon ids the contract knows</span></div>
+<div class="row"><span><span class="m">GET</span><span class="pth">/v1/batches</span></span><span class="op">batches · counts and tx hashes only</span></div>
+<div class="row"><span><span class="m">POST</span><span class="pth">/v1/orders</span></span><span class="op">placeOrder · Envelope → 201 Placed</span></div>
+<div class="row"><span><span class="m">GET</span><span class="pth">/v1/orders/{id}</span></span><span class="op">orderStatus · needs ?view=</span></div>
+<div class="row"><span><span class="m">POST</span><span class="pth">/v1/orders/{id}/cancel</span></span><span class="op">cancelOrder · needs the view key</span></div>
+<div class="nt">schemas: Health · Pubkey · Pair · Batch · <b>Intent</b> (SNIP-12, Poseidon) · <b>Envelope</b> (v, epk, iv, ct) · Placed · OrderStatus · Error &nbsp;·&nbsp; no securitySchemes: <b>there is nothing to log into</b></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">www.noirstark.com/openapi.json</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

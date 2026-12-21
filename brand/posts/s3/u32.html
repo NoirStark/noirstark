@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 680px;gap:72px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:80px}.p{margin-top:26px;font-size:19px;max-width:600px}
+.rq{font-family:"Spline Sans Mono",monospace;display:grid;gap:12px}
+.rq > div{border:1px solid rgba(237,235,245,.14);background:#090924;padding:18px 24px;font-size:14px;line-height:1.7;color:#A9ACC9}
+.rq small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:8px}
+.rq .m{color:#EC796B}.rq .w{color:#fff}.rq .bad{color:#EC796B}.rq > div.ok{border-color:#EC796B}.rq > div.ok small{color:#EC796B}
+.rq .k{color:#6F73A0;font-size:12.5px;margin-top:8px;line-height:1.65}.rq .k b{color:#fff;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">matcher · lib/book.js · 21 Dec 2026 · the view key</div>
+<div class="split"><div>
+<div class="h">Your order id<br><b>opens nothing.</b></div>
+<div class="p">The id you get back is a random UUID, and on its own it is useless. To read or cancel an order you present the <b>view key</b>: 128 random bits you generated and sealed inside the envelope. The matcher never asks who you are. It hashes both keys and compares them <b>byte by byte, in constant time</b>. Wrong key, and the order does not exist. On chain, cancelling needs no key at all: it is your account that signs.</div>
+</div><div class="rq">
+<div><small>without the key</small><span class="m">GET</span> /v1/orders/<span class="w">7c1e…a0f2</span><br>→ <span class="bad">404 { "error": "not found" }</span><div class="k">same answer for a wrong key and for an id that never existed · <b>no way to probe which ids are real</b></div></div>
+<div class="ok"><small>with the key</small><span class="m">GET</span> /v1/orders/<span class="w">7c1e…a0f2</span>?view=<span class="w">0x3b…91</span><br>→ 200 { pair, side, maxSize, remaining, cancelled, fills[] }<div class="k">sameKey(a, b): sha256 both · XOR every byte · OR the results · <b>no early exit</b>, so timing says nothing · the same gate guards POST …/cancel</div></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">viewKey · randomFelt · sameKey · book.status</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

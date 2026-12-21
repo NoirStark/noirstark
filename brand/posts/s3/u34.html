@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.h{font-size:92px;margin-top:30px;line-height:1.02}.p{margin-top:22px;font-size:18px;max-width:760px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;font-family:"Spline Sans Mono",monospace}
+.three div{border:1px solid rgba(237,235,245,.14);background:#090924;padding:16px 22px;font-size:12.5px;line-height:1.6;color:#A9ACC9}
+.three small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:10px}
+.three .big{font-size:26px;color:#fff;font-weight:500;margin-bottom:8px;line-height:1.1}.three .big i{font-style:normal;color:#EC796B}
+.three b{color:#fff;font-weight:500}.three div.us{border-color:#EC796B}.three div.us small{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">matcher · server.js · 21 Dec 2026 · what the API knows about you</div>
+<div class="h">An IP address,<br><b>for sixty seconds.</b></div>
+<div class="p">There is no signup, no API key, no session. The only thing the matcher keeps about a caller is a list of timestamps per IP, to refuse the sixty-first order in a minute. Entries older than sixty seconds are filtered out on the next call. Then the envelope, which it cannot read until it opens it, and the hash of a view key.</div>
+<div class="three">
+<div><small>the limiter</small><div class="big">60<i>/min</i></div>hits: Map&lt;ip, timestamps[]&gt; · filtered to the last 60 000 ms · in RAM · <b>never written anywhere</b></div>
+<div><small>the envelope</small><div class="big">64<i> KB</i></div>X25519 · HKDF · AES-256-GCM · the body is refused above 64 KB · CORS <b>*</b>, any origin, any browser</div>
+<div class="us"><small>never</small><div class="big">0<i> keys</i></div>no API key, no account, no cookie, no header to forge · <b>the spec has no securitySchemes</b> · your Starknet signature is the only identity, and the contract checks it, not us</div>
+</div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">limited(ip) · readBody · CORS *</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>
