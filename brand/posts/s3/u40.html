@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 680px;gap:72px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:80px}.p{margin-top:26px;font-size:19px;max-width:600px}
+.bars{font-family:"Spline Sans Mono",monospace;font-size:13px;color:#A9ACC9}
+.bars small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:14px}
+.bars .row{display:grid;grid-template-columns:120px 1fr 150px;gap:16px;align-items:center;margin:10px 0}
+.bars .nm{color:#fff}.bars .nm i{font-style:normal;display:block;color:#6F73A0;font-size:11px}
+.bars .tr{height:22px;background:rgba(237,235,245,.06);position:relative}
+.bars .tr i{position:absolute;left:0;top:0;bottom:0;background:#3F4270}.bars .tr b{position:absolute;top:0;bottom:0;background:#EC796B;width:3px}
+.bars .v{text-align:right;color:#fff;font-weight:500}.bars .v i{font-style:normal;color:#EC796B}
+.bars .nt{margin-top:22px;padding-top:16px;border-top:1px solid rgba(237,235,245,.12);font-size:12.5px;line-height:1.7;color:#6F73A0}.bars .nt b{color:#fff;font-weight:500}
+</style></head><body><div class="b">
+<div class="eyebrow">auction.js · allocate() · 21 Dec 2026 · the remainder</div>
+<div class="split"><div>
+<div class="h">Time buys you<br><b>one unit.</b></div>
+<div class="p">There is no time priority here: the heavy side fills pro-rata, every order the same fraction. But integers do not divide evenly. The floor leaves a remainder of a few base units, and those go <b>one unit each to the earliest arrivals</b>, so the totals match exactly. That is all being first is worth in this pool: <b>one unit of 10⁻¹⁸ STRK</b>.</div>
+</div><div class="bars">
+<small>three buyers of 100 units · sellers bring 200 · floor leaves 2</small>
+<div class="row"><div class="nm">buyer A<i>arrived first</i></div><div class="tr"><i style="width:66%"></i><b style="left:66%"></b></div><div class="v">66 <i>+ 1</i> = 67</div></div>
+<div class="row"><div class="nm">buyer B<i>second</i></div><div class="tr"><i style="width:66%"></i><b style="left:66%"></b></div><div class="v">66 <i>+ 1</i> = 67</div></div>
+<div class="row"><div class="nm">buyer C<i>third</i></div><div class="tr"><i style="width:66%"></i></div><div class="v">66</div></div>
+<div class="nt">alloc = floor(remaining · total ÷ sum) · left = total − Σ alloc · walk the orders in arrival order, <b>+1 unit each, round-robin</b>, until left is 0 · never above an order's own remaining · 67 + 67 + 66 = <b>200, exact</b></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">allocate(orders, total) · byTime · one unit at a time</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

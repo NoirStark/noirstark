@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 640px;gap:72px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:80px}.p{margin-top:26px;font-size:19px;max-width:600px}
+.lg{font-family:"Spline Sans Mono",monospace;font-size:14px;color:#A9ACC9;border:1px solid rgba(237,235,245,.14);background:#090924}
+.lg .hd{display:grid;grid-template-columns:1fr 1fr;padding:10px 24px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;border-bottom:1px solid rgba(237,235,245,.14)}
+.lg .r{display:grid;grid-template-columns:1fr 1fr;padding:12px 24px;border-bottom:1px solid rgba(237,235,245,.07)}
+.lg .r span:last-child{color:#fff;font-weight:500}.lg .r span:last-child i{font-style:normal;color:#6F73A0;font-weight:400;margin-left:10px;font-size:12px}
+.lg .nt{padding:14px 24px;font-size:12.5px;line-height:1.7;color:#6F73A0}.lg .nt b{color:#fff;font-weight:500}.lg .nt .c{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">pairs.json · auction.js · 21 Dec 2026 · minFill</div>
+<div class="split"><div>
+<div class="h">Nothing under<br><b>one STRK.</b></div>
+<div class="p">Pro-rata slices can get tiny. Each pair carries a minimum fill, and a slice below it is <b>skipped, not settled</b>: the order keeps its size and waits for the next cross. It saves everyone a leg that would cost more in gas than it moves. Below that, the contract has its own floor: a fill whose quote leg rounds to zero units dies as dust.</div>
+</div><div class="lg">
+<div class="hd"><span>pair</span><span>smallest fill</span></div>
+<div class="r"><span>STRK/ETH</span><span>1 STRK</span></div>
+<div class="r"><span>STRK/WBTC</span><span>1 STRK</span></div>
+<div class="r"><span>STRK/USDC</span><span>1 STRK<i>≈ 0.045 USDC</i></span></div>
+<div class="r"><span>ETH/USDC</span><span>0.001 ETH<i>≈ 1.5 USDC</i></span></div>
+<div class="r"><span>WBTC/USDC</span><span>0.0001 WBTC<i>≈ 4.7 USDC</i></span></div>
+<div class="nt">matcher: <b>if (size ≥ minFill)</b> push the fill, else skip the slice · contract: <span class="c">NOIR: dust</span> when quote_amount == 0 · the rounding we gave to the traders yesterday cannot swallow a whole fill</div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">minFillBase · size ≥ minFill · assert(quote_amt &gt; 0)</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

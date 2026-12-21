@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.h{font-size:78px}.p{margin-top:22px;font-size:18px;max-width:900px}
+.rm{margin-top:18px;font-family:"Spline Sans Mono",monospace;font-size:13.5px;color:#6F73A0;letter-spacing:.04em;line-height:1.9}
+.rm b{color:#fff;font-weight:500}.rm .c{color:#EC796B}
+.csv{margin-top:60px;font-family:"Spline Sans Mono",monospace;font-size:12.5px;border:1px solid rgba(237,235,245,.14);background:#090924;overflow:hidden}
+.csv .hd{display:flex;justify-content:space-between;padding:10px 20px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;border-bottom:1px solid rgba(237,235,245,.12)}
+.csv .ln{padding:9px 20px;white-space:normal;word-break:break-all;color:#A9ACC9;border-bottom:1px solid rgba(237,235,245,.06);line-height:1.5}
+.csv .ln:last-child{border-bottom:0}.csv .k{color:#EC796B}.csv .w{color:#fff}.csv .d{color:#6F73A0}
+</style></head><body><div class="b">
+<div class="eyebrow">Update 17 · Prints · 21 Dec 2026</div>
+<div class="h">Your fills, <b>as a file.</b></div>
+<div class="p">The prints page now hands you a CSV: every fill the contract ever emitted, with <b>full hashes and the raw integers</b> next to the formatted numbers. It is built in your browser from FillSettled events on a public RPC. Nothing in it comes from the matcher, and nothing from us.</div>
+<div class="rm">Shipped &nbsp;·&nbsp; <b>21 Dec 2026</b> &nbsp;·&nbsp; <span class="c">noirstark.com/prints · download CSV</span></div>
+<div class="csv">
+<div class="hd"><span>noirstark-fills.csv · built client-side · text/csv</span><span>11 columns</span></div>
+<div class="ln"><span class="k">settled_utc</span>,<span class="k">block</span>,<span class="k">pair</span>,<span class="k">size_base</span>,<span class="k">size_base_units</span>,<span class="k">price_quote_per_base</span>,<span class="k">price_x128</span>,<span class="k">batch_id</span>,<span class="k">buy_intent_hash</span>,<span class="k">sell_intent_hash</span>,<span class="k">tx_hash</span></div>
+<div class="ln"><span class="w">"2026-12-18 15:43"</span>,"19704724",<span class="w">"STRK/USDC"</span>,<span class="w">"40"</span>,"40000000000000000000",<span class="w">"0.041345"</span>,"14069283055486680049569685",<span class="w">"0x1a289d2c75e5a530b3e"</span>,<span class="d">"0x3319435294c6ca63b3808b7372992f6b59ab8d38175259feda787fc2f13ac28"</span>,<span class="d">"0xdc70b329443566ed9ad8976b9fd17d733c330e082901e9a218c8e4b886b30a"</span>,<span class="d">"0x32f9c5fdc1b95d1cb5b1838be58bf5fc5c7800c47654a04eb6dfe7ba7ead1e8"</span></div>
+<div class="ln d">one row per FillSettled event · the same number the contract measured against the oracle mid · intent hashes only, no addresses</div>
+</div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">starknet_getEvents · FillSettled · Blob · download</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

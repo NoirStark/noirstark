@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 660px;gap:72px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:80px}.p{margin-top:26px;font-size:19px;max-width:600px}
+.fl{font-family:"Spline Sans Mono",monospace;font-size:13.5px;color:#A9ACC9}
+.fl .st{display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(237,235,245,.1);line-height:1.6}
+.fl .st:last-child{border-bottom:0}
+.fl .n{font-size:22px;color:#3F4270;font-weight:500;line-height:1.1}.fl .st.go .n{color:#EC796B}
+.fl .t{color:#fff;font-size:15px;font-weight:500}.fl .t i{font-style:normal;color:#6F73A0;font-weight:400;font-size:13px;margin-left:10px}
+.fl .o{margin-top:4px}.fl .o b{color:#fff;font-weight:500}.fl .o .z{color:#EC796B}
+</style></head><body><div class="b">
+<div class="eyebrow">matcher · runBatch · 21 Dec 2026 · the quiet batches</div>
+<div class="split"><div>
+<div class="h">A quiet batch<br><b>leaves nothing.</b></div>
+<div class="p">Most crosses find nobody on the other side. When that happens the matcher does not send a transaction, does not emit an event, does not write a file. It just waits for the next draw. The chain only ever sees <b>batches that crossed</b>. There is no record of how many times the pool was empty, <b>and nobody can count them</b>.</div>
+</div><div class="fl">
+<div class="st"><div class="n">1</div><div><div class="t">draw<i>60 s ± 15 s after the previous cross</i></div><div class="o">sweep expired orders · for each pair: collect what is live</div></div></div>
+<div class="st"><div class="n">2</div><div><div class="t">fewer than two orders<i>orders.length &lt; 2</i></div><div class="o"><span class="z">continue</span> · no oracle read, no tx, no event, no file</div></div></div>
+<div class="st"><div class="n">3</div><div><div class="t">no crossing pair<i>fills.length === 0</i></div><div class="o">limits on the wrong side of the mid, or the same trader on both · <span class="z">continue</span> · same silence</div></div></div>
+<div class="st go"><div class="n">4</div><div><div class="t">at least one fill<i>settle_batch</i></div><div class="o">one transaction · <b>BatchSettled</b> + one <b>FillSettled</b> per fill · the batch file · the only trace a batch can leave</div></div></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">runBatch · continue · settle_batch</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

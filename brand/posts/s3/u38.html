@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 680px;gap:72px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:78px}.p{margin-top:26px;font-size:19px;max-width:600px}
+.ex{font-family:"Spline Sans Mono",monospace;display:grid;gap:12px}
+.ex > div{border:1px solid rgba(237,235,245,.14);background:#090924;padding:18px 24px;font-size:13.5px;line-height:1.65;color:#A9ACC9;display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.ex small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;margin-bottom:6px}
+.ex .px{font-size:24px;color:#fff;font-weight:500;line-height:1.1}.ex .px i{font-style:normal;display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6F73A0;margin-top:6px;font-weight:400}
+.ex b{color:#fff;font-weight:500}.ex .c{color:#EC796B}
+.ex > div.mid{grid-template-columns:1fr;text-align:center;padding:12px;background:#0d0d2e}.ex > div.mid .px{font-size:20px}.ex > div.mid .px i{display:inline;margin-left:10px}
+</style></head><body><div class="b">
+<div class="eyebrow">auction.js · eligible() · 21 Dec 2026 · the limit price</div>
+<div class="split"><div>
+<div class="h">Your limit is a veto,<br><b>not a price.</b></div>
+<div class="p">Every fill prints at the oracle mid. Your limit never sets the price; it only decides whether you take part. A buy limit at or above the mid is in, and fills at the mid, <b>never at your limit</b>. A limit below it is not rejected and gets no error: the order simply sits out that cross and <b>is tried again at every draw</b> until it fills or expires.</div>
+</div><div class="ex">
+<div><div class="px">0.0450<i>buy limit</i></div><div><small>in · fills at the mid</small>limit ≥ mid → eligible · you pay <b>0.044809</b>, not 0.0450 · the 0.000191 you were willing to give is never asked for</div></div>
+<div class="mid"><div class="px">0.044809<i>mid · STRK/USDC · Pragma</i></div></div>
+<div><div class="px">0.0440<i>buy limit</i></div><div><small>out · waits</small>limit &lt; mid → not eligible this cross · <span class="c">no rejection, no error</span> · live until expiry, checked again next draw · fills the first time the mid dips to 0.0440</div></div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">buy: limit ≥ mid · sell: limit ≤ mid · price = mid</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>
