@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{text-align:center;align-items:center}
+.eyebrow{justify-content:center}.eyebrow::before{display:none}
+.h{font-size:56px}
+.g{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%}
+.c{background:#090924;border:1px solid rgba(237,235,245,.16);padding:30px 28px 26px;text-align:left}
+.c b{display:block;font-size:23px;font-weight:600;color:#fff;letter-spacing:-.02em;line-height:1.2}
+.c b s{color:#EC796B;text-decoration:line-through;text-decoration-thickness:2px}
+.c p{margin:10px 0 0;font-size:17.5px;line-height:1.5;color:#A9ACC9}
+.c code{display:block;margin-top:14px;font-family:"Spline Sans Mono",monospace;font-size:13px;color:#EC796B;letter-spacing:.04em}
+.foot{width:100%}
+</style>
+<div class="b">
+ <div class="eyebrow">noirstark · settlement.cairo</div>
+ <div class="h">Six things the matcher <b>cannot do.</b></div>
+ <div class="g">
+  <div class="c"><b><s>Settle</s> without your signature</b><p>Every fill carries the intent and its SNIP-12 signature; the contract asks your account if it is yours.</p><code>NOIR: buy signature</code></div>
+  <div class="c"><b><s>Fill</s> past your limit</b><p>The batch price must be at or below a buy limit and at or above a sell limit. No exceptions, no rounding in its favour.</p><code>NOIR: buy limit</code></div>
+  <div class="c"><b><s>Fill</s> away from the oracle</b><p>The contract reads the Pragma mid itself and checks the price sits inside 50 bps of it.</p><code>NOIR: off reference</code></div>
+  <div class="c"><b><s>Fill</s> more than you signed</b><p>A filled counter per intent hash. Partial fills add up; the sum can never pass max_size.</p><code>NOIR: buy overfill</code></div>
+  <div class="c"><b><s>Fill</s> a cancelled intent</b><p>cancel_intent flips a flag only your account can flip. The matcher's copy of your order stops mattering.</p><code>NOIR: buy cancelled</code></div>
+  <div class="c"><b><s>Fill</s> after your expiry</b><p>Block time against the expiry you signed. A late batch fails for that intent, with the whole tx reverting.</p><code>NOIR: buy expired</code></div>
+ </div>
+ <div class="foot"><span>contracts/src/settlement.cairo · <b>six asserts</b></span><span><b>the matcher proposes, the contract decides</b></span></div>
+</div>

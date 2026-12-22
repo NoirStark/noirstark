@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.flow{margin-top:40px;display:grid;grid-template-columns:repeat(5,1fr);gap:0 18px;align-items:start;position:relative}
+.n{background:#090924;border:1px solid rgba(237,235,245,.18);padding:18px 20px;font-size:17px;color:#A9ACC9;position:relative}
+.n b{display:block;color:#fff;font-weight:600;font-size:20px;margin-bottom:6px}
+.n .k{font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#EC796B;display:block;margin-bottom:10px}
+.n.on{border-color:#EC796B;box-shadow:0 0 0 1px #EC796B inset}
+.n::after{content:"";position:absolute;right:-18px;top:50%;width:18px;height:1px;background:rgba(237,235,245,.3)}
+.n.last::after{display:none}
+.side{margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:0 18px}
+.s{font-size:15px;color:#6F73A0;border-top:1px dashed rgba(237,235,245,.22);padding-top:12px;line-height:1.5}
+.s b{color:#A9ACC9;font-weight:600}
+.h{font-size:64px;text-align:right;margin-top:auto}
+.n{padding:22px 22px;font-size:18px}.n b{font-size:22px}.s{font-size:16px}
+</style>
+<div class="b">
+ <div class="eyebrow">noirstark · the life of an order</div>
+ <div class="flow">
+  <div class="n"><span class="k">0 · wire</span><b>Sealed</b>X25519 + AES-GCM to the matcher's key. Nothing readable in transit.</div>
+  <div class="n"><span class="k">1 · intake</span><b>Opened</b>Decrypted in RAM, six checks, a signed receipt back. Same hash twice: 409.</div>
+  <div class="n"><span class="k">2 · pool</span><b>Resting</b>Invisible to the chain and the API. Waits for the drawn close.</div>
+  <div class="n"><span class="k">3 · cross</span><b>Filled</b>At the oracle mid, pro-rata. Partial fills keep the rest resting.</div>
+  <div class="n on last"><span class="k">4 · starknet</span><b>Settled</b>The contract re-checks everything and moves the tokens. The only state on chain.</div>
+ </div>
+ <div class="side">
+  <div></div>
+  <div class="s"><b>Refused</b> · malformed, unknown pair, expired, duplicate</div>
+  <div class="s"><b>Cancelled</b> · with your view key, or on chain with cancel_intent</div>
+  <div class="s"><b>Expired</b> · skipped at every cross, deleted from RAM one hour later</div>
+  <div class="s"><b>Reverted</b> · one failed assert, no fill in that batch, order keeps resting</div>
+ </div>
+ <div class="h">Five states, <b>one on chain.</b></div>
+ <div class="foot" style="margin-top:30px"><span>docs/protocol.html · <b>sealed → opened → resting → filled → settled</b></span><span>the pool is ram, the fill is starknet</span></div>
+</div>

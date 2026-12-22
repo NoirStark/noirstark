@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{align-items:center;text-align:center;padding-top:80px}
+.eyebrow{justify-content:center}.eyebrow::before{display:none}
+.h{font-size:58px;margin-top:16px}
+.tk{margin-top:34px;width:760px;background:#F3F1FA;color:#15152b;font-family:"Spline Sans Mono",monospace;font-size:16px;line-height:1.7;text-align:left;padding:26px 34px 22px;position:relative;
+ -webkit-mask:radial-gradient(circle at 0 100%,transparent 9px,#000 9.5px) 0 0/22px 100% repeat-x, linear-gradient(#000 0 0);-webkit-mask-composite:source-in;mask-composite:intersect}
+.tk .t{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#EC796B;border-bottom:1px dashed rgba(21,21,43,.3);padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between}
+.tk .r{display:flex;gap:26px}.tk .r span:first-child{width:120px;color:#6F73A0}.tk .r b{font-weight:500;color:#15152b}
+.tk .vf{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(21,21,43,.3);font-size:13.5px;color:#3c3f66}
+.p{margin-top:26px;max-width:900px}
+.foot{width:100%}
+</style>
+<div class="b">
+ <div class="eyebrow">update 20 · window receipts · 22 dec 2026</div>
+ <div class="h">A receipt that <b>names the window.</b></div>
+ <div class="tk">
+  <div class="t"><span>noirstark · receipt</span><span>POST /v1/orders · 201</span></div>
+  <div class="r"><span>hash</span><b>0x1b7a526d4da89b0943bf6892defea9b81d8…229ea</b></div>
+  <div class="r"><span>receivedAt</span><b>1797978687872 · 22 Dec 2026 21:51:27.872 UTC</b></div>
+  <div class="r"><span>window</span><b>0x92c929195888dbdf21ee4fa0deb9287e… · the open window's commit</b></div>
+  <div class="r"><span>sig</span><b>ed25519 · 64 bytes · key in GET /v1/pubkey</b></div>
+  <div class="vf">verify: Ed25519(receiptKey) over "noirstark/receipt/v1|hash|receivedAt|window"</div>
+ </div>
+ <p class="p">Every accepted order now comes back signed: its hash, the millisecond it arrived, and the commitment of the window it entered. When that window is revealed, the receipt proves you were in before the close was fixed.</p>
+ <div class="foot"><span>noirstark.com/docs/api.html · <b>receipt in every 201</b></span><span>example values · ed25519</span></div>
+</div>

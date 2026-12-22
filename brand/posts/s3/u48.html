@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.h{font-size:54px;text-align:right}
+.clocks{margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;align-items:start}
+.c{text-align:center}
+.ring{width:250px;height:250px;border-radius:50%;margin:0 auto;position:relative;background:conic-gradient(#EC796B var(--a),rgba(237,235,245,.12) 0)}
+.ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#050512}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:200;letter-spacing:-.04em;color:#fff;z-index:1;text-align:center;line-height:1.1}
+.ring span b{font-weight:700}
+.c .t{margin-top:18px;font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:#EC796B}
+.c p{margin:10px auto 0;font-size:16.5px;line-height:1.5;color:#A9ACC9;max-width:270px}
+.c p b{color:#EDEBF5;font-weight:600}
+</style>
+<div class="b">
+ <div class="top"><div class="eyebrow">noirstark · four clocks</div><div class="h">Four clocks, <b>one referee.</b></div></div>
+ <div class="clocks">
+  <div class="c"><div class="ring" style="--a:25%"><span>60 s<br><b>± 15</b></span></div><div class="t">the cross</div><p>Scheduled after the previous one, the exact second <b>drawn and committed</b>, revealed after.</p></div>
+  <div class="c"><div class="ring" style="--a:60%"><span>≤ 3 600 s</span></div><div class="t">oracle age</div><p>Pragma medians older than an hour, or with fewer than <b>3 sources</b>, make the contract refuse the fill.</p></div>
+  <div class="c"><div class="ring" style="--a:85%"><span>15 min<br><b>→ 24 h</b></span></div><div class="t">your expiry</div><p>You choose it when you sign. The contract reads it back: <b>expired means no fill</b>, whatever the matcher says.</p></div>
+  <div class="c"><div class="ring" style="--a:100%"><span>+ 3 600 s</span></div><div class="t">sweep</div><p>One hour after expiry the intent is <b>deleted from RAM</b>. Nothing is archived; there is no disk to archive to.</p></div>
+ </div>
+ <div class="foot"><span>settlement.cairo · pragma_oracle.cairo · matcher/lib/book.js</span><span><b>the contract keeps the time</b></span></div>
+</div>

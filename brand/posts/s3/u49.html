@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.steps{margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(237,235,245,.18)}
+.st{padding:0 28px 0 0;position:relative}
+.st::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:#EC796B}
+.st.o::before{background:#050512;border:2px solid #EC796B;width:11px;height:11px;top:5px}
+.st .k{font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:#EC796B;margin:40px 0 12px}
+.st b{display:block;font-size:30px;font-weight:600;color:#fff;letter-spacing:-.02em;margin-bottom:10px}
+.st p{margin:0;font-size:19.5px;line-height:1.55;color:#A9ACC9}
+.st code{display:block;margin-top:16px;font-family:"Spline Sans Mono",monospace;font-size:15px;color:#6F73A0;text-transform:none}
+.h{font-size:58px;text-align:center;margin-top:auto;padding-top:30px}
+</style>
+<div class="b">
+ <div class="eyebrow">noirstark · the committed draw, step by step</div>
+ <div class="steps">
+  <div class="st"><div class="k">1 · before</div><b>Draw the seed</b><p>32 random bytes. The wait until the close is a pure function of them.</p><code>wait = 60 s + (sha256(seed‖"wait") mod 30 001) − 15 s</code></div>
+  <div class="st"><div class="k">2 · open</div><b>Serve the commitment</b><p>Only sha256(seed) is public while orders arrive. Every receipt names it.</p><code>GET /v1/draw → { commit }</code></div>
+  <div class="st"><div class="k">3 · close</div><b>Cross at wait(seed)</b><p>The window shuts when the seed said it would. Nobody could read that second, not even from the matcher's API.</p><code>batch · settle_batch on chain</code></div>
+  <div class="st o"><div class="k">4 · after</div><b>Reveal the seed</b><p>Seed, wait, opened and closed times go public. Recompute both hashes; compare with the close you saw.</p><code>GET /v1/draw → { revealed[] }</code></div>
+ </div>
+ <div class="h">Fixed before, <b>shown after.</b></div>
+ <div class="foot" style="margin-top:28px"><span>noirstark.com/status · <b>recomputed in your browser every minute</b></span><span>matcher/lib/draw.js</span></div>
+</div>

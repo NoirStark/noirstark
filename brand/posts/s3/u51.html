@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.wrap{flex:1;margin-top:10px;display:grid;grid-template-columns:1fr 520px 1fr;gap:40px;align-items:center}
+.js{background:#090924;border:1px solid rgba(237,235,245,.16);padding:30px 34px;font-family:"Spline Sans Mono",monospace;font-size:20px;line-height:2.1;color:#A9ACC9}
+.js .k{color:#EC796B}.js .v{color:#fff}.js .c{color:#6F73A0;font-size:14px}
+.ann{font-size:17px;line-height:1.55;color:#A9ACC9}.ann b{display:block;color:#fff;font-weight:600;font-family:"Spline Sans Mono",monospace;font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.ann+.ann{margin-top:34px}
+.l{text-align:right}
+.h{font-size:56px;padding-top:10px}
+</style>
+<div class="b">
+ <div class="eyebrow">noirstark · sdk/seal.js · what travels on the wire</div>
+ <div class="wrap">
+  <div class="l">
+   <div class="ann"><b>v</b>Envelope version. The matcher refuses anything it does not know how to open.</div>
+   <div class="ann"><b>epk</b>A one-time X25519 public key, generated for this envelope only. The matching private key is thrown away after sealing.</div>
+  </div>
+  <div class="js">{<br>&nbsp;&nbsp;<span class="k">"v"</span>: <span class="v">1</span>,<br>&nbsp;&nbsp;<span class="k">"epk"</span>: <span class="v">"…"</span> <span class="c">// 32 bytes</span><br>&nbsp;&nbsp;<span class="k">"iv"</span>: <span class="v">"…"</span> <span class="c">// 12 bytes</span><br>&nbsp;&nbsp;<span class="k">"ct"</span>: <span class="v">"…"</span> <span class="c">// AES-256-GCM</span><br>}</div>
+  <div>
+   <div class="ann"><b>iv</b>Twelve random bytes. Never reused, because the key is never reused either.</div>
+   <div class="ann"><b>ct</b>{ intent, signature, viewKey }, encrypted with a key that only epk and the matcher's private key can derive, through HKDF-SHA256. The tag inside catches any edit in transit.</div>
+  </div>
+ </div>
+ <div class="h">Four fields. <b>Nothing readable.</b></div>
+ <div class="foot" style="margin-top:26px"><span>sdk/seal.js · <b>runs unchanged in the browser and in node</b></span><span>x25519 · hkdf-sha256 · aes-256-gcm</span></div>
+</div>

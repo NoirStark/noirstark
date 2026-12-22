@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{flex-direction:row;align-items:stretch;gap:60px}
+.num{flex:0 0 640px;display:flex;align-items:center}
+.num span{font-size:400px;line-height:.9;font-weight:200;letter-spacing:-.07em;color:#EC796B;margin-left:-.06em}
+.col{flex:1;display:flex;flex-direction:column;text-align:right;align-items:flex-end}
+.eyebrow{flex-direction:row-reverse}
+.h{font-size:60px}
+.p{margin-top:22px;max-width:620px}
+.m{font-family:"Spline Sans Mono",monospace;font-size:17px;color:#A9ACC9;margin-top:30px;background:#090924;border:1px solid rgba(237,235,245,.16);padding:16px 22px;text-transform:none}
+.m b{color:#fff;font-weight:500}.m i{color:#EC796B;font-style:normal}
+.foot{position:absolute;left:120px;right:120px;bottom:90px;text-align:left}
+</style>
+<div class="b">
+ <div class="num"><span>409</span></div>
+ <div class="col">
+  <div class="eyebrow">update 21 · replay guard · 22 dec 2026</div>
+  <div class="h">One hash, <b>one order.</b></div>
+  <p class="p">A replayed envelope could rest twice and trip the overfill check for the whole batch. Now the second copy never enters: the matcher keeps one order per intent hash and answers the repeat with a 409.</p>
+  <div class="m">POST /v1/orders<br><b>409</b> { "error": <i>"duplicate"</i> }</div>
+ </div>
+ <div class="foot"><span>matcher/lib/book.js · <b>one intent hash, one slot</b></span><span>freed on sweep · 409 conflict</span></div>
+</div>
