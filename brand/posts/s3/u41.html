@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base3.css"><style>
+.split{display:grid;grid-template-columns:1fr 720px;gap:70px;flex:1;align-items:center;margin-top:6px}
+.h{font-size:80px}.p{margin-top:24px;font-size:18.5px;max-width:580px}
+.st{display:grid;grid-template-columns:repeat(3,auto);gap:34px;margin-top:30px;font-family:"Spline Sans Mono",monospace;justify-content:start}
+.st div{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0}.st b{display:block;font-size:30px;color:#fff;font-weight:500;letter-spacing:0;margin-bottom:6px}
+.term{font-family:"Spline Sans Mono",monospace;font-size:13.5px;line-height:1.75;color:#A9ACC9;border:1px solid rgba(237,235,245,.14);background:#090924;padding:20px 26px}
+.term .hd{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;border-bottom:1px solid rgba(237,235,245,.12);padding-bottom:10px;margin-bottom:12px}
+.term .c{color:#fff}.term .c:before{content:"$ ";color:#EC796B}.term .o{color:#6F73A0;padding-left:16px}.term .o b{color:#EC796B;font-weight:500}.term .g{margin-top:10px}
+</style></head><body><div class="b">
+<div class="eyebrow">github.com/NoirStark/noirstark · 22 Dec 2026 · open source · MIT</div>
+<div class="split"><div>
+<div class="h">Clone it.<br><b>Run the pool.</b></div>
+<div class="p">The whole dark pool fits on a laptop. Contracts, matcher, SDK, MCP server, terminal, and a script that deploys everything to a local Starknet node and trades through it end to end. <b>Fifty-one tests</b>, every one of them yours to run. Nothing in production that is not in the repo.</div>
+<div class="st"><div><b>87</b>commits since 6 Dec</div><div><b>43</b>in the last week</div><div><b>1 585</b>lines of Cairo</div></div>
+</div><div class="term">
+<div class="hd"><span>README · Run it</span><span>macOS · Linux</span></div>
+<div class="c">git clone https://github.com/NoirStark/noirstark</div>
+<div class="c">cd contracts &amp;&amp; scarb build &amp;&amp; scarb test</div>
+<div class="o">Tests: <b>32 passed</b>, 0 failed · incl. SNIP-12 hash parity with starknet.js</div>
+<div class="c g">cd sdk &amp;&amp; npm test · cd mcp &amp;&amp; npm test · cd matcher &amp;&amp; npm test</div>
+<div class="o">pass <b>8</b> · pass <b>4</b> · pass <b>7</b> · auction, pairs, settle, sealing, tools</div>
+<div class="c g">starknet-devnet --seed 0 &amp;&amp; node deploy/deploy.mjs devnet</div>
+<div class="c">node matcher/server.js &amp;&amp; node deploy/e2e.mjs</div>
+<div class="o">deposit → seal → cross → <b>settle_batch</b> on your own node → claim</div>
+</div></div>
+<div class="foot"><span>Starknet mainnet · <b style="text-transform:none">contracts · matcher · sdk · mcp · app · deploy</b></span><span>github.com/NoirStark/noirstark</span></div></div></body></html>

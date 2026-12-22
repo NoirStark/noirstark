@@ -23,7 +23,7 @@ fonts/       Manrope + Spline Sans Mono (variable)
 ```bash
 # contracts
 curl --proto '=https' --tlsv1.2 -sSf https://docs.swmansion.com/scarb/install.sh | sh
-cd contracts && scarb build && scarb test        # 12 tests, incl. SNIP-12 hash parity with starknet.js
+cd contracts && scarb build && scarb test        # 32 tests, incl. SNIP-12 hash parity with starknet.js
 
 # sdk + matcher + mcp
 cd sdk && npm i && npm test
