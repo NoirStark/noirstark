@@ -25,8 +25,8 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | Prints page: every fill downloadable as CSV, full hashes and raw integers, built in the browser from the chain, 21 Dec 2026 | [prints](../prints) |
 | llms.txt: the project in one plain-text file for agents and crawlers, 21 Dec 2026 | [llms.txt](https://www.noirstark.com/llms.txt) |
 | Committed draw: the second each batch closes is derived from a seed the matcher commits to before the window opens and reveals after the close. Anyone can recompute it; the status page does, 22 Dec 2026 | [draw](https://matcher-production-5790583a.up.railway.app/v1/draw) · [status](../status) |
-| Window receipts: every accepted order comes back with an Ed25519-signed statement of its hash, its arrival time and the commitment of the window it entered. `sdk/receipt.js` verifies it in the browser, 23 Dec 2026 | [API](api.html) · [sdk](https://github.com/NoirStark/noirstark/tree/main/sdk) |
-| Replay guard: a second envelope with the same intent hash is refused with 409 instead of resting twice, 23 Dec 2026 | [API](api.html) |
+| Window receipts: every accepted order comes back with an Ed25519-signed statement of its hash, its arrival time and the commitment of the window it entered. `sdk/receipt.js` verifies it in the browser, 22 Dec 2026 | [API](api.html) · [sdk](https://github.com/NoirStark/noirstark/tree/main/sdk) |
+| Replay guard: a second envelope with the same intent hash is refused with 409 instead of resting twice, 22 Dec 2026 | [API](api.html) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now
