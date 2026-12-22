@@ -2,8 +2,12 @@
 import { createHash } from 'node:crypto';
 
 export class Book {
-  constructor() { this.orders = new Map(); this.batches = []; }
-  add(order) { this.orders.set(order.id, order); return order; }
+  constructor() { this.orders = new Map(); this.byHash = new Map(); this.batches = []; }
+  /** One intent hash, one order: a replayed envelope is refused instead of resting twice. */
+  add(order) {
+    if (this.byHash.has(order.hash)) throw new Error('duplicate');
+    this.orders.set(order.id, order); this.byHash.set(order.hash, order.id); return order;
+  }
   get(id) { return this.orders.get(id); }
   live(now = Math.floor(Date.now() / 1000)) {
     return [...this.orders.values()].filter((o) => !o.cancelled && BigInt(o.remaining) > 0n && Number(o.intent.expiry) > now);
@@ -16,10 +20,10 @@ export class Book {
   status(id, viewKey) {
     const o = this.orders.get(id);
     if (!o || !sameKey(o.viewKey, viewKey)) return null;
-    return { id, pair: o.pair, side: o.intent.side, maxSize: String(o.intent.maxSize), remaining: String(o.remaining), cancelled: !!o.cancelled, fills: o.fills ?? [] };
+    return { id, pair: o.pair, side: o.intent.side, maxSize: String(o.intent.maxSize), remaining: String(o.remaining), cancelled: !!o.cancelled, window: o.window ?? null, fills: o.fills ?? [] };
   }
   sweep(now = Math.floor(Date.now() / 1000)) {
-    for (const [id, o] of this.orders) if (Number(o.intent.expiry) + 3600 < now) this.orders.delete(id);
+    for (const [id, o] of this.orders) if (Number(o.intent.expiry) + 3600 < now) { this.orders.delete(id); this.byHash.delete(o.hash); }
   }
 }
 

@@ -13,6 +13,7 @@ import { loadPairs } from './lib/pairs.js';
 import { Book } from './lib/book.js';
 import { settle } from './lib/settle.js';
 import { newDraw } from './lib/draw.js';
+import { receiptKeyFrom, receiptPublicHex, signReceipt } from './lib/receipt.js';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const BATCH_MS = Number(process.env.BATCH_MS ?? 60_000);
@@ -35,6 +36,8 @@ const chainId = shortString.encodeShortString(pairs[0]?.network ?? 'SN_MAIN');
 let sealKey;
 if (process.env.SEAL_PRIVATE_JWK) sealKey = { publicKey: process.env.SEAL_PUBLIC_KEY, privateJwk: JSON.parse(process.env.SEAL_PRIVATE_JWK) };
 else { sealKey = await generateSealKeypair(); console.warn('[noir] ephemeral seal key (set SEAL_PRIVATE_JWK for a stable one)'); }
+// window receipts are signed with an Ed25519 key derived from the seal key (stable whenever the seal key is)
+const receiptKey = receiptKeyFrom(sealKey.privateJwk); const receiptPub = receiptPublicHex(receiptKey);
 
 const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS' }); res.end(JSON.stringify(body, (_, v) => (typeof v === 'bigint' ? v.toString() : v))); };
 const readBody = (req) => new Promise((ok, ko) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 64_000) ko(new Error('too large')); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch (e) { ko(e); } }); });
@@ -63,7 +66,7 @@ const server = createServer(async (req, res) => {
     if (req.method === 'OPTIONS') return json(res, 204, {});
     // health carries no resting-intent count: whether anyone is in the pool is not served
     if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, jitterMs: JITTER_MS, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
-    if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null });
+    if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null, receiptKey: receiptPub });
     if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
     if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes
     // the open window's commitment and the last revealed draws: seed, wait, opened and closed times
@@ -73,8 +76,11 @@ const server = createServer(async (req, res) => {
       const env = await readBody(req);
       const payload = await open(env, sealKey.privateJwk);
       const v = validate(payload);
-      const order = book.add({ id: randomUUID(), receivedAt: Date.now(), pair: v.pair.id, intent: v.intent, signature: v.signature, viewKey: v.viewKey, hash: v.hash, remaining: BigInt(v.intent.maxSize), fills: [] });
-      return json(res, 201, { id: order.id, hash: v.hash, nextBatchWithin: BATCH_MS + JITTER_MS });
+      if (book.byHash.has(v.hash)) return json(res, 409, { error: 'duplicate' }); // same intent already resting
+      const order = book.add({ id: randomUUID(), receivedAt: Date.now(), pair: v.pair.id, intent: v.intent, signature: v.signature, viewKey: v.viewKey, hash: v.hash, remaining: BigInt(v.intent.maxSize), fills: [], window: draw.commit });
+      // signed statement: this hash was received at this time while this window's commitment was open
+      const receipt = signReceipt(receiptKey, { hash: v.hash, receivedAt: order.receivedAt, window: draw.commit });
+      return json(res, 201, { id: order.id, hash: v.hash, nextBatchWithin: BATCH_MS + JITTER_MS, receipt });
     }
     const m = url.pathname.match(/^\/v1\/orders\/([0-9a-f-]+)(\/cancel)?$/);
     if (m && req.method === 'GET') { const s = book.status(m[1], url.searchParams.get('view')); return s ? json(res, 200, s) : json(res, 404, { error: 'not found' }); }

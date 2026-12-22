@@ -181,7 +181,7 @@ server.registerTool('place_order', { title: 'Place a sealed order', description:
     const envelope = await seal({ intent: p.intent, signature, viewKey }, k.publicKey);
     const r = await api('/v1/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(envelope) });
     return {
-      order_id: r.id, view_key: viewKey, intent_hash: h, next_batch_within_s: Math.round((r.nextBatchWithin ?? 0) / 1000),
+      order_id: r.id, view_key: viewKey, intent_hash: h, next_batch_within_s: Math.round((r.nextBatchWithin ?? 0) / 1000), receipt: r.receipt ?? null,
       pair: p.pair.symbol, side: a.side, size: `${fromUnits(p.sizeU, p.pair.base.decimals)} ${p.pair.base.symbol}`,
       worst_price: `${pricePretty(p.limit, p.pair)} ${p.pair.quote.symbol}`, expires: new Date(p.expiry * 1000).toISOString(),
       sealed_to: short(k.publicKey), note: 'sealed: only the matcher can open it. Use order_status with the view_key.',

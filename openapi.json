@@ -51,6 +51,7 @@
         "responses": {
           "201": { "description": "queued for the next cross", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Placed" } } } },
           "400": { "$ref": "#/components/responses/Error" },
+          "409": { "description": "duplicate: an order with the same intent hash is already resting", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
           "429": { "description": "rate limited", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
         }
       }
@@ -123,7 +124,8 @@
           "chainId": { "type": "string", "description": "0x534e5f4d41494e = SN_MAIN" },
           "domain": { "type": "string", "const": "NoirStark", "description": "SNIP-12 domain name" },
           "mode": { "type": "string", "enum": ["account", "strk20"] },
-          "helper": { "type": ["string", "null"], "description": "NoirSettlement address in account mode" }
+          "helper": { "type": ["string", "null"], "description": "NoirSettlement address in account mode" },
+          "receiptKey": { "type": "string", "description": "Ed25519 public key (32 bytes, 0x-hex) that signs window receipts" }
         }
       },
       "Token": { "type": "object", "properties": { "symbol": { "type": "string" }, "address": { "type": "string" }, "decimals": { "type": "integer" } } },
@@ -172,14 +174,26 @@
         }
       },
       "Placed": {
-        "type": "object", "required": ["id", "hash", "nextBatchWithin"],
+        "type": "object", "required": ["id", "hash", "nextBatchWithin", "receipt"],
         "properties": {
           "id": { "type": "string", "format": "uuid" },
           "hash": { "type": "string", "description": "SNIP-12 message hash of the intent; the key the contract tracks fills and cancels under" },
-          "nextBatchWithin": { "type": "integer", "description": "upper bound in ms until the next cross; the actual second is drawn" }
+          "nextBatchWithin": { "type": "integer", "description": "upper bound in ms until the next cross; the actual second is drawn" },
+          "receipt": { "$ref": "#/components/schemas/Receipt" }
+        }
+      },
+      "Receipt": {
+        "type": "object", "required": ["hash", "receivedAt", "window", "sig"],
+        "description": "Signed statement: this intent hash was received at receivedAt while the window committed to `window` was open. Verify: Ed25519(receiptKey) over utf8 \"noirstark/receipt/v1|<hash>|<receivedAt>|<window>\". With /v1/draw's reveal of that window, it shows the order was in before the close was fixed... and before it was known.",
+        "properties": {
+          "hash": { "type": "string" },
+          "receivedAt": { "type": "integer", "description": "ms since epoch" },
+          "window": { "type": "string", "description": "commitment (sha256 of the seed) of the window that was open" },
+          "sig": { "type": "string", "description": "Ed25519 signature, 64 bytes, 0x-hex" }
         }
       },
       "OrderStatus": {
+        "description": "window = commitment of the window the order was received in",
         "type": "object",
         "properties": {
           "id": { "type": "string", "format": "uuid" },

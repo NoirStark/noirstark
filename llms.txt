@@ -28,6 +28,7 @@ Live since 8 Dec 2026. Unaudited v0. The settlement contract has no upgrade path
 ## Verify it
 
 - Status: https://www.noirstark.com/status (checks run in your browser, seven against the chain, seven against the matcher).
+- Receipts: POST /v1/orders returns an Ed25519-signed receipt (hash, receivedAt, window commitment); key in GET /v1/pubkey as receiptKey; verify with sdk/receipt.js.
 - Draw: https://matcher-production-5790583a.up.railway.app/v1/draw (the close of each batch is committed before the window opens and revealed after; recompute sha256(seed) and the wait yourself).
 - Prints: https://www.noirstark.com/prints (every fill read from FillSettled events, CSV download).
 - Source: https://github.com/NoirStark/noirstark (MIT).
