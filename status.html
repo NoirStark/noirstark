@@ -240,7 +240,7 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
     const now = new Date().toISOString().slice(11, 19) + ' UTC';
     document.getElementById('at').textContent = `checked at ${now}`;
     v.className = '';
-    if (!bad) v.innerHTML = 'All <b>thirteen</b> checks pass<span class="dot">.</span>';
+    if (!bad) v.innerHTML = 'All <b>fourteen</b> checks pass<span class="dot">.</span>';
     else if (matchBad && !chainBad) v.innerHTML = 'Chain fine<span class="dot">.</span><br><b>Matcher degraded.</b>';
     else if (chainBad && !matchBad) v.innerHTML = 'Matcher up<span class="dot">.</span><br><b>Chain read failed.</b>';
     else v.innerHTML = `<b>${bad}</b> check${bad === 1 ? '' : 's'} failing<span class="dot">.</span>`;
