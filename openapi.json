@@ -36,6 +36,13 @@
         "responses": { "200": { "description": "ok", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Batch" } } } } } }
       }
     },
+    "/v1/draw": {
+      "get": {
+        "operationId": "draw", "summary": "Commitment to the open window's close, and the last revealed draws",
+        "description": "The second a batch closes is derived from a 32-byte seed the matcher draws before the window opens. While the window is open only sha256(seed) is served; after the close the seed, the wait it encodes and the observed open/close times are revealed. wait = batchMs + (first 8 bytes of sha256(seed || \"wait\") mod (2*jitterMs+1)) - jitterMs. Recompute both and compare closedAt - openedAt with waitMs: the matcher cannot move a close after seeing an order.",
+        "responses": { "200": { "description": "ok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Draw" } } } } }
+      }
+    },
     "/v1/orders": {
       "post": {
         "operationId": "placeOrder", "summary": "Submit a sealed intent",
@@ -84,9 +91,29 @@
         "properties": {
           "ok": { "type": "boolean" },
           "batchMs": { "type": "integer", "description": "nominal batch period in ms (60000)" },
-          "jitterMs": { "type": "integer", "description": "each cross is scheduled batchMs ± a draw of up to jitterMs after the previous one; the draw is never served" },
+          "jitterMs": { "type": "integer", "description": "each cross is scheduled batchMs ± a draw of up to jitterMs after the previous one; the draw is committed in /v1/draw and revealed after the close" },
           "batches": { "type": "integer", "description": "settled since the process started" },
           "up": { "type": "integer", "description": "seconds since the process started" }
+        }
+      },
+      "Draw": {
+        "type": "object", "required": ["commit", "openedAt", "batchMs", "jitterMs", "revealed"],
+        "properties": {
+          "commit": { "type": "string", "description": "sha256 of the seed behind the open window's close, 0x-hex" },
+          "openedAt": { "type": "integer", "description": "ms since epoch when the open window started (the previous close)" },
+          "batchMs": { "type": "integer" },
+          "jitterMs": { "type": "integer" },
+          "revealed": { "type": "array", "description": "last 50 closed windows, oldest first", "items": { "$ref": "#/components/schemas/RevealedDraw" } }
+        }
+      },
+      "RevealedDraw": {
+        "type": "object", "required": ["commit", "seed", "waitMs", "openedAt", "closedAt"],
+        "properties": {
+          "commit": { "type": "string", "description": "the commitment that was served while the window was open" },
+          "seed": { "type": "string", "description": "32 bytes, 0x-hex; sha256(seed) must equal commit" },
+          "waitMs": { "type": "integer", "description": "the wait derived from the seed; closedAt - openedAt lands within a few seconds of it" },
+          "openedAt": { "type": "integer" },
+          "closedAt": { "type": "integer" }
         }
       },
       "Pubkey": {

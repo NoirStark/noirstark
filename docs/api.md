@@ -23,6 +23,7 @@ Every response is JSON. Errors are `{ "error": "…" }` with a 4xx status. Machi
 | GET | `/v1/pubkey` | `{ publicKey, chainId, domain, mode, helper }` · publicKey is the X25519 key you seal to, helper is the settlement contract |
 | GET | `/v1/pairs` | `[{ id, symbol, base, quote, minFillBase }]` · id is the pair felt used inside intents |
 | GET | `/v1/batches` | last 50 settled batches: `[{ batchId, pair, fills, ts, mode, txHash }]` · counts and hashes only, never sizes |
+| GET | `/v1/draw` | `{ commit, openedAt, batchMs, jitterMs, revealed[] }` · commit = sha256 of the seed behind the open window's close; revealed = last 50 closed windows with `seed, waitMs, openedAt, closedAt`. Recompute `sha256(seed)` and `waitMs = batchMs + (sha256(seed‖"wait")[0..8] mod (2·jitterMs+1)) − jitterMs`, then compare `closedAt − openedAt` with it: the close was fixed before any order of that window arrived |
 | POST | `/v1/orders` | body = sealed envelope · returns `{ id, hash, nextBatchWithin }` · nextBatchWithin = upper bound in ms, the actual second is drawn |
 | GET | `/v1/orders/:id?view=<viewKey>` | `{ id, pair, side, maxSize, remaining, cancelled, fills[] }` · needs the view key you sealed in |
 | POST | `/v1/orders/:id/cancel` | body `{ viewKey }` · stops the matcher from crossing it. To make it dead on chain, call `cancel_intent` on the contract |

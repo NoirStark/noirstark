@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NoirStark · Status</title>
-<meta name="description" content="Is NoirStark up? Thirteen checks run in your browser against Starknet mainnet and the public matcher API. Every row says where it was read. No hand-set badges.">
+<meta name="description" content="Is NoirStark up? Fourteen checks run in your browser against Starknet mainnet and the public matcher API. Every row says where it was read. No hand-set badges.">
 <link rel="icon" type="image/png" href="brand/favicon-64.png">
 <style>
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope-var.woff2) format("woff2")}
@@ -71,9 +71,9 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
 
 <header>
   <div>
-    <div class="eyebrow"><span>Status · Starknet mainnet</span><span class="at" id="at">running 13 checks…</span></div>
+    <div class="eyebrow"><span>Status · Starknet mainnet</span><span class="at" id="at">running 14 checks…</span></div>
     <h1 class="wait" id="verdict">Checking<b>.</b></h1>
-    <p class="lede">Thirteen checks, run by your browser, right now. Seven read the chain through a public RPC and <b>do not depend on us</b>. Six ask the matcher's public API and are marked as self-reported. Every row says where its number came from and links to the place you can read it yourself.</p>
+    <p class="lede">Fourteen checks, run by your browser, right now. Seven read the chain through a public RPC and <b>do not depend on us</b>. Seven ask the matcher's public API and are marked as self-reported. Every row says where its number came from and links to the place you can read it yourself.</p>
   </div>
   <div class="tally" id="tally"><div>chain <b>—</b></div><div>matcher <b>—</b></div><div>next run <b id="next">—</b></div></div>
 </header>
@@ -164,6 +164,20 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
     clock: { n: 'Batch clock', s: 'interval and time to the next cross', go: 'raw', run: async (ctx) => {
       const h = ctx.health ?? (await api('/v1/health')).body; const ms = h.batchMs; const j = h.jitterMs ?? 0;
       return { state: ms === 60000 && j > 0 ? 'ok' : 'warn', value: `every <b>${ms / 1000} s ± ${j / 1000} s</b> · the second is <b>drawn</b>, not published`, sub: j > 0 ? 'each cross is scheduled after the previous one plus a random draw; nobody can time the last order into a batch' : 'no jitter: the close is predictable', href: `${API}/v1/health` }; } },
+    draw: { n: 'Committed draw', s: 'GET /v1/draw · seed, wait and close recomputed here', go: 'raw', run: async (ctx) => {
+      const { body } = await api('/v1/draw'); const h = ctx.health ?? {}; const ms = body.batchMs, j = body.jitterMs;
+      const sha = async (...parts) => { const n = parts.reduce((a, b) => a + b.length, 0); const buf = new Uint8Array(n); let o = 0; for (const b of parts) { buf.set(b, o); o += b.length; } return new Uint8Array(await crypto.subtle.digest('SHA-256', buf)); };
+      const hx = (u) => '0x' + Array.from(u, (b) => b.toString(16).padStart(2, '0')).join(''); const un = (s) => Uint8Array.from(s.slice(2).match(/../g), (x) => parseInt(x, 16));
+      const commitOk = /^0x[0-9a-f]{64}$/.test(body.commit);
+      const sameClock = h.batchMs == null || (h.batchMs === ms && h.jitterMs === j);
+      let good = 0; const rev = body.revealed ?? [];
+      for (const d of rev) {
+        const seed = un(d.seed); const c = hx(await sha(seed)); const w = await sha(seed, new TextEncoder().encode('wait'));
+        const u = new DataView(w.buffer).getBigUint64(0); const wait = j > 0 ? ms + Number(u % BigInt(2 * j + 1)) - j : ms;
+        if (c === d.commit && wait === d.waitMs && Math.abs(d.closedAt - d.openedAt - d.waitMs) <= 5000) good++;
+      }
+      const ok = commitOk && sameClock && good === rev.length;
+      return { state: ok ? 'ok' : 'bad', value: `commit <b>${esc(body.commit.slice(0, 8))}…${esc(body.commit.slice(-6))}</b> for the open window · <b>${good} / ${rev.length}</b> revealed draws recomputed and matched`, sub: rev.length ? 'for each closed window: sha256(seed) = commit, the wait derived from the seed = waitMs, and the observed close lands within 5 s of it' : 'no window has closed since the process started; the commitment is already up', href: `${API}/v1/draw` }; } },
     key: { n: 'Sealing key and target', s: 'GET /v1/pubkey', go: 'raw', run: async () => {
       const { body } = await api('/v1/pubkey'); const main = body.chainId === '0x534e5f4d41494e'; const same = body.helper && norm(body.helper) === norm(SETTLEMENT);
       return { state: main && same ? 'ok' : 'bad', value: `key <b>${esc(body.publicKey.slice(0, 6))}…${esc(body.publicKey.slice(-6))}</b> · chain <b>${main ? 'SN_MAIN' : esc(body.chainId)}</b> · settles to <b>${same ? short(body.helper) : '<em>another contract</em>'}</b>`, sub: 'X25519 public key your envelope is sealed to; the contract it names must be the one the chain checks above', href: `${API}/v1/pubkey` }; } },
@@ -214,7 +228,7 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
   async function run() {
     clearInterval(timer);
     document.querySelectorAll('.row').forEach((r) => { r.className = 'row wait'; });
-    document.getElementById('at').textContent = 'running 13 checks…';
+    document.getElementById('at').textContent = 'running 14 checks…';
     const v = document.getElementById('verdict'); v.className = 'wait'; v.innerHTML = 'Checking<b>.</b>';
     const ctx = {};
     // chain first for `last`→`totals` sharing, then the matcher (its pairs/batch checks also hit the chain)

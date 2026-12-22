@@ -84,7 +84,7 @@ async function allowance(token, amount) {
 
 // ---- server ---------------------------------------------------------------------------------
 const server = new McpServer({ name: 'noirstark', version: '0.1.0' }, {
-  instructions: 'NoirStark is a midpoint dark pool on Starknet mainnet. Orders are sealed to the matcher, crossed about every 60 s at the oracle mid (the exact second of each cross is drawn at random and never published), and re-verified by the settlement contract. Use prepare_order before place_order, keep the view_key that place_order returns (it is the only way to read or cancel the order), and never place an order above what the trader asked for.',
+  instructions: 'NoirStark is a midpoint dark pool on Starknet mainnet. Orders are sealed to the matcher, crossed about every 60 s at the oracle mid (the exact second of each cross is drawn from a seed committed before the window opens and revealed after the close, see GET /v1/draw; it is never published while the window is open), and re-verified by the settlement contract. Use prepare_order before place_order, keep the view_key that place_order returns (it is the only way to read or cancel the order), and never place an order above what the trader asked for.',
 });
 
 server.registerTool('health', { title: 'Matcher health', description: 'Is the matcher up, what chain and mode, settled batches since the process started, batch period and jitter in ms. It never says how many intents are resting, nor when the next cross closes.' },

@@ -24,6 +24,7 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | OpenAPI 3.1 description of the matcher API, 21 Dec 2026 | [openapi.json](https://www.noirstark.com/openapi.json) |
 | Prints page: every fill downloadable as CSV, full hashes and raw integers, built in the browser from the chain, 21 Dec 2026 | [prints](../prints) |
 | llms.txt: the project in one plain-text file for agents and crawlers, 21 Dec 2026 | [llms.txt](https://www.noirstark.com/llms.txt) |
+| Committed draw: the second each batch closes is derived from a seed the matcher commits to before the window opens and reveals after the close. Anyone can recompute it; the status page does, 22 Dec 2026 | [draw](https://matcher-production-5790583a.up.railway.app/v1/draw) · [status](../status) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now

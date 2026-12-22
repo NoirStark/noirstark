@@ -2,7 +2,7 @@
 // env: PORT, BATCH_MS (default 60000), REFERENCE (avnu|ekubo|fixed), SEAL_PRIVATE_JWK,
 //      SEAL_PUBLIC_KEY, STARKNET_RPC, SETTLEMENT_ADDRESS, OPERATOR_ADDRESS, OPERATOR_PRIVATE_KEY
 import { createServer } from 'node:http';
-import { randomUUID, randomInt } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { typedData as td, shortString } from 'starknet';
 import { open, generateSealKeypair } from '../sdk/seal.js';
 import { intentTypedData } from '../sdk/typedData.js';
@@ -12,11 +12,13 @@ import { referenceMid } from './lib/reference.js';
 import { loadPairs } from './lib/pairs.js';
 import { Book } from './lib/book.js';
 import { settle } from './lib/settle.js';
+import { newDraw } from './lib/draw.js';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const BATCH_MS = Number(process.env.BATCH_MS ?? 60_000);
 // Each cross is scheduled BATCH_MS after the previous one, plus or minus a draw of up to JITTER_MS.
-// The draw is never served: nobody outside the process knows the second a batch closes.
+// The draw comes from a seed committed before the window opens (GET /v1/draw serves the commitment),
+// and the seed is revealed after the close. The wait itself is never served while the window is open.
 const JITTER_MS = Math.min(Number(process.env.JITTER_MS ?? 15_000), Math.floor(BATCH_MS / 2));
 const STARTED_AT = Date.now();
 // 'strk20' (default): sealed intents funded through the privacy pool, no signatures.
@@ -64,6 +66,8 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null });
     if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
     if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes
+    // the open window's commitment and the last revealed draws: seed, wait, opened and closed times
+    if (url.pathname === '/v1/draw') return json(res, 200, { commit: draw.commit, openedAt: draw.openedAt, batchMs: BATCH_MS, jitterMs: JITTER_MS, revealed: draws.slice(-50) });
     if (url.pathname === '/v1/orders' && req.method === 'POST') {
       if (limited(req.socket.remoteAddress ?? 'x')) return json(res, 429, { error: 'rate limited' });
       const env = await readBody(req);
@@ -101,9 +105,16 @@ async function runBatch() {
   }
 }
 
+let draw; const draws = [];
 function scheduleBatch() {
-  const wait = BATCH_MS + (JITTER_MS > 0 ? randomInt(-JITTER_MS, JITTER_MS + 1) : 0);
-  setTimeout(async () => { try { await runBatch(); } catch (e) { console.error(`[noir] batch failed: ${e.message}`); } scheduleBatch(); }, wait).unref();
+  draw = { ...newDraw(BATCH_MS, JITTER_MS), openedAt: Date.now() };
+  setTimeout(async () => {
+    const closed = draw; closed.closedAt = Date.now();
+    try { await runBatch(); } catch (e) { console.error(`[noir] batch failed: ${e.message}`); }
+    draws.push({ commit: closed.commit, seed: closed.seed, waitMs: closed.waitMs, openedAt: closed.openedAt, closedAt: closed.closedAt });
+    if (draws.length > 50) draws.shift();
+    scheduleBatch();
+  }, draw.waitMs).unref();
 }
 scheduleBatch();
 server.listen(PORT, () => console.log(`[noir] matcher on :${PORT} · batch ${BATCH_MS}ms ± ${JITTER_MS}ms · ${pairs.map((p) => p.symbol).join(', ')}`));
