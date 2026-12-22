@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.p{margin:18px 0 0;max-width:1100px}
+.tl{position:relative;height:430px;margin-top:10px}
+.axis{position:absolute;left:0;right:0;top:215px;height:1px;background:rgba(237,235,245,.18)}
+.tick{position:absolute;top:211px;width:1px;height:9px;background:rgba(237,235,245,.28)}
+.dot{position:absolute;top:208px;width:15px;height:15px;border-radius:50%;background:#EC796B;transform:translateX(-7px)}
+.dot.open{background:#050512;border:2px solid #EC796B;width:17px;height:17px;top:207px;transform:translateX(-8px)}
+.lab{position:absolute;width:196px;font-size:15.5px;line-height:1.45;color:#A9ACC9}
+.lab .d{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#EC796B;display:block;margin-bottom:6px}
+.lab .m{font-family:"Spline Sans Mono",monospace;font-size:12.5px;color:#6F73A0;display:block;margin-top:5px;letter-spacing:.02em}
+.lab.up{bottom:235px}.lab.up .d{margin:0 0 6px}
+.lab.dn{top:246px}
+.stem{position:absolute;width:1px;background:rgba(236,121,107,.45)}
+.stem.up{bottom:224px;height:26px}.lab.up2{bottom:330px}.stem.up2{bottom:224px;height:120px}.stem.dn{top:224px;height:16px}
+.lab b{color:#EDEBF5;font-weight:600}
+</style>
+<div class="b">
+ <div class="eyebrow">noirstark · starknet mainnet · 8 → 22 dec 2026</div>
+ <div class="h">Fourteen days <b>on mainnet.</b></div>
+ <p class="p">Every mark below has a transaction or a page you can open. Nothing here is a plan.</p>
+ <div class="tl" id="tl"></div>
+ <div class="foot"><span>noirstark.com/docs/roadmap.html · <b>one proof per row</b></span><span>unaudited v0 · no upgrade path</span></div>
+</div>
+<script>
+const W=1360, days=14, X=i=>Math.round(i*W/days);
+const ev=[
+ [0,'up','8 Dec','<b>First cross settled</b><br>sealed in, settled on chain','tx 0x4476…ed4c'],
+ [8,'dn','16 Dec','<b>Five pairs</b> through the Pragma adapter<br>10 bps fee to a public treasury','tx 0x1fab…44ec'],
+ [10,'up','18 Dec','<b>Code open sourced</b><br>first agent order crossed, via MCP','tx 0x32f9…1e8'],
+ [11,'dn','19 Dec','<b>Status page</b><br>13 checks, run in your browser',''],
+ [12,'up','20 Dec','<b>Health drops the count</b><br>resting intents are nobody\u2019s business',''],
+ [13,'dn','21 Dec','<b>Drawn batch close</b><br>OpenAPI · fills as CSV · llms.txt',''],
+ [14,'up2','22 Dec','<b>Today</b><br>still crossing, 60 s ± 15 s','']
+];
+let h='<div class="axis"></div>';
+for(let i=0;i<=days;i++) h+=`<div class="tick" style="left:${X(i)}px"></div>`;
+for(const [i,pos,d,t,m] of ev){
+  const x=X(i); let left=x-98, al='center';
+  if(i===0){left=x;al='left'} if(i===days){left=x-196;al='right'}
+  h+=`<div class="stem ${pos}" style="left:${x}px"></div><div class="dot${i===days?' open':''}" style="left:${x}px"></div>`;
+  h+=`<div class="lab ${pos}" style="left:${left}px;text-align:${al}"><span class="d">${d}</span>${t}${m?`<span class="m">${m}</span>`:''}</div>`;
+}
+document.getElementById('tl').innerHTML=h;
+</script>
