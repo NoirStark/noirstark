@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.h{font-size:60px;max-width:900px;white-space:nowrap}
+.sub{max-width:360px;font-size:17px;line-height:1.5;color:#A9ACC9;padding-bottom:10px}
+.g{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}
+.c{position:relative;background:#090924;border:1px solid rgba(237,235,245,.16);padding:34px 36px 30px;min-height:320px}
+.n{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.22em;color:#EC796B;text-transform:uppercase}
+.c b{display:block;margin-top:14px;font-size:30px;font-weight:600;color:#fff;letter-spacing:-.02em;line-height:1.15}
+.c p{margin:16px 0 0;font-size:18px;line-height:1.5;color:#A9ACC9;max-width:520px}
+.c code{display:block;margin-top:18px;font-family:"Spline Sans Mono",monospace;font-size:13px;color:#EC796B;letter-spacing:.04em}
+.x{position:absolute;right:28px;top:26px;width:54px;height:54px;border:1.5px solid #EC796B;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:300;color:#EC796B;line-height:1}
+.foot{width:100%}.end{font-size:64px;font-weight:300;letter-spacing:-.03em;color:#fff;text-align:right;margin-bottom:26px}.end b{font-weight:700}
+</style>
+<div class="b">
+ <div>
+ <div class="eyebrow">noirstark · privacy · why a dark pool</div>
+ <div class="top">
+  <div class="h">Front-running needs <b>two things.</b></div>
+  <div class="sub">See the order before it executes. Then move the price it executes at. A lit book hands over both. A midpoint dark pool hands over neither.</div>
+ </div>
+ <div class="g">
+  <div class="c"><span class="x">×</span><div class="n">01 · see the order</div><b>Sealed to the matcher's key.</b><p>Your intent, signature and view key travel as ciphertext. Not in a mempool, not on chain, not in the public API. The matcher opens it, nobody else does, and the chain only ever learns a fill.</p><code>sdk/seal.js · X25519 · AES-256-GCM</code></div>
+  <div class="c"><span class="x">×</span><div class="n">02 · move the price</div><b>There is no price to move.</b><p>Nothing trades against a pool. Every fill is pinned to the oracle mid the contract reads for itself, inside a 50 bps band, with your limit as a veto. Knowing the order changes nothing about its price.</p><code>settlement.cairo · NOIR: off reference</code></div>
+ </div>
+ </div>
+ <div><div class="end">It gets <b>neither.</b></div><div class="foot"><span>pre-trade privacy · <b>the order is a secret until it is a fill</b></span><span>sdk/seal.js · settlement.cairo</span></div></div>
+</div>
