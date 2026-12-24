@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{padding:80px 120px 60px;background:#050512 url(day24/hf/a.png) right center / 1600px auto no-repeat}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.brand{display:flex;align-items:center;gap:14px;font-size:24px;letter-spacing:-.02em;font-weight:200;margin-top:-12px}
+.brand img{width:46px;height:46px}.brand b{font-weight:800}
+.h{font-size:50px;margin-top:14px;max-width:800px}
+.sub{font-size:17.5px;line-height:1.5;color:#A9ACC9;max-width:720px;margin-top:12px}
+.sub b{color:#EDEBF5;font-weight:600}
+.track{position:relative;margin-top:30px;width:720px}
+.track::before{content:"";position:absolute;left:13px;top:44px;bottom:44px;width:1.5px;background:linear-gradient(#EC796B 0,#EC796B 38%,#A9ACC9 62%,#3a3d6a 100%)}
+.dot{position:absolute;left:3px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:#050512;box-sizing:border-box}
+.done .dot{background:#EC796B}.now .dot{border:2.5px solid #EC796B}.now .dot::after{content:"";position:absolute;left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#EC796B}
+.next .dot{border:2px solid #A9ACC9}.later .dot{border:2px dotted #6F73A0}
+.ph{position:relative;padding:0 0 0 50px;min-height:88px;display:flex;flex-direction:column;justify-content:center;margin-bottom:18px}
+.ph .n{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0}
+.ph .t{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#fff;margin:2px 0 3px}
+.ph .i{font-size:16px;line-height:1.42;color:#A9ACC9}
+.ph .i b{color:#EDEBF5;font-weight:600}
+.ph .i i{font-style:normal;color:#3a3d6a;padding:0 7px}
+.ph.done .n,.ph.now .n{color:#EC796B}
+.foot{padding-top:20px}
+</style>
+<div class="b">
+ <div class="top">
+  <div>
+   <div class="eyebrow">roadmap · december 2026</div>
+   <div class="h">Twenty-three updates in seventeen days. <b>What comes next.</b></div>
+  </div>
+  <div class="brand"><img src="../../mark.png" alt=""><span>noir<b>Stark</b></span></div>
+ </div>
+ <div class="sub">Nothing moves to “shipped” without a transaction or a page you can check. <b>Dates are targets.</b> The deployed contract has no upgrade path: every step is a new contract, announced before it replaces the old one.</div>
+ <div class="track">
+  <div class="ph done"><div class="dot"></div><div class="n">v0 · shipped</div><div class="t">Live on mainnet since 7 December</div><div class="i"><b>NoirSettlement</b>, no upgrade path<i>·</i>sealed intents, 60 s cross at the mid<i>·</i>receipts, committed draw, rotating keys<i>·</i>open source, MCP, SDK, status</div></div>
+  <div class="ph now"><div class="dot"></div><div class="n">now · building</div><div class="t">Three open fronts</div><div class="i"><b>Buyback and burn</b>, every leg receipted<i>·</i><b>shielded settlement</b> on mainnet (STRK20)<i>·</i><b>security review</b> of NoirSettlement</div></div>
+  <div class="ph next"><div class="dot"></div><div class="n">v1 · q1 2027</div><div class="t">Sizes leave the chain</div><div class="i"><b>Proof-based fills</b> (S-two), no sizes in calldata<i>·</i>strkBTC pairs and Endur LSTs<i>·</i>session keys in the terminal</div></div>
+  <div class="ph later"><div class="dot"></div><div class="n">v2 · after starknet l1</div><div class="t">No single key</div><div class="i"><b>Threshold decryption</b> across operators<i>·</i>settlement on the post-quantum L1<i>·</i>Falcon accounts by default</div></div>
+ </div>
+ <div class="foot"><span>noirstark.com/docs/roadmap · <b>shipped rows link to their proof</b></span><span><b>a page you can check</b> · not a promise</span></div>
+</div>
