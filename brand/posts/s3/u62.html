@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.row2{display:flex;gap:70px;flex:1}
+.chart{width:820px;display:flex;flex-direction:column}
+.chart svg{width:820px;height:520px;margin-top:30px}
+.txt{flex:1;display:flex;flex-direction:column}
+.txt .h{font-size:50px}
+.txt .p{margin-top:24px;font-size:18px}
+.mono{font-family:"Spline Sans Mono",monospace}
+</style>
+<div class="b"><div class="row2">
+ <div class="chart">
+  <div class="eyebrow">tech · why ten minutes</div>
+  <svg viewBox="0 0 820 520" fill="none" font-family="Spline Sans Mono" font-size="12">
+   <!-- axes -->
+   <line x1="70" y1="440" x2="800" y2="440" stroke="rgba(237,235,245,.25)"/>
+   <line x1="70" y1="40" x2="70" y2="440" stroke="rgba(237,235,245,.25)"/>
+   <text x="435" y="482" fill="#6F73A0" text-anchor="middle" letter-spacing="3">TIME SINCE THE ENVELOPE WAS CAPTURED</text>
+   <text x="24" y="240" fill="#6F73A0" transform="rotate(-90 24 240)" text-anchor="middle" letter-spacing="3">CAN A LEAKED KEY STILL OPEN IT?</text>
+   <!-- fixed key: forever -->
+   <path d="M70 90 H800" stroke="#6F73A0" stroke-width="2" stroke-dasharray="6 6"/>
+   <text x="790" y="78" fill="#6F73A0" text-anchor="end">one fixed key · yes, forever</text>
+   <!-- rotating: yes for up to 20 min then no -->
+   <path d="M70 90 H290 V440 H800" stroke="#EC796B" stroke-width="3"/>
+   <rect x="70" y="90" width="220" height="350" fill="rgba(236,121,107,.12)"/>
+   <text x="180" y="270" fill="#EC796B" text-anchor="middle" font-size="13" letter-spacing="2">YES · AT MOST 20 MIN</text>
+   <text x="545" y="420" fill="#EC796B" text-anchor="middle" font-size="13" letter-spacing="2">NO · THE KEY NO LONGER EXISTS</text>
+   <!-- ticks -->
+   <g fill="#6F73A0" text-anchor="middle"><text x="70" y="462">0</text><text x="180" y="462">10 min</text><text x="290" y="462">20 min</text><text x="510" y="462">1 h</text><text x="800" y="462">∞</text></g>
+   <line x1="180" y1="434" x2="180" y2="446" stroke="rgba(237,235,245,.4)"/><line x1="290" y1="434" x2="290" y2="446" stroke="rgba(237,235,245,.4)"/><line x1="510" y1="434" x2="510" y2="446" stroke="rgba(237,235,245,.4)"/>
+   <g fill="#6F73A0" text-anchor="end"><text x="60" y="94">yes</text><text x="60" y="444">no</text></g>
+  </svg>
+ </div>
+ <div class="txt">
+  <div class="h">The window a thief <b>gets.</b></div>
+  <div class="p">A seal key lives 10 minutes as the current key and 10 more as the previous one, so an envelope sealed in the last second of a slot still opens. Then the private half is dropped. Whoever recorded your traffic and later gets the matcher's secrets can open at most the last <span class="mono">20 min</span>. With one fixed key the answer was <b>everything, forever</b>.</div>
+  <div class="p" style="margin-top:18px">The batch closes within 75 s, so a sealed order is opened and crossed long before its key dies. Ten minutes costs the trader nothing.</div>
+ </div>
+</div>
+ <div class="foot"><span>ROTATE_MS = 600 000 · <b>keep = 1</b> · sealring.js</span><span><b>exposure is a number now</b></span></div>
+</div>

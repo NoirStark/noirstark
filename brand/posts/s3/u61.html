@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.h{font-size:54px}
+.grid{margin-top:36px;display:grid;grid-template-columns:330px repeat(3,1fr);border-top:1px solid rgba(237,235,245,.14)}
+.grid>div{padding:17px 18px;border-bottom:1px solid rgba(237,235,245,.09);font-size:17px;color:#A9ACC9;display:flex;align-items:center;gap:12px}
+.grid .hd{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#6F73A0;padding:14px 18px}
+.grid .k{color:#fff;font-weight:600;flex-direction:column;align-items:flex-start;gap:3px}.grid .k small{font-weight:400;color:#6F73A0;font-size:13.5px;font-family:"Spline Sans Mono",monospace}
+.y{color:#fff}.y::before{content:"";width:12px;height:12px;background:#EC796B;border-radius:50%;flex:none}
+.t::before{content:"";width:12px;height:12px;border:1.5px solid #A9ACC9;border-radius:50%;flex:none}
+.n{color:#3a3d6a}.n::before{content:"";width:12px;height:1.5px;background:#3a3d6a;flex:none}
+.leg{margin-top:18px;display:flex;gap:28px;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6F73A0}
+.leg span{display:flex;align-items:center;gap:10px}
+</style>
+<div class="b">
+ <div class="eyebrow">tech · keys</div>
+ <div class="h">Five keys. <b>Who holds which.</b></div>
+ <div class="grid">
+  <div class="hd"></div><div class="hd">trader</div><div class="hd">matcher</div><div class="hd">chain</div>
+  <div class="k">Account key<small>signs the SNIP-12 intent</small></div><div class="y">holds it</div><div class="n">never sees it</div><div class="t">verifies through is_valid_signature</div>
+  <div class="k">View key<small>random felt sealed in the order</small></div><div class="y">keeps it</div><div class="t">compares a hash of it</div><div class="n">never sees it</div>
+  <div class="k">Seal key<small>X25519 · rotates every 10 min</small></div><div class="t">public half, right before sealing</div><div class="y">private half, in RAM, then dropped</div><div class="n">nothing</div>
+  <div class="k">Identity key<small>Ed25519 · signs receipts and seal keys</small></div><div class="t">pins the public half</div><div class="y">holds it</div><div class="n">nothing</div>
+  <div class="k">Operator key<small>the only caller of settle_batch</small></div><div class="n">nothing</div><div class="y">holds it</div><div class="t">checks the caller, every batch</div>
+ </div>
+ <div class="leg"><span>● holds the secret</span><span>○ sees or checks the public side</span><span>— nothing</span></div>
+ <div class="foot"><span>settlement.cairo · server.js · sealring.js · sealed.js</span><span><b>no key is held by two parties</b></span></div>
+</div>

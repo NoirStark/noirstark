@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{padding-top:80px}
+.h{font-size:56px;max-width:1100px}
+.term{margin-top:36px;background:#070720;border:1px solid rgba(237,235,245,.14);padding:0;font-family:"Spline Sans Mono",monospace;font-size:14.5px;color:#A9ACC9}
+.bar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(237,235,245,.1)}.bar i{width:10px;height:10px;border-radius:50%;background:#1b1b4a;display:block}
+.bar span{margin-left:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6F73A0}
+table{width:100%;border-collapse:collapse}th{font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0;text-align:left;padding:14px 18px;border-bottom:1px solid rgba(237,235,245,.1)}
+td{padding:15px 18px;border-bottom:1px solid rgba(237,235,245,.07);color:#A9ACC9}td.w{color:#fff}td.ok{color:#5ED49A}td.red{color:#EC796B}td.c{color:#EC796B;font-weight:600}
+tr.hl td{background:rgba(236,121,107,.07)}
+.env{padding:14px 18px;font-size:12.5px;line-height:1.6;word-break:break-all;border-top:1px solid rgba(237,235,245,.1)}.env b{color:#EC796B;letter-spacing:.2em;font-size:11px;display:block;margin-bottom:4px;font-weight:500}
+.below{display:flex;align-items:center;gap:40px;margin-top:34px}
+.call{width:760px;font-size:18px;line-height:1.5;color:#A9ACC9;border-left:2px solid #EC796B;padding-left:20px}
+.big{font-size:110px;font-weight:200;color:#EC796B;line-height:1;margin-left:auto;margin-right:40px}
+.call b{color:#fff}
+</style>
+<div class="b">
+ <div class="eyebrow">update 25 · app/index.html · receipts verified in the browser</div>
+ <div class="h">The terminal checks the matcher's <b>word.</b></div>
+ <div class="term">
+  <div class="bar"><i></i><i></i><i></i><span>noirstark terminal · my intents</span></div>
+  <table><thead><tr><th>pair</th><th>side</th><th>max</th><th>filled</th><th>limit</th><th>status</th><th>receipt</th><th></th></tr></thead>
+  <tbody>
+   <tr><td class="w">STRK/USDC</td><td class="ok">buy</td><td>250</td><td class="w">250</td><td>0.0540</td><td class="ok">filled</td><td class="c">✓ 0x0e825f…</td><td></td></tr>
+   <tr class="hl"><td class="w">ETH/USDC</td><td class="red">sell</td><td>0.05</td><td class="w">0</td><td>1 440.00</td><td class="red">cancelled</td><td class="c">✓ 0x0e825f…</td><td></td></tr>
+   <tr><td class="w">WBTC/USDC</td><td class="ok">buy</td><td>0.002</td><td class="w">0</td><td>88 100.00</td><td>sealed</td><td class="c">✓ 0x3a91c4…</td><td style="color:#6F73A0">cancel</td></tr>
+  </tbody></table>
+  <div class="env"><b>CANCEL RECEIPT · SIGNATURE VALID</b>{"hash":"0x6c2e…b4d1","cancelledAt":1798121717771,"window":"0x0e825f51d9…","sig":"0x8f3c…e1a0"}</div>
+ </div>
+ <div class="below"><div class="call">Every window receipt and every cancel receipt is verified <b>in this tab</b>, with Ed25519 in WebCrypto, against the identity key fetched with the seal key. A bad signature shows in red. <b>No server in the loop.</b></div><div class="big">✓</div></div>
+ <div class="foot"><span>sdk/receipt.js · <b>verifyReceipt · verifyCancelReceipt</b></span><span><b>a column, not a claim</b></span></div>
+</div>

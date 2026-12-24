@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{align-items:center;text-align:center;padding-top:90px}
+.eyebrow{justify-content:center}.eyebrow::before{display:none}
+.nums{display:flex;gap:0;margin-top:40px;width:100%;justify-content:center}
+.n{flex:1;padding:26px 10px;border-left:1px solid rgba(237,235,245,.12)}.n:first-child{border-left:0}
+.n .v{font-size:88px;font-weight:200;letter-spacing:-.05em;line-height:1;color:#fff}.n .v b{font-weight:800}
+.n .u{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#EC796B;margin-top:14px}
+.n .s{font-size:15px;color:#6F73A0;margin-top:6px}
+.h{font-size:48px;margin-top:40px;max-width:1000px}
+.p{margin-top:18px;max-width:860px;font-size:18px}
+.foot{width:100%;text-align:left}
+</style>
+<div class="b">
+ <div class="eyebrow">tech · mcp · the agent's leash</div>
+ <div class="nums">
+  <div class="n"><div class="v"><b>100</b></div><div class="u">STRK</div><div class="s">per order</div></div>
+  <div class="n"><div class="v">0.<b>05</b></div><div class="u">ETH</div><div class="s">per order</div></div>
+  <div class="n"><div class="v">0.<b>002</b></div><div class="u">WBTC</div><div class="s">per order</div></div>
+  <div class="n"><div class="v"><b>0</b></div><div class="u">anything else</div><div class="s">refused</div></div>
+ </div>
+ <div class="h">An agent can trade here. <b>It cannot trade big.</b></div>
+ <div class="p">The MCP server enforces a per-order cap <b>before</b> it signs. The model asks for 500 STRK, the tool refuses and says why. Defaults above; the operator of the agent sets their own in <span class="mono">NOIRSTARK_MAX_SIZE</span>. The model never holds the account key and never sees the cleartext order after it asked for it.</div>
+ <div class="foot"><span>mcp/lib.js · <b>checkCap</b> · thrown before signMessage</span><span><b>a limit the model cannot argue with</b></span></div>
+</div>

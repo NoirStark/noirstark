@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.h{font-size:52px}
+.split{margin-top:30px;display:grid;grid-template-columns:1fr 150px 1fr;align-items:stretch}
+.col{padding:30px 32px;border:1px solid rgba(237,235,245,.14)}
+.col .t{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#EC796B}
+.col .t2{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.02em;margin-top:6px}
+.col dl{margin:20px 0 0;display:grid;grid-template-columns:150px 1fr;row-gap:14px;font-size:17px}
+.col dt{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6F73A0;padding-top:3px}.col dd{margin:0;color:#A9ACC9}.col dd b{color:#fff;font-weight:600}
+.spine{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.2em;color:#6F73A0}
+.spine .l{width:1px;flex:1;background:rgba(237,235,245,.14)}.spine .m{color:#fff;font-size:14px}
+.col.live{border-color:#EC796B}
+.same{margin-top:22px;border:1px solid rgba(237,235,245,.14);padding:18px 30px;display:flex;align-items:center;gap:26px;font-size:16px;color:#A9ACC9}
+.same .t{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;flex:none}
+.same b{color:#fff;font-weight:600}.same i{font-style:normal;color:#3a3d6a;padding:0 10px}
+</style>
+<div class="b">
+ <div class="eyebrow">tech · two modes, one matcher</div>
+ <div class="h">Same book, same cross. <b>Two ways to settle.</b></div>
+ <div class="split">
+  <div class="col live"><div class="t">mainnet · today</div><div class="t2">account</div>
+   <dl><dt>who you are</dt><dd>a Starknet account; the <b>SNIP-12 signature</b> rides inside the envelope</dd>
+   <dt>order hash</dt><dd>typed-data hash the contract recomputes in Cairo</dd>
+   <dt>settlement</dt><dd><b>settle_batch</b>: legs move by plain <b>transfer_from</b>, fee to the treasury</dd>
+   <dt>what is private</dt><dd>the order before the cross. Addresses and sizes print on chain</dd></dl></div>
+  <div class="spine"><div class="l"></div><div class="m">MODE=</div><div class="l"></div></div>
+  <div class="col"><div class="t">sepolia · waiting for pool access</div><div class="t2">strk20</div>
+   <dl><dt>who you are</dt><dd>a <b>note</b> in the STRK20 pool; no signature, a poseidon key the trader keeps</dd>
+   <dt>order hash</dt><dd>poseidon commitment over pair, side, size, limit, expiry, key</dd>
+   <dt>settlement</dt><dd><b>settle sealed</b>: fills land as shielded balances; claim into fresh notes</dd>
+   <dt>what is private</dt><dd>the order, and then the addresses. Sizes until v1</dd></dl></div>
+ </div>
+ <div class="same"><div class="t">identical in both</div><div><b>sealed envelope</b>, 1 024 B<i>·</i><b>60 s</b> drawn close<i>·</i>cross at the <b>oracle mid</b><i>·</i><b>50 bps</b> band enforced by the contract<i>·</i>window and cancel <b>receipts</b><i>·</i>no resting order on chain</div></div>
+ <div class="foot"><span>server.js validate() · settle.js · sdk/sealed.js</span><span><b>one env var apart</b></span></div>
+</div>
