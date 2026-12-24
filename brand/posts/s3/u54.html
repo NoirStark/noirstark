@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{justify-content:space-between}
+.h{font-size:54px}
+.wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;margin-top:26px;align-items:center;flex:1}
+.stack{display:flex;flex-direction:column;align-items:stretch;position:relative}
+.ly{border:1px solid rgba(237,235,245,.18);background:#090924;padding:20px 26px;position:relative}
+.ly .k{font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.22em;color:#EC796B;text-transform:uppercase}
+.ly b{display:block;font-size:24px;font-weight:600;color:#fff;letter-spacing:-.02em;margin-top:6px}
+.ly p{margin:6px 0 0;font-size:15.5px;line-height:1.45;color:#A9ACC9}
+.arr{height:34px;display:flex;align-items:center;justify-content:center;color:#EC796B;font-size:22px}
+.ly.l1{border-color:#EC796B}
+.side{display:flex;flex-direction:column;gap:22px}
+.side .f{border-left:2px solid #EC796B;padding-left:18px}
+.side .f b{display:block;color:#fff;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.side .f p{margin:4px 0 0;font-size:15.5px;line-height:1.45;color:#A9ACC9}
+.btc{position:absolute;left:-150px;bottom:30px;width:120px;text-align:right;font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.16em;color:#A9ACC9;text-transform:uppercase;line-height:1.6}
+.btc::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:#EC796B;font-size:18px}
+</style>
+<div class="b">
+ <div class="eyebrow">noirstark · reading starknet · inside starknet l1 (22 dec)</div>
+ <div class="h">Where a fill ends up <b>in 2027.</b></div>
+ <div class="wrap">
+  <div class="stack" style="margin-left:150px">
+   <div class="ly"><div class="k">today · noirstark</div><b>A fill, re-verified by a Cairo contract</b><p>Sealed orders, one price, settlement on Starknet. The matcher proposes, the contract decides.</p></div>
+   <div class="arr">↓</div>
+   <div class="ly"><div class="k">today · starknet</div><b>Proved, then settled on Ethereum</b><p>STARK proofs, native account abstraction, any signature scheme the account accepts.</p></div>
+   <div class="arr">↓</div>
+   <div class="ly l1"><div class="k">proposed · starknet l1 · mainnet q1 2027</div><b>Proof-of-work, merged-mined with Bitcoin</b><p>L2s settle on it. Every Bitcoin hash attempt counts for both chains, same hardware, no extra energy, block rewards in STRK.</p><div class="btc">Bitcoin<br>hashpower</div></div>
+  </div>
+  <div class="side">
+   <div class="f"><b>Simplicity first.</b><p>Nodes check that a block carries enough work and follow the chain with the most of it. No validator set, no slashing, no rounds of voting.</p></div>
+   <div class="f"><b>Finality you cannot undo.</b><p>About an hour after a block, a window of a few minutes. No heavier competing chain, the block is final. Proved in Lean. An attacker can pause finality, never reverse it.</p></div>
+   <div class="f"><b>What it means for a dark pool.</b><p>Our contract already treats the chain as the referee. The referee is getting a base layer built to still be standing after the quantum break.</p></div>
+  </div>
+ </div>
+ <div class="foot"><span>source · <b>@Starknet, Inside Starknet L1</b> · a proposal</span><span>x.com/Starknet/status/2135371788347650428</span></div>
+</div>

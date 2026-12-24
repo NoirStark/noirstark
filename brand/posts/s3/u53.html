@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{justify-content:space-between}
+.rows{margin-top:30px;display:grid;grid-template-columns:120px 1fr;row-gap:14px;align-items:center}
+.lab{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.22em;color:#A9ACC9;text-transform:uppercase}
+.bars{display:flex;flex-direction:column;gap:10px;width:88%}
+.bar{height:26px;background:#13133a;border:1px solid rgba(237,235,245,.14);position:relative}
+.bar span{position:absolute;right:-78px;top:3px;font-family:"Spline Sans Mono",monospace;font-size:12px;color:#A9ACC9}
+.now .bar{background:#EC796B;border-color:#EC796B}
+.now .bar span{color:#EC796B}
+.sep{height:1px;background:rgba(237,235,245,.14);margin:16px 0 4px;grid-column:1/3}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:60px;margin-bottom:44px}
+.h{font-size:60px;white-space:nowrap}
+.p{max-width:520px;font-size:17.5px;line-height:1.5;color:#A9ACC9;padding-bottom:8px}
+</style>
+<div class="b">
+ <div>
+ <div class="eyebrow">update 22 · sdk/seal.js · fixed-size envelopes</div>
+ <div class="rows">
+  <div class="lab">before</div>
+  <div class="bars">
+   <div class="bar" style="width:33.6%"><span>336 B</span></div>
+   <div class="bar" style="width:51.9%"><span>519 B</span></div>
+   <div class="bar" style="width:40.2%"><span>402 B</span></div>
+   <div class="bar" style="width:48.8%"><span>488 B</span></div>
+  </div>
+  <div class="sep"></div>
+  <div class="lab" style="color:#EC796B">now</div>
+  <div class="bars now">
+   <div class="bar" style="width:100%"><span>1 024 B</span></div>
+   <div class="bar" style="width:100%"><span>1 024 B</span></div>
+   <div class="bar" style="width:100%"><span>1 024 B</span></div>
+   <div class="bar" style="width:100%"><span>1 024 B</span></div>
+  </div>
+ </div>
+ </div>
+ <div><div class="bottom">
+  <div class="h">Every order is <b>1 024 bytes.</b></div>
+  <div class="p">A sealed order used to be as long as its JSON. The length leaked the shape: digits of size, a long limit, a short expiry. The plaintext is now padded to a 1 024-byte bucket before AES-GCM. Same ciphertext length for any order, old envelopes still open.</div>
+ </div>
+ <div class="foot"><span>sdk/seal.js · <b>BUCKET = 1024</b> · ciphertext 1 040 B</span><span><b>the wire learns a count, never a shape</b></span></div></div>
+</div>
