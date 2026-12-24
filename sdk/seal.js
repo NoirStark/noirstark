@@ -2,7 +2,8 @@
 // Runs unchanged in browsers and Node ≥ 20 (WebCrypto). The matcher publishes its
 // X25519 public key; traders seal {intent, signature, viewKey} to it. Nobody on the
 // wire, and nothing on chain, sees the order before it is crossed. The plaintext is
-// padded to a 1024-byte bucket, so every envelope has the same length.
+// padded to a 1024-byte bucket, so every envelope has the same length. The matcher's
+// seal key is ephemeral and rotates; the identity key behind it is in sealkey.js.
 const subtle = globalThis.crypto.subtle;
 const te = new TextEncoder(), td = new TextDecoder();
 
@@ -44,16 +45,22 @@ export function pad(json, bucket = BUCKET) {
   return json + ' '.repeat(target - n);
 }
 
-/** Seal a JSON-serialisable payload to the matcher's public key. */
-export async function seal(payload, recipientPubB64) {
+/** Seal a JSON-serialisable payload to the matcher's current seal key.
+ *  `recipient` is the base64 X25519 key, or the object GET /v1/pubkey returns
+ *  ({ publicKey, kid, ... }); with the object the envelope names the key id, so
+ *  the matcher opens it with that key and no other. Seal keys rotate (see
+ *  sealkey.js): fetch /v1/pubkey right before sealing. */
+export async function seal(payload, recipient) {
+  const recipientPubB64 = typeof recipient === 'string' ? recipient : recipient.publicKey;
+  const kid = typeof recipient === 'string' ? undefined : recipient.kid;
   const eph = await subtle.generateKey({ name: 'X25519' }, true, ['deriveBits']);
-  const recipient = await importPub(recipientPubB64);
-  const shared = await subtle.deriveBits({ name: 'X25519', public: recipient }, eph.privateKey, 256);
+  const recipientKey = await importPub(recipientPubB64);
+  const shared = await subtle.deriveBits({ name: 'X25519', public: recipientKey }, eph.privateKey, 256);
   const epk = new Uint8Array(await subtle.exportKey('raw', eph.publicKey));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const key = await aesKey(shared, epk, 'noirstark/seal/v1');
   const ct = await subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(pad(JSON.stringify(payload))));
-  return { v: 1, epk: b64.enc(epk), iv: b64.enc(iv), ct: b64.enc(ct) };
+  return { v: 1, ...(kid ? { kid } : {}), epk: b64.enc(epk), iv: b64.enc(iv), ct: b64.enc(ct) };
 }
 
 /** Open a sealed envelope with the matcher's private key (JWK). */

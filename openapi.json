@@ -88,11 +88,12 @@
     "schemas": {
       "Error": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } },
       "Health": {
-        "type": "object", "required": ["ok", "batchMs", "jitterMs", "batches", "up"],
+        "type": "object", "required": ["ok", "batchMs", "jitterMs", "rotateMs", "batches", "up"],
         "properties": {
           "ok": { "type": "boolean" },
           "batchMs": { "type": "integer", "description": "nominal batch period in ms (60000)" },
           "jitterMs": { "type": "integer", "description": "each cross is scheduled batchMs ± a draw of up to jitterMs after the previous one; the draw is committed in /v1/draw and revealed after the close" },
+          "rotateMs": { "type": "integer", "description": "seal-key rotation period in ms (600000); the previous key is held one more period, then dropped" },
           "batches": { "type": "integer", "description": "settled since the process started" },
           "up": { "type": "integer", "description": "seconds since the process started" }
         }
@@ -118,14 +119,18 @@
         }
       },
       "Pubkey": {
-        "type": "object", "required": ["publicKey", "chainId", "domain", "mode"],
+        "type": "object", "required": ["publicKey", "kid", "notAfter", "rotateMs", "sig", "chainId", "domain", "mode", "receiptKey"],
         "properties": {
-          "publicKey": { "type": "string", "description": "X25519 public key, base64" },
+          "publicKey": { "type": "string", "description": "X25519 public key, base64. Ephemeral: fetch right before sealing" },
+          "kid": { "type": "string", "description": "key id, 0x-hex, first 8 bytes of sha256(raw public key); put it in the envelope as kid" },
+          "notAfter": { "type": "integer", "description": "unix ms when this key stops being the current one; it still opens envelopes for one more rotateMs, then it is dropped" },
+          "rotateMs": { "type": "integer", "description": "rotation period in ms (600000)" },
+          "sig": { "type": "string", "description": "Ed25519 by receiptKey over utf8 \"noirstark/sealkey/v1|<publicKey>|<kid>|<notAfter>\", 0x-hex. Verify with sdk/sealkey.js" },
           "chainId": { "type": "string", "description": "0x534e5f4d41494e = SN_MAIN" },
           "domain": { "type": "string", "const": "NoirStark", "description": "SNIP-12 domain name" },
           "mode": { "type": "string", "enum": ["account", "strk20"] },
           "helper": { "type": ["string", "null"], "description": "NoirSettlement address in account mode" },
-          "receiptKey": { "type": "string", "description": "Ed25519 public key (32 bytes, 0x-hex) that signs window receipts" }
+          "receiptKey": { "type": "string", "description": "Ed25519 identity key (32 bytes, 0x-hex) that signs window receipts and seal keys; the only long-lived key" }
         }
       },
       "Token": { "type": "object", "properties": { "symbol": { "type": "string" }, "address": { "type": "string" }, "decimals": { "type": "integer" } } },

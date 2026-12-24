@@ -28,6 +28,7 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | Window receipts: every accepted order comes back with an Ed25519-signed statement of its hash, its arrival time and the commitment of the window it entered. `sdk/receipt.js` verifies it in the browser, 22 Dec 2026 | [API](api.html) · [sdk](https://github.com/NoirStark/noirstark/tree/main/sdk) |
 | Replay guard: a second envelope with the same intent hash is refused with 409 instead of resting twice, 22 Dec 2026 | [API](api.html) |
 | Fixed-size envelopes: the plaintext is padded to a 1,024-byte bucket before encryption, so the length of a sealed order says nothing about its size, limit, expiry or pair, 24 Dec 2026 | [API](api.html) · [sdk/seal.js](https://github.com/NoirStark/noirstark/blob/main/sdk/seal.js) |
+| Rotating seal keys: the key traders seal to is generated in memory, signed by the matcher's identity key, rotated every 10 minutes and dropped one period later. The secret in the environment seals nothing. A key leaked later opens nothing, 24 Dec 2026 | [pubkey](https://matcher-production-5790583a.up.railway.app/v1/pubkey) · [status](../status) · [sdk/sealkey.js](https://github.com/NoirStark/noirstark/blob/main/sdk/sealkey.js) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now

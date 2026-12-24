@@ -4,7 +4,7 @@ What each party in NoirStark v0 can and cannot do, with the line of Cairo that e
 
 ## The matcher (operator)
 
-The matcher runs off chain. It receives sealed envelopes, opens them with its X25519 key, builds a batch every 60 seconds and submits the fills to the contract. It is the only party that sees the book before a cross, and it is the only party that can call `settle_batch`.
+The matcher runs off chain. It receives sealed envelopes, opens them with an X25519 key that rotates every 10 minutes and is dropped afterwards (the secret kept in its environment only signs receipts and seal keys), builds a batch every 60 seconds and submits the fills to the contract. It is the only party that sees the book before a cross, and it is the only party that can call `settle_batch`.
 
 | Action | Can it? | Enforced by |
 |---|---|---|

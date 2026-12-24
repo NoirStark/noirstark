@@ -16,12 +16,13 @@ In the browser, straight from the pinned source (commit `f80d0d7`, the one tag `
 import { intentTypedData, priceToX128, seal, randomFelt, SIDE } from 'https://esm.sh/gh/NoirStark/noirstark@f80d0d7/sdk/index.js';
 ```
 
-Or copy the five files: they are plain ES modules and only `sealed.js` imports anything (`starknet`).
+Or copy the seven files: they are plain ES modules and only `sealed.js` imports anything (`starknet`).
 
 | Module | What it does |
 |---|---|
 | `typedData` | `intentTypedData(intent, chainId)`: the SNIP-12 rev 1 message your account signs (7 fields, domain `NoirStark v1`). `priceToX128`, `x128ToPrice`, `SIDE`. |
-| `seal` | `seal(payload, matcherPubB64)`: X25519 ECDH → HKDF-SHA256 → AES-256-GCM envelope the matcher opens. `open`, `generateSealKeypair`, `randomFelt`. |
+| `seal` | `seal(payload, pubkey)`: X25519 ECDH → HKDF-SHA256 → AES-256-GCM envelope the matcher opens, padded to a 1,024-byte bucket. Pass the whole `/v1/pubkey` object so the envelope names the key id. `open`, `generateSealKeypair`, `randomFelt`. |
+| `sealkey` | `verifySealKey(receiptKey, pubkey)`: the seal key rotates every 10 minutes; check it is signed by the matcher's identity key before sealing. `kidOf`. |
 | `calldata` | `encodeIntent`, `encodeFill`, `encodeSettleBatch`, `encodeCancelIntent`: the Cairo calldata layouts of `NoirSettlement`. |
 | `sealed` | Helpers for the STRK20 shielded flow (Sepolia): commitments, deposit, claim and refund actions. |
 
@@ -33,7 +34,7 @@ Nothing here needs Node. The sealing uses WebCrypto (X25519, HKDF-SHA256, AES-25
 
 ```js
 import { Account, RpcProvider, typedData as TD } from 'starknet';
-import { intentTypedData, priceToX128, seal, randomFelt, SIDE } from '@noirstark/sdk';
+import { intentTypedData, priceToX128, seal, verifySealKey, randomFelt, SIDE } from '@noirstark/sdk';
 
 const MATCHER = 'https://matcher-production-5790583a.up.railway.app';
 const provider = new RpcProvider({ nodeUrl: 'https://starknet-rpc.publicnode.com' });
@@ -56,8 +57,9 @@ const chainId = await provider.getChainId();
 const signature = await account.signMessage(intentTypedData(intent, chainId));
 const viewKey = randomFelt();              // keep it: status and cancel answer only to it
 
-const { publicKey } = await (await fetch(`${MATCHER}/v1/pubkey`)).json();
-const envelope = await seal({ intent, signature, viewKey }, publicKey);
+const pub = await (await fetch(`${MATCHER}/v1/pubkey`)).json(); // right before sealing: the key rotates
+if (!(await verifySealKey(pub.receiptKey, pub))) throw new Error('seal key not signed by the matcher');
+const envelope = await seal({ intent, signature, viewKey }, pub);
 const { id } = await (await fetch(`${MATCHER}/v1/orders`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(envelope) })).json();
 
 const status = await (await fetch(`${MATCHER}/v1/orders/${id}?view=${viewKey}`)).json();

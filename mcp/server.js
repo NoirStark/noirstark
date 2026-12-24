@@ -16,6 +16,7 @@ import { z } from 'zod';
 import { RpcProvider, Account, typedData as TD } from 'starknet';
 import { intentTypedData } from '../sdk/typedData.js';
 import { seal, randomFelt } from '../sdk/seal.js';
+import { verifySealKey } from '../sdk/sealkey.js';
 import { SIDES, toUnits, fromUnits, limitFromMid, quoteFor, pricePretty, parseCaps, checkCap, hex, u256, short } from './lib.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -177,14 +178,15 @@ server.registerTool('place_order', { title: 'Place a sealed order', description:
     if (BigInt(ok[0]) !== 0x56414c4944n) throw new Error('the account rejected its own signature; refusing to send');
     const k = await api('/v1/pubkey');
     if (k.mode !== 'account' || k.chainId !== CHAIN || BigInt(k.helper) !== BigInt(SETTLEMENT)) throw new Error('matcher is not the mainnet account-mode matcher this server expects');
+    if (k.kid && !(await verifySealKey(k.receiptKey, k))) throw new Error('the seal key in /v1/pubkey is not signed by the matcher identity key; refusing to send');
     const viewKey = randomFelt();
-    const envelope = await seal({ intent: p.intent, signature, viewKey }, k.publicKey);
+    const envelope = await seal({ intent: p.intent, signature, viewKey }, k); // names the key id; the key rotates
     const r = await api('/v1/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(envelope) });
     return {
       order_id: r.id, view_key: viewKey, intent_hash: h, next_batch_within_s: Math.round((r.nextBatchWithin ?? 0) / 1000), receipt: r.receipt ?? null,
       pair: p.pair.symbol, side: a.side, size: `${fromUnits(p.sizeU, p.pair.base.decimals)} ${p.pair.base.symbol}`,
       worst_price: `${pricePretty(p.limit, p.pair)} ${p.pair.quote.symbol}`, expires: new Date(p.expiry * 1000).toISOString(),
-      sealed_to: short(k.publicKey), note: 'sealed: only the matcher can open it. Use order_status with the view_key.',
+      sealed_to: short(k.publicKey), seal_key_id: k.kid ?? null, note: 'sealed: only the matcher can open it, with a key it drops after two rotations. Use order_status with the view_key.',
     };
   }));
 

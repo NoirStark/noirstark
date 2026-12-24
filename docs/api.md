@@ -19,8 +19,8 @@ Every response is JSON. Errors are `{ "error": "…" }` with a 4xx status. Machi
 
 | Method | Path | Returns |
 |---|---|---|
-| GET | `/v1/health` | `{ ok, batchMs, jitterMs, batches, up }` · batches = settled since the process started, up = seconds. It never says how many intents are resting, nor when the next cross closes |
-| GET | `/v1/pubkey` | `{ publicKey, chainId, domain, mode, helper, receiptKey }` · publicKey is the X25519 key you seal to, helper is the settlement contract, receiptKey the Ed25519 key that signs window receipts |
+| GET | `/v1/health` | `{ ok, batchMs, jitterMs, rotateMs, batches, up }` · rotateMs = seal-key rotation period · batches = settled since the process started, up = seconds. It never says how many intents are resting, nor when the next cross closes |
+| GET | `/v1/pubkey` | `{ publicKey, kid, notAfter, rotateMs, sig, chainId, domain, mode, helper, receiptKey }` · publicKey is the X25519 key you seal to; it is ephemeral: `kid` names it, `notAfter` (ms) is when it retires, `sig` is Ed25519 by `receiptKey` over `noirstark/sealkey/v1\|publicKey\|kid\|notAfter`. helper is the settlement contract, receiptKey the identity key that signs window receipts and seal keys |
 | GET | `/v1/pairs` | `[{ id, symbol, base, quote, minFillBase }]` · id is the pair felt used inside intents |
 | GET | `/v1/batches` | last 50 settled batches: `[{ batchId, pair, fills, ts, mode, txHash }]` · counts and hashes only, never sizes |
 | GET | `/v1/draw` | `{ commit, openedAt, batchMs, jitterMs, revealed[] }` · commit = sha256 of the seed behind the open window's close; revealed = last 50 closed windows with `seed, waitMs, openedAt, closedAt`. Recompute `sha256(seed)` and `waitMs = batchMs + (sha256(seed‖"wait")[0..8] mod (2·jitterMs+1)) − jitterMs`, then compare `closedAt − openedAt` with it: the close was fixed before any order of that window arrived |
@@ -54,10 +54,10 @@ eph       = X25519 keypair, fresh per order
 shared    = X25519(eph.private, matcher.publicKey)
 key       = HKDF-SHA256(shared, salt = eph.public, info = "noirstark/seal/v1")
 plain     = JSON(payload) padded with spaces to a multiple of 1024 bytes
-envelope  = { v: 1, epk: b64(eph.public), iv: b64(12 random bytes), ct: b64(AES-GCM(key, iv, plain)) }
+envelope  = { v: 1, kid, epk: b64(eph.public), iv: b64(12 random bytes), ct: b64(AES-GCM(key, iv, plain)) }
 ```
 
-Only the matcher can open it. Every envelope has the same length (1,040-byte ciphertext for any order that fits the bucket), so the wire does not learn the shape of the order. The `viewKey` is a random felt you keep: it is the only credential for reading or cancelling the order later.
+Only the matcher can open it, and only for a while: `matcher.publicKey` rotates every `rotateMs` (10 minutes). The matcher holds the current key and the previous one, then drops the private half. An envelope sealed to a key two rotations old is refused with `400 stale seal key`. The long-lived secret in the matcher's environment seals nothing: it only derives `receiptKey`, which signs each seal key. Pin `receiptKey`, verify `sig` with `sdk/sealkey.js` (`verifySealKey(receiptKey, pubkey)`), seal to the whole `/v1/pubkey` object so the envelope carries `kid`, and fetch it right before sealing. Every envelope has the same length (1,040-byte ciphertext for any order that fits the bucket), so the wire does not learn the shape of the order. The `viewKey` is a random felt you keep: it is the only credential for reading or cancelling the order later.
 
 ## 5. Before you submit
 
@@ -68,16 +68,18 @@ The contract moves tokens with `transfer_from`, so the account must approve the 
 ```js
 import { intentTypedData } from './sdk/typedData.js';
 import { seal, randomFelt } from './sdk/seal.js';
+import { verifySealKey } from './sdk/sealkey.js';
 
 const M = 'https://matcher-production-5790583a.up.railway.app';
-const pub = await (await fetch(`${M}/v1/pubkey`)).json();
+const pub = await (await fetch(`${M}/v1/pubkey`)).json(); // fetch right before sealing: the key rotates
 const pair = (await (await fetch(`${M}/v1/pairs`)).json()).find((p) => p.symbol === 'STRK/USDC');
 
 const intent = { trader: account.address, pair: pair.id, side: 0, maxSize: '20000000000000000000',
   limitPxX128: '…', expiry: Math.floor(Date.now() / 1000) + 1800, nonce: randomFelt() };
 const sig = await account.signMessage(intentTypedData(intent, pub.chainId));
 const viewKey = randomFelt();
-const env = await seal({ intent, signature: [sig.r, sig.s], viewKey }, pub.publicKey);
+if (!(await verifySealKey(pub.receiptKey, pub))) throw new Error('seal key not signed by the matcher');
+const env = await seal({ intent, signature: [sig.r, sig.s], viewKey }, pub); // carries pub.kid
 
 const { id } = await (await fetch(`${M}/v1/orders`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(env) })).json();
 const status = await (await fetch(`${M}/v1/orders/${id}?view=${viewKey}`)).json();

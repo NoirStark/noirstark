@@ -151,6 +151,7 @@ dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px
 <script type="module">
 import { intentTypedData, priceToX128, x128ToPrice, quoteAmount, X128 } from '../sdk/typedData.js';
 import { seal, randomFelt } from '../sdk/seal.js';
+import { verifySealKey } from '../sdk/sealkey.js';
 import { encodeSettleBatch } from '../sdk/calldata.js';
 import { cross, applyFills } from '../matcher/lib/auction.js';
 
@@ -191,8 +192,8 @@ async function connectMatcher() {
   if (new URLSearchParams(location.search).get('demo') === '1') { state.online = false; state.pubkey = state.pubkey ?? (await demoKey()); state.mode = 'strk20'; pill.className = 'pill demo'; pill.innerHTML = '<i></i>demo · local matcher'; state.period = 15_000; state.nextAt = Date.now() + state.period; return; }
   try {
     const h = await (await fetch(state.matcher + '/v1/health', { signal: AbortSignal.timeout(2500) })).json();
-    const k = await (await fetch(state.matcher + '/v1/pubkey')).json();
-    state.online = true; state.pubkey = k.publicKey; state.period = h.batchMs; state.jitter = h.jitterMs ?? 0; state.mode = k.mode ?? 'strk20'; state.helper = k.helper ?? null; state.chainId = k.chainId; $('#net').innerHTML = '<i></i>' + (k.chainId === '0x534e5f4d41494e' ? 'MAINNET' : 'SEPOLIA'); refreshApprove?.();
+    const k = await freshKey();
+    state.online = true; state.pubkey = k; state.period = h.batchMs; state.jitter = h.jitterMs ?? 0; state.mode = k.mode ?? 'strk20'; state.helper = k.helper ?? null; state.chainId = k.chainId; $('#net').innerHTML = '<i></i>' + (k.chainId === '0x534e5f4d41494e' ? 'MAINNET' : 'SEPOLIA'); refreshApprove?.();
     pill.className = 'pill on'; pill.innerHTML = '<i></i>matcher · ' + new URL(state.matcher).host;
   } catch {
     state.online = false; state.pubkey = state.pubkey ?? (await demoKey());
@@ -200,6 +201,12 @@ async function connectMatcher() {
     state.period = 15_000;
   }
   state.nextAt = Date.now() + state.period;
+}
+// seal keys rotate (every rotateMs, see /v1/health); fetch right before sealing and check the identity signature
+async function freshKey() {
+  const k = await (await fetch(state.matcher + '/v1/pubkey')).json();
+  if (k.kid && !(await verifySealKey(k.receiptKey, k))) throw new Error('seal key not signed by the matcher identity key');
+  return k;
 }
 async function demoKey() { const { generateSealKeypair } = await import('../sdk/seal.js'); const kp = await generateSealKeypair(); state.demoPriv = kp.privateJwk; return kp.publicKey; }
 $('#settings').onclick = () => { $('#matcherUrl').value = state.matcher; $('#dlg').showModal(); };
@@ -283,6 +290,7 @@ $('#submit').onclick = async () => {
     catch (e) { return toast('Signature rejected: ' + (e.message ?? e)); }
   }
   const viewKey = randomFelt();
+  if (state.online) { try { state.pubkey = await freshKey(); } catch (e) { return toast('Matcher key check failed: ' + (e.message ?? e)); } }
   const envelope = await seal(sealedMode ? { intent, viewKey } : { intent, signature, viewKey }, state.pubkey);
   if (sealedMode) showSealed(intent, secret, p);
   $('#env').hidden = false; $('#envTxt').textContent = JSON.stringify(envelope);

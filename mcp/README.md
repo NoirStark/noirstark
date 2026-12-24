@@ -1,6 +1,6 @@
 # NoirStark MCP server
 
-Gives an AI agent the dark pool as tools. The agent reads the pairs, the oracle mid and the settled batches, prepares an order, and places it sealed. The sealing happens in this process, to the matcher's X25519 key: the model that asked for the order, the transport and the chain do not see it before it is crossed.
+Gives an AI agent the dark pool as tools. The agent reads the pairs, the oracle mid and the settled batches, prepares an order, and places it sealed. The sealing happens in this process, to the matcher's current X25519 key (it rotates every 10 minutes and is checked against the matcher's identity key first): the model that asked for the order, the transport and the chain do not see it before it is crossed.
 
 Works with any MCP client: Claude Desktop, Claude Code, Cursor, or your own agent loop.
 

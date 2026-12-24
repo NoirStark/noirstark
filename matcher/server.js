@@ -1,10 +1,10 @@
 // NoirStark matcher · node server.js
-// env: PORT, BATCH_MS (default 60000), REFERENCE (avnu|ekubo|fixed), SEAL_PRIVATE_JWK,
-//      SEAL_PUBLIC_KEY, STARKNET_RPC, SETTLEMENT_ADDRESS, OPERATOR_ADDRESS, OPERATOR_PRIVATE_KEY
+// env: PORT, BATCH_MS (default 60000), ROTATE_MS (default 600000), REFERENCE (avnu|ekubo|fixed),
+//      SEAL_PRIVATE_JWK (identity secret), STARKNET_RPC, SETTLEMENT_ADDRESS, OPERATOR_ADDRESS, OPERATOR_PRIVATE_KEY
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { typedData as td, shortString } from 'starknet';
-import { open, generateSealKeypair } from '../sdk/seal.js';
+import { generateSealKeypair } from '../sdk/seal.js';
 import { intentTypedData } from '../sdk/typedData.js';
 import { commitmentOf } from '../sdk/sealed.js';
 import { cross, applyFills } from './lib/auction.js';
@@ -14,6 +14,7 @@ import { Book } from './lib/book.js';
 import { settle } from './lib/settle.js';
 import { newDraw } from './lib/draw.js';
 import { receiptKeyFrom, receiptPublicHex, signReceipt } from './lib/receipt.js';
+import { SealRing } from './lib/sealring.js';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const BATCH_MS = Number(process.env.BATCH_MS ?? 60_000);
@@ -33,11 +34,15 @@ const pairById = new Map(pairs.map((p) => [p.id, p]));
 const book = new Book();
 const chainId = shortString.encodeShortString(pairs[0]?.network ?? 'SN_MAIN');
 
-let sealKey;
-if (process.env.SEAL_PRIVATE_JWK) sealKey = { publicKey: process.env.SEAL_PUBLIC_KEY, privateJwk: JSON.parse(process.env.SEAL_PRIVATE_JWK) };
-else { sealKey = await generateSealKeypair(); console.warn('[noir] ephemeral seal key (set SEAL_PRIVATE_JWK for a stable one)'); }
-// window receipts are signed with an Ed25519 key derived from the seal key (stable whenever the seal key is)
-const receiptKey = receiptKeyFrom(sealKey.privateJwk); const receiptPub = receiptPublicHex(receiptKey);
+// SEAL_PRIVATE_JWK is the identity secret. It seals nothing: it derives the Ed25519 key that signs
+// window receipts and each ephemeral seal key. The key traders seal to lives only in memory,
+// rotates every ROTATE_MS and is dropped one period later (lib/sealring.js).
+let identitySecret;
+if (process.env.SEAL_PRIVATE_JWK) identitySecret = JSON.parse(process.env.SEAL_PRIVATE_JWK);
+else { identitySecret = (await generateSealKeypair()).privateJwk; console.warn('[noir] ephemeral identity key (set SEAL_PRIVATE_JWK for a stable one)'); }
+const receiptKey = receiptKeyFrom(identitySecret); const receiptPub = receiptPublicHex(receiptKey);
+const ROTATE_MS = Number(process.env.ROTATE_MS ?? 600_000);
+const ring = new SealRing({ identity: receiptKey, rotateMs: ROTATE_MS }); await ring.rotate(); ring.start();
 
 const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS' }); res.end(JSON.stringify(body, (_, v) => (typeof v === 'bigint' ? v.toString() : v))); };
 const readBody = (req) => new Promise((ok, ko) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 64_000) ko(new Error('too large')); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch (e) { ko(e); } }); });
@@ -65,8 +70,9 @@ const server = createServer(async (req, res) => {
   try {
     if (req.method === 'OPTIONS') return json(res, 204, {});
     // health carries no resting-intent count: whether anyone is in the pool is not served
-    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, jitterMs: JITTER_MS, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
-    if (url.pathname === '/v1/pubkey') return json(res, 200, { publicKey: sealKey.publicKey, chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null, receiptKey: receiptPub });
+    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, jitterMs: JITTER_MS, rotateMs: ROTATE_MS, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
+    // the seal key is ephemeral: kid, notAfter and an identity signature (receiptKey) come with it
+    if (url.pathname === '/v1/pubkey') return json(res, 200, { ...ring.advertise(), chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null, receiptKey: receiptPub });
     if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
     if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes
     // the open window's commitment and the last revealed draws: seed, wait, opened and closed times
@@ -74,7 +80,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/v1/orders' && req.method === 'POST') {
       if (limited(req.socket.remoteAddress ?? 'x')) return json(res, 429, { error: 'rate limited' });
       const env = await readBody(req);
-      const payload = await open(env, sealKey.privateJwk);
+      const payload = await ring.open(env);
       const v = validate(payload);
       if (book.byHash.has(v.hash)) return json(res, 409, { error: 'duplicate' }); // same intent already resting
       const order = book.add({ id: randomUUID(), receivedAt: Date.now(), pair: v.pair.id, intent: v.intent, signature: v.signature, viewKey: v.viewKey, hash: v.hash, remaining: BigInt(v.intent.maxSize), fills: [], window: draw.commit });
