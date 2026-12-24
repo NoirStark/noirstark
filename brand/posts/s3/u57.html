@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{justify-content:space-between}
+.tl{margin-top:64px}
+.lab{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.22em;color:#A9ACC9;text-transform:uppercase}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px}
+.slot{height:150px;border:1px solid rgba(237,235,245,.14);position:relative;font-family:"Spline Sans Mono",monospace;font-size:19px;color:#A9ACC9;padding:18px 16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+.slot small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.gone{color:rgba(169,172,201,.35);border-style:dashed;border-color:rgba(237,235,245,.08)}
+.gone b{text-decoration:line-through;font-weight:400}
+.prev{border-color:#A9ACC9;color:#EDEBF5}
+.cur{background:#EC796B;border-color:#EC796B;color:#050512}
+.cur small{opacity:.85}
+.next{border-style:dotted;color:rgba(169,172,201,.5)}
+.ticks{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:8px;font-family:"Spline Sans Mono",monospace;font-size:11px;color:#A9ACC9;letter-spacing:.12em}
+.id{margin-top:40px;height:58px;border:1px solid rgba(237,235,245,.14);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:"Spline Sans Mono",monospace;font-size:14px;color:#A9ACC9;letter-spacing:.06em}
+.id b{color:#EDEBF5;font-weight:500}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:60px;margin-bottom:44px}
+.h{font-size:56px;line-height:1.02;max-width:640px}
+.p{max-width:520px;font-size:17px;line-height:1.5;color:#A9ACC9;padding-bottom:6px}
+</style>
+<div class="b">
+ <div>
+ <div class="eyebrow">update 23 · matcher/lib/sealring.js · rotating seal keys</div>
+ <div class="tl">
+  <div class="lab">the key you seal to · one slot = 10 min</div>
+  <div class="slots">
+   <div class="slot gone"><b>0x3b1e…</b><small>dropped</small></div>
+   <div class="slot gone"><b>0xc07a…</b><small>dropped</small></div>
+   <div class="slot gone"><b>0x92d4…</b><small>dropped</small></div>
+   <div class="slot prev">0x5f0e…<small>previous · still opens</small></div>
+   <div class="slot cur">0x7986…<small>current · seal to this</small></div>
+   <div class="slot next">next<small>not generated yet</small></div>
+  </div>
+  <div class="ticks"><span>−40 min</span><span>−30</span><span>−20</span><span>−10</span><span style="color:#EC796B">now</span><span>+10</span></div>
+  <div class="id"><span><b>identity key</b> · the only long-lived secret · Ed25519</span><span>signs receipts · signs each seal key · <b>opens nothing</b></span></div>
+ </div>
+ </div>
+ <div><div class="bottom">
+  <div class="h">A key that leaks tomorrow opens <b>nothing</b> from today.</div>
+  <div class="p">The seal key is now generated in memory, signed by the identity key, rotated every 10 minutes and dropped one period later. Every client checks the signature before sealing. Captured traffic goes dark on its own.</div>
+ </div>
+ <div class="foot"><span>GET /v1/pubkey · <b>kid · notAfter · sig</b> · 400 if stale</span><span><b>verified live by the status page</b></span></div></div>
+</div>
