@@ -1,7 +1,8 @@
 // NoirStark · sealed orders. X25519 ECDH → HKDF-SHA256 → AES-256-GCM.
 // Runs unchanged in browsers and Node ≥ 20 (WebCrypto). The matcher publishes its
 // X25519 public key; traders seal {intent, signature, viewKey} to it. Nobody on the
-// wire, and nothing on chain, sees the order before it is crossed.
+// wire, and nothing on chain, sees the order before it is crossed. The plaintext is
+// padded to a 1024-byte bucket, so every envelope has the same length.
 const subtle = globalThis.crypto.subtle;
 const te = new TextEncoder(), td = new TextDecoder();
 
@@ -31,6 +32,18 @@ async function aesKey(shared, salt, info) {
   );
 }
 
+/** Plaintext bucket. Every payload is padded with spaces to a multiple of this
+ *  before encryption, so the ciphertext length says nothing about the order:
+ *  size digits, limit, expiry, pair, all look the same on the wire. JSON.parse
+ *  ignores trailing whitespace, so open() needs no unpadding. */
+export const BUCKET = 1024;
+
+export function pad(json, bucket = BUCKET) {
+  const n = te.encode(json).length;
+  const target = Math.ceil(n / bucket) * bucket;
+  return json + ' '.repeat(target - n);
+}
+
 /** Seal a JSON-serialisable payload to the matcher's public key. */
 export async function seal(payload, recipientPubB64) {
   const eph = await subtle.generateKey({ name: 'X25519' }, true, ['deriveBits']);
@@ -39,7 +52,7 @@ export async function seal(payload, recipientPubB64) {
   const epk = new Uint8Array(await subtle.exportKey('raw', eph.publicKey));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const key = await aesKey(shared, epk, 'noirstark/seal/v1');
-  const ct = await subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(JSON.stringify(payload)));
+  const ct = await subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(pad(JSON.stringify(payload))));
   return { v: 1, epk: b64.enc(epk), iv: b64.enc(iv), ct: b64.enc(ct) };
 }
 

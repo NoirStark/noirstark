@@ -53,10 +53,11 @@ payload   = { intent, signature: [r, s], viewKey }
 eph       = X25519 keypair, fresh per order
 shared    = X25519(eph.private, matcher.publicKey)
 key       = HKDF-SHA256(shared, salt = eph.public, info = "noirstark/seal/v1")
-envelope  = { v: 1, epk: b64(eph.public), iv: b64(12 random bytes), ct: b64(AES-GCM(key, iv, JSON(payload))) }
+plain     = JSON(payload) padded with spaces to a multiple of 1024 bytes
+envelope  = { v: 1, epk: b64(eph.public), iv: b64(12 random bytes), ct: b64(AES-GCM(key, iv, plain)) }
 ```
 
-Only the matcher can open it. The `viewKey` is a random felt you keep: it is the only credential for reading or cancelling the order later.
+Only the matcher can open it. Every envelope has the same length (1,040-byte ciphertext for any order that fits the bucket), so the wire does not learn the shape of the order. The `viewKey` is a random felt you keep: it is the only credential for reading or cancelling the order later.
 
 ## 5. Before you submit
 

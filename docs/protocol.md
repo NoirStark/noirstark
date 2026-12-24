@@ -29,7 +29,7 @@ Signed as SNIP-12 revision 1 typed data, domain `NoirStark / 1 / <chainId> / 1`.
 
 ## 3. Sealing
 
-`sdk/seal.js`: ephemeral X25519 → HKDF-SHA256 (salt = ephemeral pubkey, info `noirstark/seal/v1`) → AES-256-GCM. Payload: `{intent, signature, viewKey}`. The matcher publishes its public key at `GET /v1/pubkey`. The view key is a random 128-bit secret the trader keeps; it gates `GET /v1/orders/:id` and cancellation at the matcher. On-chain cancellation needs no key: `cancel_intent(intent)` from the trader's account.
+`sdk/seal.js`: ephemeral X25519 → HKDF-SHA256 (salt = ephemeral pubkey, info `noirstark/seal/v1`) → AES-256-GCM. Payload: `{intent, signature, viewKey}`, padded with spaces to a 1,024-byte bucket so every envelope has the same length. The matcher publishes its public key at `GET /v1/pubkey`. The view key is a random 128-bit secret the trader keeps; it gates `GET /v1/orders/:id` and cancellation at the matcher. On-chain cancellation needs no key: `cancel_intent(intent)` from the trader's account.
 
 ## 4. Batch auction
 
