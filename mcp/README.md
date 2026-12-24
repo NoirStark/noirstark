@@ -44,7 +44,7 @@ Without `STARKNET_ACCOUNT` and `STARKNET_PRIVATE_KEY` the server is read-only: `
 | `approve_allowance` | one `approve` tx so the settlement contract can pull a token | **tx** |
 | `place_order` | sign the intent (SNIP-12), verify hash and signature against the contract, seal, submit. Returns `order_id` and `view_key` | signature |
 | `order_status` | remaining, fills, settlement tx of one of your orders. Needs the `view_key` | no |
-| `cancel_order` | stop the matcher from crossing the order | no |
+| `cancel_order` (returns the signed cancel receipt) | stop the matcher from crossing the order | no |
 
 Order arguments: `pair` (`STRK/USDC`), `side` (`buy` or `sell`), `size` in base token, optional `limit_price` (quote per base) or `slippage_bps` (default 50, the band around the mid), `expiry_minutes` (default 30).
 

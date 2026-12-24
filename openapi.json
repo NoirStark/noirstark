@@ -77,7 +77,7 @@
         "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
         "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["viewKey"], "properties": { "viewKey": { "type": "string" } } } } } },
         "responses": {
-          "200": { "description": "cancelled", "content": { "application/json": { "schema": { "type": "object", "properties": { "cancelled": { "type": "boolean", "const": true } } } } } },
+          "200": { "description": "cancelled, with a signed cancel receipt", "content": { "application/json": { "schema": { "type": "object", "required": ["cancelled", "receipt"], "properties": { "cancelled": { "type": "boolean", "const": true }, "receipt": { "type": "object", "required": ["hash", "cancelledAt", "window", "sig"], "description": "Ed25519 by receiptKey over utf8 \"noirstark/cancel/v1|<hash>|<cancelledAt>|<window>\": the matcher stopped crossing this hash at cancelledAt while the window committed to `window` was open. Verify with sdk/receipt.js verifyCancelReceipt", "properties": { "hash": { "type": "string" }, "cancelledAt": { "type": "integer", "description": "unix ms" }, "window": { "type": "string", "description": "commitment of the window open at cancellation, from /v1/draw" }, "sig": { "type": "string", "description": "0x-hex Ed25519 signature" } } } } } } } },
           "404": { "$ref": "#/components/responses/Error" }
         }
       }

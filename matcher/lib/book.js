@@ -12,10 +12,11 @@ export class Book {
   live(now = Math.floor(Date.now() / 1000)) {
     return [...this.orders.values()].filter((o) => !o.cancelled && BigInt(o.remaining) > 0n && Number(o.intent.expiry) > now);
   }
+  /** Marks the order cancelled and returns it (false if unknown or wrong view key). */
   cancel(id, viewKey) {
     const o = this.orders.get(id);
     if (!o || !sameKey(o.viewKey, viewKey)) return false;
-    o.cancelled = true; return true;
+    o.cancelled = true; return o;
   }
   status(id, viewKey) {
     const o = this.orders.get(id);

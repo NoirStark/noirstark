@@ -15,3 +15,15 @@ test('receipt key is derived from the seal key and signs verifiable receipts', a
   const other = receiptKeyFrom((await generateSealKeypair()).privateJwk);
   assert.ok(!verifyReceipt(receiptPublicHex(other), r));
 });
+
+import { signCancel, verifyCancel, verifyReceipt as vr, signReceipt as sr } from '../lib/receipt.js';
+test('cancel receipts verify under their own domain and never as window receipts', async () => {
+  const k = receiptKeyFrom((await generateSealKeypair()).privateJwk);
+  const c = signCancel(k, { hash: '0xabc', cancelledAt: 1700000000000, window: '0x' + '11'.repeat(32) });
+  assert.ok(verifyCancel(receiptPublicHex(k), c));
+  assert.ok(!verifyCancel(receiptPublicHex(k), { ...c, cancelledAt: c.cancelledAt + 1 }));
+  // same fields signed as a window receipt do not pass as a cancel, and vice versa
+  const w = sr(k, { hash: '0xabc', receivedAt: 1700000000000, window: c.window });
+  assert.ok(!verifyCancel(receiptPublicHex(k), { hash: w.hash, cancelledAt: w.receivedAt, window: w.window, sig: w.sig }));
+  assert.ok(!vr(receiptPublicHex(k), { hash: c.hash, receivedAt: c.cancelledAt, window: c.window, sig: c.sig }));
+});

@@ -15,6 +15,18 @@ export function receiptKeyFrom(sealPrivateJwk) {
 /** Raw 32-byte public key, 0x-hex. */
 export function receiptPublicHex(priv) { return '0x' + Buffer.from(createPublicKey(priv).export({ format: 'jwk' }).x, 'base64url').toString('hex'); }
 
+// Cancel receipts: "I stopped crossing intent <hash> at <cancelledAt>, while the window committed to <window> was open."
+export const CANCEL_DOMAIN = 'noirstark/cancel/v1';
+export const cancelMessage = (r) => Buffer.from(`${CANCEL_DOMAIN}|${r.hash}|${r.cancelledAt}|${r.window}`, 'utf8');
+export function signCancel(priv, { hash, cancelledAt, window }) {
+  const r = { hash, cancelledAt, window };
+  return { ...r, sig: '0x' + sign(null, cancelMessage(r), priv).toString('hex') };
+}
+export function verifyCancel(pubHex, r) {
+  const pub = createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x: Buffer.from(pubHex.replace(/^0x/, ''), 'hex').toString('base64url') }, format: 'jwk' });
+  try { return verify(null, cancelMessage(r), pub, Buffer.from(String(r.sig).replace(/^0x/, ''), 'hex')); } catch { return false; }
+}
+
 export const receiptMessage = (r) => Buffer.from(`${RECEIPT_DOMAIN}|${r.hash}|${r.receivedAt}|${r.window}`, 'utf8');
 
 export function signReceipt(priv, { hash, receivedAt, window }) {

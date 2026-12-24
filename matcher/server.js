@@ -13,7 +13,7 @@ import { loadPairs } from './lib/pairs.js';
 import { Book } from './lib/book.js';
 import { settle } from './lib/settle.js';
 import { newDraw } from './lib/draw.js';
-import { receiptKeyFrom, receiptPublicHex, signReceipt } from './lib/receipt.js';
+import { receiptKeyFrom, receiptPublicHex, signReceipt, signCancel } from './lib/receipt.js';
 import { SealRing } from './lib/sealring.js';
 
 const PORT = Number(process.env.PORT ?? 8787);
@@ -90,7 +90,13 @@ const server = createServer(async (req, res) => {
     }
     const m = url.pathname.match(/^\/v1\/orders\/([0-9a-f-]+)(\/cancel)?$/);
     if (m && req.method === 'GET') { const s = book.status(m[1], url.searchParams.get('view')); return s ? json(res, 200, s) : json(res, 404, { error: 'not found' }); }
-    if (m && m[2] && req.method === 'POST') { const b = await readBody(req); return book.cancel(m[1], b.viewKey) ? json(res, 200, { cancelled: true }) : json(res, 404, { error: 'not found' }); }
+    if (m && m[2] && req.method === 'POST') {
+      const b = await readBody(req); const o = book.cancel(m[1], b.viewKey);
+      if (!o) return json(res, 404, { error: 'not found' });
+      // signed statement: this hash stopped crossing at this time, while this window's commitment was open
+      const receipt = signCancel(receiptKey, { hash: o.hash, cancelledAt: Date.now(), window: draw.commit });
+      return json(res, 200, { cancelled: true, receipt });
+    }
     return json(res, 404, { error: 'not found' });
   } catch (e) { return json(res, 400, { error: String(e.message ?? e) }); }
 });

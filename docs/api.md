@@ -26,7 +26,7 @@ Every response is JSON. Errors are `{ "error": "…" }` with a 4xx status. Machi
 | GET | `/v1/draw` | `{ commit, openedAt, batchMs, jitterMs, revealed[] }` · commit = sha256 of the seed behind the open window's close; revealed = last 50 closed windows with `seed, waitMs, openedAt, closedAt`. Recompute `sha256(seed)` and `waitMs = batchMs + (sha256(seed‖"wait")[0..8] mod (2·jitterMs+1)) − jitterMs`, then compare `closedAt − openedAt` with it: the close was fixed before any order of that window arrived |
 | POST | `/v1/orders` | body = sealed envelope · returns `{ id, hash, nextBatchWithin, receipt }` · nextBatchWithin = upper bound in ms, the actual second is drawn · receipt = `{ hash, receivedAt, window, sig }`, Ed25519 over `noirstark/receipt/v1\|hash\|receivedAt\|window`, window = the open window's commitment from `/v1/draw`. `409 duplicate` if the same intent hash is already resting |
 | GET | `/v1/orders/:id?view=<viewKey>` | `{ id, pair, side, maxSize, remaining, cancelled, window, fills[] }` · needs the view key you sealed in |
-| POST | `/v1/orders/:id/cancel` | body `{ viewKey }` · stops the matcher from crossing it. To make it dead on chain, call `cancel_intent` on the contract |
+| POST | `/v1/orders/:id/cancel` | body `{ viewKey }` · stops the matcher from crossing it · returns `{ cancelled: true, receipt }`, receipt = `{ hash, cancelledAt, window, sig }`, Ed25519 over `noirstark/cancel/v1\|hash\|cancelledAt\|window`: proof the matcher stopped the order while that window was still open. To make it dead on chain, call `cancel_intent` on the contract |
 
 The matcher stores hashes, sizes and fills in RAM only. Intents are dropped one hour after they expire. Signatures are never written to disk.
 

@@ -101,6 +101,7 @@ dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px
     <button class="submit" id="submit">Seal &amp; submit</button>
     <p class="note" id="hint">Signs a SNIP-12 intent with your account, seals it to the matcher's X25519 key, and posts the envelope. No funds move until a cross is verified on chain.</p>
     <div class="env" id="env" hidden><b>LAST SEALED ENVELOPE</b><span id="envTxt"></span></div>
+    <div class="env" id="rcpt" hidden><b id="rcptKind">RECEIPT</b><span id="rcptTxt"></span></div>
     <div id="strk20" hidden style="margin-top:16px;border:1px solid var(--line2);padding:14px">
       <div class="k" style="margin-top:0">STRK20 funding · last intent</div>
       <div class="mono" style="font-size:11px;color:var(--ink2);line-height:1.6;word-break:break-all">
@@ -125,7 +126,7 @@ dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px
     <div class="panes">
       <section class="pane">
         <h3>Your intents <span>decrypted with your view key</span></h3>
-        <table><thead><tr><th>pair</th><th>side</th><th>max</th><th>filled</th><th>limit</th><th>status</th><th></th></tr></thead><tbody id="mine"></tbody></table>
+        <table><thead><tr><th>pair</th><th>side</th><th>max</th><th>filled</th><th>limit</th><th>status</th><th>receipt</th><th></th></tr></thead><tbody id="mine"></tbody></table>
         <div class="empty" id="mineEmpty">No intents yet. Everything you submit is listed here and nowhere else.</div>
       </section>
       <section class="pane">
@@ -152,6 +153,7 @@ dialog h3{font-family:var(--sans);font-weight:300;font-size:24px;margin:0 0 12px
 import { intentTypedData, priceToX128, x128ToPrice, quoteAmount, X128 } from '../sdk/typedData.js';
 import { seal, randomFelt } from '../sdk/seal.js';
 import { verifySealKey } from '../sdk/sealkey.js';
+import { verifyReceipt, verifyCancelReceipt } from '../sdk/receipt.js';
 import { encodeSettleBatch } from '../sdk/calldata.js';
 import { cross, applyFills } from '../matcher/lib/auction.js';
 
@@ -294,16 +296,19 @@ $('#submit').onclick = async () => {
   const envelope = await seal(sealedMode ? { intent, viewKey } : { intent, signature, viewKey }, state.pubkey);
   if (sealedMode) showSealed(intent, secret, p);
   $('#env').hidden = false; $('#envTxt').textContent = JSON.stringify(envelope);
-  let id;
+  let id, receipt = null, receiptOk = null;
   if (state.online) {
     const r = await fetch(state.matcher + '/v1/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(envelope) });
     const j = await r.json(); if (!r.ok) return toast('Matcher refused: ' + j.error); id = j.id;
+    // window receipt: verified here, in this tab, against the receiptKey fetched with the seal key
+    receipt = j.receipt ?? null; receiptOk = receipt ? await verifyReceipt(state.pubkey.receiptKey, receipt) : null;
+    showReceipt('WINDOW RECEIPT', receipt, receiptOk);
   } else {
     id = crypto.randomUUID();
     state.demoBook.set(id, { id, receivedAt: Date.now(), pair: intent.pair, intent, signature, remaining: maxSize, fills: [] });
     seedCounterparties(p, intent);
   }
-  state.mine.push({ id, viewKey, pair: p, intent, secret, remaining: maxSize, fills: [], cancelled: false });
+  state.mine.push({ id, viewKey, pair: p, intent, secret, remaining: maxSize, fills: [], cancelled: false, receipt, receiptOk });
   try { localStorage.setItem('noir.secrets', JSON.stringify([...JSON.parse(localStorage.getItem('noir.secrets') || '[]'), { id, secret, intent }].slice(-50))); } catch {}
   $('#size').value = ''; $('#limit').value = '';
   toast(state.online ? 'Sealed and queued for the next cross' : 'Sealed · demo cross in ' + Math.ceil((state.nextAt - Date.now()) / 1000) + ' s');
@@ -397,9 +402,18 @@ async function syncRemote() {
 setInterval(tick, 500);
 
 // ---------- cancel ----------
+function showReceipt(kind, r, ok) {
+  const el = $('#rcpt'); if (!r) { el.hidden = true; return; }
+  el.hidden = false; $('#rcptKind').textContent = kind + (ok === true ? ' · signature valid' : ok === false ? ' · SIGNATURE INVALID' : '');
+  $('#rcptTxt').textContent = JSON.stringify(r);
+}
 window.cancelIntent = async (id) => {
   const m = state.mine.find((x) => x.id === id); if (!m) return;
-  if (state.online) await fetch(`${state.matcher}/v1/orders/${id}/cancel`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ viewKey: m.viewKey }) });
+  if (state.online) {
+    const j = await (await fetch(`${state.matcher}/v1/orders/${id}/cancel`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ viewKey: m.viewKey }) })).json();
+    m.receipt = j.receipt ?? m.receipt; m.receiptOk = j.receipt ? await verifyCancelReceipt(state.pubkey.receiptKey, j.receipt) : m.receiptOk;
+    showReceipt('CANCEL RECEIPT', j.receipt, m.receiptOk);
+  }
   else { const o = state.demoBook.get(id); if (o) o.remaining = 0n; }
   m.cancelled = true; toast('Intent cancelled · on chain: cancel_intent(intent)'); render();
 };
@@ -413,7 +427,7 @@ function render() {
     const p = m.pair, filled = BigInt(m.intent.maxSize) - m.remaining;
     const status = m.cancelled ? 'cancelled' : m.remaining === 0n ? 'filled' : filled > 0n ? 'partial' : 'sealed';
     const cls = status === 'filled' ? 'ok' : status === 'cancelled' ? 'red' : status === 'partial' ? 'acc' : '';
-    return `<tr><td class="ink">${p.symbol}</td><td class="${m.intent.side === 0 ? 'ok' : 'red'}">${m.intent.side === 0 ? 'buy' : 'sell'}</td><td>${fmt(m.intent.maxSize, p.base.decimals)}</td><td class="ink">${fmt(filled, p.base.decimals)}</td><td>${x128ToPrice(m.intent.limitPxX128, p.base.decimals, p.quote.decimals, 4)}</td><td class="${cls}">${status}</td><td>${status === 'sealed' || status === 'partial' ? `<a href="#" onclick="cancelIntent('${m.id}');return false" style="color:var(--mute)">cancel</a>` : ''}</td></tr>`;
+    return `<tr><td class="ink">${p.symbol}</td><td class="${m.intent.side === 0 ? 'ok' : 'red'}">${m.intent.side === 0 ? 'buy' : 'sell'}</td><td>${fmt(m.intent.maxSize, p.base.decimals)}</td><td class="ink">${fmt(filled, p.base.decimals)}</td><td>${x128ToPrice(m.intent.limitPxX128, p.base.decimals, p.quote.decimals, 4)}</td><td class="${cls}">${status}</td><td class="${m.receiptOk === true ? 'ok' : m.receiptOk === false ? 'red' : ''}" title="${m.receipt ? 'window ' + m.receipt.window : ''}">${m.receiptOk === true ? '✓ ' + m.receipt.window.slice(0, 8) + '…' : m.receiptOk === false ? '✗ invalid' : '—'}</td><td>${status === 'sealed' || status === 'partial' ? `<a href="#" onclick="cancelIntent('${m.id}');return false" style="color:var(--mute)">cancel</a>` : ''}</td></tr>`;
   }).join('');
   $('#mineEmpty').hidden = state.mine.length > 0;
   const tape = $('#tape'); tape.innerHTML = state.tape.slice(0, 40).map((t) => `<tr><td>${new Date(t.ts).toLocaleTimeString()}</td><td class="ink">${t.pair}</td><td class="ink">${t.fills}</td><td>${t.price}</td><td class="acc">${t.mode}</td></tr>`).join('');

@@ -202,8 +202,8 @@ server.registerTool('order_status', { title: 'Order status', description: 'Remai
 server.registerTool('cancel_order', { title: 'Cancel an order', description: 'Tells the matcher to stop crossing the order (off-chain, immediate). To make the signed intent dead on chain as well, call cancel_intent on the settlement contract.',
   inputSchema: { order_id: z.string(), view_key: z.string() } },
   wrap(async ({ order_id, view_key }) => {
-    await api(`/v1/orders/${encodeURIComponent(order_id)}/cancel`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ viewKey: view_key }) });
-    return { order_id, cancelled: true };
+    const r = await api(`/v1/orders/${encodeURIComponent(order_id)}/cancel`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ viewKey: view_key }) });
+    return { order_id, cancelled: true, receipt: r.receipt ?? null, note: 'receipt: Ed25519 by the matcher receiptKey over noirstark/cancel/v1|hash|cancelledAt|window; verify with sdk/receipt.js verifyCancelReceipt' };
   }));
 
 await server.connect(new StdioServerTransport());
