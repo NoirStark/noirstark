@@ -12,7 +12,7 @@ matcher/     node server: sealed intake, 60 s midpoint batches, settlement (dry-
 mcp/         MCP server: the pool as tools for AI agents (read, prepare, seal, place, follow, cancel)
 app/         terminal (wallet signing, sealing, live tape; demo mode runs the auction in-browser)
 prints.html  every settled fill, read from FillSettled events in the browser (no server)
-status.html  thirteen live checks against the chain and the matcher, run in the browser (no server)
+status.html  sixteen live checks against the chain and the matcher, run in the browser (no server)
 docs/        protocol.md · the spec
 brand/       mark (Higgsfield · Recraft vector), OG, banner, favicons
 fonts/       Manrope + Spline Sans Mono (variable)

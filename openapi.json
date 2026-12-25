@@ -109,13 +109,15 @@
         }
       },
       "RevealedDraw": {
-        "type": "object", "required": ["commit", "seed", "waitMs", "openedAt", "closedAt"],
+        "type": "object", "required": ["commit", "seed", "waitMs", "openedAt", "closedAt", "txs", "sig"],
         "properties": {
           "commit": { "type": "string", "description": "the commitment that was served while the window was open" },
           "seed": { "type": "string", "description": "32 bytes, 0x-hex; sha256(seed) must equal commit" },
           "waitMs": { "type": "integer", "description": "the wait derived from the seed; closedAt - openedAt lands within a few seconds of it" },
           "openedAt": { "type": "integer" },
-          "closedAt": { "type": "integer" }
+          "closedAt": { "type": "integer" },
+          "txs": { "type": "string", "description": "settlement transaction hashes of this window joined by ',', or '-' when nothing crossed" },
+          "sig": { "type": "string", "description": "0x-hex Ed25519 by receiptKey over utf8 \"noirstark/close/v1|<commit>|<seed>|<openedAt>|<closedAt>|<txs>\": a close receipt. Verify with sdk/receipt.js verifyCloseReceipt" }
         }
       },
       "Pubkey": {

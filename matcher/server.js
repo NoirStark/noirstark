@@ -13,7 +13,7 @@ import { loadPairs } from './lib/pairs.js';
 import { Book } from './lib/book.js';
 import { settle } from './lib/settle.js';
 import { newDraw } from './lib/draw.js';
-import { receiptKeyFrom, receiptPublicHex, signReceipt, signCancel } from './lib/receipt.js';
+import { receiptKeyFrom, receiptPublicHex, signReceipt, signCancel, signClose } from './lib/receipt.js';
 import { SealRing } from './lib/sealring.js';
 
 const PORT = Number(process.env.PORT ?? 8787);
@@ -127,9 +127,10 @@ let draw; const draws = [];
 function scheduleBatch() {
   draw = { ...newDraw(BATCH_MS, JITTER_MS), openedAt: Date.now() };
   setTimeout(async () => {
-    const closed = draw; closed.closedAt = Date.now();
+    const closed = draw; closed.closedAt = Date.now(); const before = book.batches.length;
     try { await runBatch(); } catch (e) { console.error(`[noir] batch failed: ${e.message}`); }
-    draws.push({ commit: closed.commit, seed: closed.seed, waitMs: closed.waitMs, openedAt: closed.openedAt, closedAt: closed.closedAt });
+    const txs = book.batches.slice(before).map((b) => b.txHash ?? b.batchId).join(',') || '-';
+    draws.push(signClose(receiptKey, { commit: closed.commit, seed: closed.seed, waitMs: closed.waitMs, openedAt: closed.openedAt, closedAt: closed.closedAt, txs }));
     if (draws.length > 50) draws.shift();
     scheduleBatch();
   }, draw.waitMs).unref();

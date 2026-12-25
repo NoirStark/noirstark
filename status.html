@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NoirStark · Status</title>
-<meta name="description" content="Is NoirStark up? Fifteen checks run in your browser against Starknet mainnet and the public matcher API. Every row says where it was read. No hand-set badges.">
+<meta name="description" content="Is NoirStark up? Sixteen checks run in your browser against Starknet mainnet and the public matcher API. Every row says where it was read. No hand-set badges.">
 <link rel="icon" type="image/png" href="brand/favicon-64.png">
 <style>
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope-var.woff2) format("woff2")}
@@ -71,9 +71,9 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
 
 <header>
   <div>
-    <div class="eyebrow"><span>Status · Starknet mainnet</span><span class="at" id="at">running 15 checks…</span></div>
+    <div class="eyebrow"><span>Status · Starknet mainnet</span><span class="at" id="at">running 16 checks…</span></div>
     <h1 class="wait" id="verdict">Checking<b>.</b></h1>
-    <p class="lede">Fifteen checks, run by your browser, right now. Seven read the chain through a public RPC and <b>do not depend on us</b>. Eight ask the matcher's public API and are marked as self-reported. Every row says where its number came from and links to the place you can read it yourself.</p>
+    <p class="lede">Sixteen checks, run by your browser, right now. Seven read the chain through a public RPC and <b>do not depend on us</b>. Nine ask the matcher's public API and are marked as self-reported. Every row says where its number came from and links to the place you can read it yourself.</p>
   </div>
   <div class="tally" id="tally"><div>chain <b>—</b></div><div>matcher <b>—</b></div><div>next run <b id="next">—</b></div></div>
 </header>
@@ -187,6 +187,13 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
       const { verifySealKey } = await import('./sdk/sealkey.js'); const signed = await verifySealKey(body.receiptKey, body);
       const left = Math.round((body.notAfter - Date.now()) / 1000), period = Math.round((body.rotateMs ?? 0) / 1000); const fresh = left > -period && left <= period + 5;
       return { state: signed && fresh ? 'ok' : 'bad', value: `key id <b>${esc(body.kid)}</b> · rotates every <b>${period} s</b> · current one retires in <b>${Math.max(left, 0)} s</b> · identity signature <b>${signed ? 'valid' : '<em>invalid</em>'}</b>`, sub: signed ? 'Ed25519 by receiptKey over the key, its id and its expiry; the previous key is held one more period, then dropped. The secret in the environment seals nothing' : 'the key is not signed by the receipt key: do not seal to it', href: `${API}/v1/pubkey` }; } },
+    closes: { n: 'Signed closes', s: 'GET /v1/draw · each revealed close verified against the identity key', go: 'raw', run: async (ctx) => {
+      const { body } = await api('/v1/draw'); const key = (ctx.pubkey ?? (await api('/v1/pubkey')).body).receiptKey; const rev = body.revealed ?? [];
+      if (!rev.length) return { state: 'ok', value: 'no window has closed since the process started', sub: 'the first close will be signed: commit, seed, open and close times and the settled transactions, Ed25519 by receiptKey', href: `${API}/v1/draw` };
+      const { verifyCloseReceipt } = await import('./sdk/receipt.js'); let good = 0, txs = 0;
+      for (const d of rev) { if (d.sig && await verifyCloseReceipt(key, d)) good++; if (d.txs && d.txs !== '-') txs += d.txs.split(',').length; }
+      const last = rev[rev.length - 1];
+      return { state: good === rev.length ? 'ok' : 'bad', value: `<b>${good} / ${rev.length}</b> closes signed · last at <b>${new Date(last.closedAt).toISOString().slice(11, 19)} UTC</b> · <b>${txs}</b> settlement${txs === 1 ? '' : 's'} named`, sub: good === rev.length ? 'Ed25519 by receiptKey over commit, seed, openedAt, closedAt and the settled tx hashes; a window receipt names a commit, this signs when that commit closed' : 'a revealed close is unsigned or its signature fails: the matcher could deny when a window closed', href: `${API}/v1/draw` }; } },
     pairs: { n: 'Pairs served', s: 'GET /v1/pairs · each id checked on chain with pair_of', go: 'raw', run: async () => {
       const { body } = await api('/v1/pairs'); const res = await Promise.all(body.map(async (p) => { const [base, quote, en] = await call(SETTLEMENT, SEL.pair_of, [p.id]); return BigInt(en) === 1n && norm(base) === norm(p.base.address) && norm(quote) === norm(p.quote.address); }));
       const okN = res.filter(Boolean).length;
@@ -234,7 +241,7 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
   async function run() {
     clearInterval(timer);
     document.querySelectorAll('.row').forEach((r) => { r.className = 'row wait'; });
-    document.getElementById('at').textContent = 'running 15 checks…';
+    document.getElementById('at').textContent = 'running 16 checks…';
     const v = document.getElementById('verdict'); v.className = 'wait'; v.innerHTML = 'Checking<b>.</b>';
     const ctx = {};
     // chain first for `last`→`totals` sharing, then the matcher (its pairs/batch checks also hit the chain)
@@ -246,7 +253,7 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
     const now = new Date().toISOString().slice(11, 19) + ' UTC';
     document.getElementById('at').textContent = `checked at ${now}`;
     v.className = '';
-    if (!bad) v.innerHTML = 'All <b>fifteen</b> checks pass<span class="dot">.</span>';
+    if (!bad) v.innerHTML = 'All <b>sixteen</b> checks pass<span class="dot">.</span>';
     else if (matchBad && !chainBad) v.innerHTML = 'Chain fine<span class="dot">.</span><br><b>Matcher degraded.</b>';
     else if (chainBad && !matchBad) v.innerHTML = 'Matcher up<span class="dot">.</span><br><b>Chain read failed.</b>';
     else v.innerHTML = `<b>${bad}</b> check${bad === 1 ? '' : 's'} failing<span class="dot">.</span>`;

@@ -27,3 +27,15 @@ test('cancel receipts verify under their own domain and never as window receipts
   assert.ok(!verifyCancel(receiptPublicHex(k), { hash: w.hash, cancelledAt: w.receivedAt, window: w.window, sig: w.sig }));
   assert.ok(!vr(receiptPublicHex(k), { hash: c.hash, receivedAt: c.cancelledAt, window: c.window, sig: c.sig }));
 });
+
+import { signClose, verifyClose } from '../lib/receipt.js';
+test('close receipts sign the whole window and never pass under another domain', async () => {
+  const k = receiptKeyFrom((await generateSealKeypair()).privateJwk);
+  const d = signClose(k, { commit: '0x' + '11'.repeat(32), seed: '0x' + '22'.repeat(32), waitMs: 61000, openedAt: 1700000000000, closedAt: 1700000061000, txs: '' });
+  assert.equal(d.txs, '-');
+  assert.ok(verifyClose(receiptPublicHex(k), d));
+  assert.ok(!verifyClose(receiptPublicHex(k), { ...d, closedAt: d.closedAt + 1 }));
+  assert.ok(!verifyClose(receiptPublicHex(k), { ...d, txs: '0xabc' }));
+  const other = receiptKeyFrom((await generateSealKeypair()).privateJwk);
+  assert.ok(!verifyClose(receiptPublicHex(other), d));
+});

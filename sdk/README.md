@@ -23,6 +23,7 @@ Or copy the seven files: they are plain ES modules and only `sealed.js` imports 
 | `typedData` | `intentTypedData(intent, chainId)`: the SNIP-12 rev 1 message your account signs (7 fields, domain `NoirStark v1`). `priceToX128`, `x128ToPrice`, `SIDE`. |
 | `seal` | `seal(payload, pubkey)`: X25519 ECDH → HKDF-SHA256 → AES-256-GCM envelope the matcher opens, padded to a 1,024-byte bucket. Pass the whole `/v1/pubkey` object so the envelope names the key id. `open`, `generateSealKeypair`, `randomFelt`. |
 | `sealkey` | `verifySealKey(receiptKey, pubkey)`: the seal key rotates every 10 minutes; check it is signed by the matcher's identity key before sealing. `kidOf`. |
+| `receipt` | `verifyReceipt`, `verifyCancelReceipt`, `verifyCloseReceipt(receiptKey, close)`: the matcher's three signed statements, window arrival, cancel and window close, checked with WebCrypto Ed25519. |
 | `calldata` | `encodeIntent`, `encodeFill`, `encodeSettleBatch`, `encodeCancelIntent`: the Cairo calldata layouts of `NoirSettlement`. |
 | `sealed` | Helpers for the STRK20 shielded flow (Sepolia): commitments, deposit, claim and refund actions. |
 

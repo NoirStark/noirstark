@@ -31,6 +31,7 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | Rotating seal keys: the key traders seal to is generated in memory, signed by the matcher's identity key, rotated every 10 minutes and dropped one period later. The secret in the environment seals nothing. A key leaked later opens nothing, 24 Dec 2026 | [pubkey](https://matcher-production-5790583a.up.railway.app/v1/pubkey) · [status](../status) · [sdk/sealkey.js](https://github.com/NoirStark/noirstark/blob/main/sdk/sealkey.js) |
 | Cancel receipts: stopping an order returns an Ed25519 statement of its hash, the time and the open window, under its own domain, so a cancel can be proved to have landed before a close, 24 Dec 2026 | [API](api.html) · [sdk/receipt.js](https://github.com/NoirStark/noirstark/blob/main/sdk/receipt.js) |
 | Terminal verifies receipts: every window receipt and cancel receipt is checked in the browser against the matcher's identity key and shown next to the order, 24 Dec 2026 | [terminal](../app/) |
+| Signed closes: every revealed window close carries an Ed25519 statement of its commit, seed, open and close times and the settled transactions, so the receipts traders hold resolve to a close the matcher cannot deny or move, 25 Dec 2026 | [draw](https://matcher-production-5790583a.up.railway.app/v1/draw) · [status](../status) · [sdk/receipt.js](https://github.com/NoirStark/noirstark/blob/main/sdk/receipt.js) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now

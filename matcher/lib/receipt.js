@@ -27,6 +27,21 @@ export function verifyCancel(pubHex, r) {
   try { return verify(null, cancelMessage(r), pub, Buffer.from(String(r.sig).replace(/^0x/, ''), 'hex')); } catch { return false; }
 }
 
+// Close receipts: "the window committed to <commit> (seed <seed>) opened at <openedAt>, closed at <closedAt>
+// and settled <txs>." Signed once per close, served in /v1/draw.revealed. txs = settled tx hashes joined
+// by ',' or '-' when nothing crossed. Ties every window receipt and cancel receipt to a close the
+// matcher cannot later deny or move.
+export const CLOSE_DOMAIN = 'noirstark/close/v1';
+export const closeMessage = (d) => Buffer.from(`${CLOSE_DOMAIN}|${d.commit}|${d.seed}|${d.openedAt}|${d.closedAt}|${d.txs}`, 'utf8');
+export function signClose(priv, { commit, seed, waitMs, openedAt, closedAt, txs }) {
+  const d = { commit, seed, waitMs, openedAt, closedAt, txs: txs || '-' };
+  return { ...d, sig: '0x' + sign(null, closeMessage(d), priv).toString('hex') };
+}
+export function verifyClose(pubHex, d) {
+  const pub = createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x: Buffer.from(pubHex.replace(/^0x/, ''), 'hex').toString('base64url') }, format: 'jwk' });
+  try { return verify(null, closeMessage(d), pub, Buffer.from(String(d.sig).replace(/^0x/, ''), 'hex')); } catch { return false; }
+}
+
 export const receiptMessage = (r) => Buffer.from(`${RECEIPT_DOMAIN}|${r.hash}|${r.receivedAt}|${r.window}`, 'utf8');
 
 export function signReceipt(priv, { hash, receivedAt, window }) {
