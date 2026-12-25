@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{padding:84px 120px 80px}
+.h{font-size:60px;max-width:900px}
+.chart{position:relative;margin-top:44px;flex:1;display:grid;grid-template-columns:1fr 2px 1fr;gap:0 0}
+.axis{background:#EC796B;position:relative}
+.axis span{position:absolute;left:50%;transform:translateX(-50%);top:-30px;white-space:nowrap;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#EC796B}
+.side{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:40px 0 0}
+.side.l{align-items:flex-end;padding-right:22px}.side.r{align-items:flex-start;padding-left:22px}
+.lab{font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0;margin-bottom:6px}
+.bar{height:44px;display:flex;align-items:center;position:relative;font-family:"Spline Sans Mono",monospace;font-size:14px;color:#EDEBF5}
+.bar .seg{height:100%;background:#EDEBF5}
+.bar .rest{height:100%;background:repeating-linear-gradient(135deg,rgba(169,172,201,.35) 0 2px,transparent 2px 8px);border:1px solid rgba(169,172,201,.35)}
+.l .bar{flex-direction:row-reverse}
+.bar .t{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;color:#A9ACC9}
+.l .bar .t{right:calc(100% + 14px)}.r .bar .t{left:calc(100% + 14px)}
+.bar .t b{color:#fff;font-weight:500}
+.r .seg{background:#EC796B}
+.sum{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.14em;color:#A9ACC9;margin-top:10px}
+.sum b{color:#fff;font-weight:500}
+.p{margin-top:26px;max-width:1240px;font-size:18px}
+</style>
+<div class="b">
+ <div class="eyebrow">on the tech · matcher/lib/auction.js · allocation</div>
+ <div class="h">Nobody is <b>first in line.</b></div>
+ <div class="chart">
+  <div class="side l">
+   <div class="lab">sells · lighter side · filled in full</div>
+   <div class="bar"><div class="seg" style="width:240px"></div><span class="t"><b>150</b> → 150</span></div>
+   <div class="bar"><div class="seg" style="width:144px"></div><span class="t"><b>90</b> → 90</span></div>
+   <div class="bar"><div class="seg" style="width:256px"></div><span class="t"><b>160</b> → 160</span></div>
+   <div class="sum">supply <b>400</b> · matched <b>400</b></div>
+  </div>
+  <div class="axis"><span>mid · one price · every fill</span></div>
+  <div class="side r">
+   <div class="lab">buys · heavier side · pro-rata on size</div>
+   <div class="bar"><div class="seg" style="width:224px"></div><div class="rest" style="width:336px"></div><span class="t"><b>400</b> → 160 · 40 %</span></div>
+   <div class="bar"><div class="seg" style="width:168px"></div><div class="rest" style="width:252px"></div><span class="t"><b>300</b> → 120 · 40 %</span></div>
+   <div class="bar"><div class="seg" style="width:112px"></div><div class="rest" style="width:168px"></div><span class="t"><b>200</b> → 80 · 40 %</span></div>
+   <div class="bar"><div class="seg" style="width:56px"></div><div class="rest" style="width:84px"></div><span class="t"><b>100</b> → 40 · 40 %</span></div>
+   <div class="sum">demand <b>1 000</b> · matched <b>400</b> · the rest rests for the next window</div>
+  </div>
+ </div>
+ <div class="p">No price-time priority. Every eligible order crosses at the oracle mid; the lighter side is filled in full and the heavier side pro-rata on remaining size. Arriving two milliseconds earlier buys you nothing but the rounding unit. <b>Speed is not a strategy here. Size is.</b></div>
+ <div class="foot"><span>example batch · base units · all limits eligible</span><span><b>cross()</b> · allocate() · exact integers</span></div>
+</div>
