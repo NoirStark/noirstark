@@ -395,7 +395,7 @@ async function syncRemote() {
     const b = await (await fetch(state.matcher + '/v1/batches')).json();
     state.tape = b.slice().reverse().map((x) => ({ ts: x.ts * 1000, pair: x.pair, fills: x.fills, price: '—', mode: x.mode + (x.txHash ? ' · ' + x.txHash.slice(0, 10) : '') }));
     state.demoBatches = b.length;
-    for (const m of state.mine) { const s = await (await fetch(`${state.matcher}/v1/orders/${m.id}?view=${m.viewKey}`)).json(); if (s.remaining) { m.remaining = BigInt(s.remaining); m.fills = s.fills.map((f) => ({ ...f, size: BigInt(f.size), price: BigInt(f.priceX128) })); m.cancelled = s.cancelled; } }
+    for (const m of state.mine) { const s = await (await fetch(`${state.matcher}/v1/orders/${m.id}`, { headers: { 'x-view-key': m.viewKey } })).json(); if (s.remaining) { m.remaining = BigInt(s.remaining); m.fills = s.fills.map((f) => ({ ...f, size: BigInt(f.size), price: BigInt(f.priceX128) })); m.cancelled = s.cancelled; } }
   } catch {}
   render();
 }

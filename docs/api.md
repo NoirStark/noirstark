@@ -25,10 +25,10 @@ Every response is JSON. Errors are `{ "error": "…" }` with a 4xx status. Machi
 | GET | `/v1/batches` | last 50 settled batches: `[{ batchId, pair, fills, ts, mode, txHash }]` · counts and hashes only, never sizes |
 | GET | `/v1/draw` | `{ commit, openedAt, batchMs, jitterMs, revealed[] }` · commit = sha256 of the seed behind the open window's close; revealed = last 50 closed windows with `seed, waitMs, openedAt, closedAt, txs, sig`. `sig` = Ed25519 by `receiptKey` over `noirstark/close/v1\|commit\|seed\|openedAt\|closedAt\|txs` (txs = settled tx hashes joined by `,`, or `-`): the matcher signs when each window closed and what it settled, so a window receipt's commit resolves to a close it cannot deny. Recompute `sha256(seed)` and `waitMs = batchMs + (sha256(seed‖"wait")[0..8] mod (2·jitterMs+1)) − jitterMs`, then compare `closedAt − openedAt` with it: the close was fixed before any order of that window arrived |
 | POST | `/v1/orders` | body = sealed envelope · returns `{ id, hash, nextBatchWithin, receipt }` · nextBatchWithin = upper bound in ms, the actual second is drawn · receipt = `{ hash, receivedAt, window, sig }`, Ed25519 over `noirstark/receipt/v1\|hash\|receivedAt\|window`, window = the open window's commitment from `/v1/draw`. `409 duplicate` if the same intent hash is already resting |
-| GET | `/v1/orders/:id?view=<viewKey>` | `{ id, pair, side, maxSize, remaining, cancelled, window, fills[] }` · needs the view key you sealed in |
+| GET | `/v1/orders/:id` | header `X-View-Key: <viewKey>` · `{ id, pair, side, maxSize, remaining, cancelled, window, fills[] }` · needs the view key you sealed in. The key travels in a header, never in the URL: a `?view=` query is refused with 400 so it cannot end up in a request log |
 | POST | `/v1/orders/:id/cancel` | body `{ viewKey }` · stops the matcher from crossing it · returns `{ cancelled: true, receipt }`, receipt = `{ hash, cancelledAt, window, sig }`, Ed25519 over `noirstark/cancel/v1\|hash\|cancelledAt\|window`: proof the matcher stopped the order while that window was still open. To make it dead on chain, call `cancel_intent` on the contract |
 
-The matcher stores hashes, sizes and fills in RAM only. Intents are dropped one hour after they expire. Signatures are never written to disk.
+The matcher stores hashes, sizes and fills in RAM only. Intents are dropped one hour after they expire. A batch settled on chain is never written to disk; only a dry run (no operator key configured) keeps its call in `matcher/data/` for replay. The view key is read from a header, so it never appears in a request line.
 
 ## 3. The intent
 
@@ -82,7 +82,7 @@ if (!(await verifySealKey(pub.receiptKey, pub))) throw new Error('seal key not s
 const env = await seal({ intent, signature: [sig.r, sig.s], viewKey }, pub); // carries pub.kid
 
 const { id } = await (await fetch(`${M}/v1/orders`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(env) })).json();
-const status = await (await fetch(`${M}/v1/orders/${id}?view=${viewKey}`)).json();
+const status = await (await fetch(`${M}/v1/orders/${id}`, { headers: { 'x-view-key': viewKey } })).json();
 ```
 
 `deploy/mainnet-cross.mjs` in the repository is a complete example: two accounts, a buy and a sell, allowances, submission and the wait for the batch.

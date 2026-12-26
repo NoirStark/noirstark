@@ -63,7 +63,7 @@ if (!(await verifySealKey(pub.receiptKey, pub))) throw new Error('seal key not s
 const envelope = await seal({ intent, signature, viewKey }, pub);
 const { id } = await (await fetch(`${MATCHER}/v1/orders`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(envelope) })).json();
 
-const status = await (await fetch(`${MATCHER}/v1/orders/${id}?view=${viewKey}`)).json();
+const status = await (await fetch(`${MATCHER}/v1/orders/${id}`, { headers: { 'x-view-key': viewKey } })).json(); // header, never the URL
 ```
 
 Before the first order, approve the **settlement contract** (never the matcher) to spend the side you are selling: USDC for a buy, the base token for a sell. The contract pulls funds only inside a fill you signed. Everything the contract checks is listed in the [trust model](https://www.noirstark.com/docs/trust.html).

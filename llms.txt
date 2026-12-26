@@ -29,6 +29,7 @@ Live since 8 Dec 2026. Unaudited v0. The settlement contract has no upgrade path
 
 - Status: https://www.noirstark.com/status (checks run in your browser, seven against the chain, nine against the matcher).
 - Receipts: POST /v1/orders returns an Ed25519-signed receipt (hash, receivedAt, window commitment); key in GET /v1/pubkey as receiptKey; verify with sdk/receipt.js. Cancelling returns a cancel receipt under noirstark/cancel/v1 (hash, cancelledAt, window); the terminal verifies both in the browser.
+- View key: read an order with GET /v1/orders/:id and the X-View-Key header; the key is never accepted in the URL, so it never lands in a request log. When the matcher settles on chain it writes nothing to disk.
 - Seal key: GET /v1/pubkey serves an ephemeral X25519 key (kid, notAfter, sig) that rotates every 10 minutes and is dropped one period later; sig is Ed25519 by receiptKey, verify with sdk/sealkey.js. A leaked key opens nothing after that.
 - Envelopes: the sealed payload is padded to a 1,024-byte bucket, so ciphertext length reveals nothing about the order (sdk/seal.js, BUCKET).
 - Draw: https://matcher-production-5790583a.up.railway.app/v1/draw (the close of each batch is committed before the window opens and revealed after; recompute sha256(seed) and the wait yourself; every revealed close is signed by receiptKey under noirstark/close/v1 with the settled tx hashes, verify with sdk/receipt.js verifyCloseReceipt).

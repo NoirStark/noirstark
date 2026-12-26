@@ -193,7 +193,7 @@ server.registerTool('place_order', { title: 'Place a sealed order', description:
 server.registerTool('order_status', { title: 'Order status', description: 'Remaining size, cancellation flag and fills of one of your orders. Needs the view_key returned by place_order.',
   inputSchema: { order_id: z.string(), view_key: z.string() } },
   wrap(async ({ order_id, view_key }) => {
-    const [st, ps, bs] = await Promise.all([api(`/v1/orders/${encodeURIComponent(order_id)}?view=${encodeURIComponent(view_key)}`), pairs(), api('/v1/batches')]);
+    const [st, ps, bs] = await Promise.all([api(`/v1/orders/${encodeURIComponent(order_id)}`, { headers: { 'x-view-key': view_key } }), pairs(), api('/v1/batches')]);
     const pair = ps.find((p) => p.id === st.pair) ?? ps[0];
     const fills = (st.fills ?? []).map((f) => { const b = bs.find((x) => x.batchId === f.batchId); return { batchId: f.batchId, size: `${fromUnits(f.size, pair.base.decimals)} ${pair.base.symbol}`, price: `${pricePretty(f.priceX128, pair)} ${pair.quote.symbol}`, tx: b?.txHash ?? null, voyager: b?.txHash ? VOYAGER + b.txHash : null }; });
     return { order_id: st.id, pair: pair.symbol, side: st.side === 0 ? 'buy' : 'sell', size: `${fromUnits(st.maxSize, pair.base.decimals)} ${pair.base.symbol}`, remaining: `${fromUnits(st.remaining, pair.base.decimals)} ${pair.base.symbol}`, cancelled: !!st.cancelled, fills, state: st.cancelled ? 'cancelled' : fills.length && BigInt(st.remaining) === 0n ? 'filled' : fills.length ? 'partially filled' : 'open, waiting for the next batch' };

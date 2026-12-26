@@ -32,6 +32,7 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | Cancel receipts: stopping an order returns an Ed25519 statement of its hash, the time and the open window, under its own domain, so a cancel can be proved to have landed before a close, 24 Dec 2026 | [API](api.html) · [sdk/receipt.js](https://github.com/NoirStark/noirstark/blob/main/sdk/receipt.js) |
 | Terminal verifies receipts: every window receipt and cancel receipt is checked in the browser against the matcher's identity key and shown next to the order, 24 Dec 2026 | [terminal](../app/) |
 | Signed closes: every revealed window close carries an Ed25519 statement of its commit, seed, open and close times and the settled transactions, so the receipts traders hold resolve to a close the matcher cannot deny or move, 25 Dec 2026 | [draw](https://matcher-production-5790583a.up.railway.app/v1/draw) · [status](../status) · [sdk/receipt.js](https://github.com/NoirStark/noirstark/blob/main/sdk/receipt.js) |
+| Privacy, two leaks closed: the view key travels only in a header (a `?view=` URL is refused), and a batch settled on chain is never written to disk, so no file holds order ids, sizes or signatures, 26 Dec 2026 | [API](api.html) · [matcher/lib/settle.js](https://github.com/NoirStark/noirstark/blob/main/matcher/lib/settle.js) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now

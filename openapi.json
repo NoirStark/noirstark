@@ -62,7 +62,7 @@
         "description": "Needs the view key sealed into the envelope. Without it the order does not exist to the API.",
         "parameters": [
           { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } },
-          { "name": "view", "in": "query", "required": true, "schema": { "type": "string" }, "description": "the view key you sealed in" }
+          { "name": "X-View-Key", "in": "header", "required": true, "schema": { "type": "string" }, "description": "the view key you sealed in. Header only: a ?view= query is refused with 400 so the key never lands in a request log" }
         ],
         "responses": {
           "200": { "description": "ok", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OrderStatus" } } } },

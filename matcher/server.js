@@ -44,7 +44,7 @@ const receiptKey = receiptKeyFrom(identitySecret); const receiptPub = receiptPub
 const ROTATE_MS = Number(process.env.ROTATE_MS ?? 600_000);
 const ring = new SealRing({ identity: receiptKey, rotateMs: ROTATE_MS }); await ring.rotate(); ring.start();
 
-const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS' }); res.end(JSON.stringify(body, (_, v) => (typeof v === 'bigint' ? v.toString() : v))); };
+const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, x-view-key', 'access-control-allow-methods': 'GET,POST,OPTIONS' }); res.end(JSON.stringify(body, (_, v) => (typeof v === 'bigint' ? v.toString() : v))); };
 const readBody = (req) => new Promise((ok, ko) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 64_000) ko(new Error('too large')); }); req.on('end', () => { try { ok(s ? JSON.parse(s) : {}); } catch (e) { ko(e); } }); });
 
 /** Verify a sealed order. The chain re-verifies everything that matters; this only rejects malformed input. */
@@ -89,7 +89,11 @@ const server = createServer(async (req, res) => {
       return json(res, 201, { id: order.id, hash: v.hash, nextBatchWithin: BATCH_MS + JITTER_MS, receipt });
     }
     const m = url.pathname.match(/^\/v1\/orders\/([0-9a-f-]+)(\/cancel)?$/);
-    if (m && req.method === 'GET') { const s = book.status(m[1], url.searchParams.get('view')); return s ? json(res, 200, s) : json(res, 404, { error: 'not found' }); }
+    if (m && req.method === 'GET') {
+      // the view key travels in a header, never in the URL: request lines are what proxies and edges log
+      if (url.searchParams.has('view')) return json(res, 400, { error: 'send the view key in the X-View-Key header, not in the URL' });
+      const s = book.status(m[1], req.headers['x-view-key']); return s ? json(res, 200, s) : json(res, 404, { error: 'not found' });
+    }
     if (m && m[2] && req.method === 'POST') {
       const b = await readBody(req); const o = book.cancel(m[1], b.viewKey);
       if (!o) return json(res, 404, { error: 'not found' });
