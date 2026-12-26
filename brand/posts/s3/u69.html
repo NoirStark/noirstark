@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{padding:80px 120px 76px}
+.h{font-size:58px;max-width:1120px;margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;flex:1}
+.pane{border:1px solid rgba(237,235,245,.14);background:#090924;padding:24px 28px 20px;font-family:"Spline Sans Mono",monospace;font-size:14.5px;line-height:1.9;color:#A9ACC9;display:flex;flex-direction:column}
+.pane .t{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#EC796B;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(237,235,245,.12);display:flex;justify-content:space-between}
+.pane .t span:last-child{color:#6F73A0}
+.ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln .d{color:#6F73A0}.ln .w{color:#EDEBF5}.ln .x{color:#EC796B}
+.ln .old{text-decoration:line-through;text-decoration-color:#EC796B;color:#6F73A0}
+.ln.bad{color:rgba(169,172,201,.55)}
+.verdict{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(237,235,245,.14);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6F73A0}
+.verdict b{color:#fff;font-weight:500}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#6F73A0;text-align:center}
+.empty .big{font-family:Manrope,sans-serif;font-weight:200;font-size:96px;letter-spacing:-.05em;color:#EDEBF5;line-height:1}
+.empty .big b{font-weight:800;color:#EC796B}
+.p{margin-top:26px;max-width:1240px;font-size:17.5px;line-height:1.5}
+</style>
+<div class="b">
+ <div class="eyebrow">update 27 · matcher/server.js · matcher/lib/settle.js · privacy</div>
+ <div class="h">Privacy in a dark pool is also what the <b>logs</b> and the <b>disk</b> never see.</div>
+ <div class="two">
+  <div class="pane">
+   <div class="t"><span>edge access log · what a proxy keeps</span><span>before → now</span></div>
+   <div class="ln bad"><span class="d">13:41:02</span> GET /v1/orders/7c1e…?<span class="old">view=0x5a9…e31f</span> 200</div>
+   <div class="ln bad"><span class="d">13:41:12</span> GET /v1/orders/7c1e…?<span class="old">view=0x5a9…e31f</span> 200</div>
+   <div class="ln bad"><span class="d">13:41:23</span> GET /v1/orders/7c1e…?<span class="old">view=0x5a9…e31f</span> 200</div>
+   <div class="ln"><span class="d">13:42:04</span> GET /v1/orders/7c1e… <span class="w">200</span> <span class="x">· key in X-View-Key, not here</span></div>
+   <div class="ln"><span class="d">13:42:15</span> GET /v1/orders/7c1e… <span class="w">200</span></div>
+   <div class="ln"><span class="d">13:42:31</span> GET /v1/orders/7c1e…?view=… <span class="x">400</span> <span class="x">· refused</span></div>
+   <div class="verdict">reads and cancels your order · <b>never in a URL again</b></div>
+  </div>
+  <div class="pane">
+   <div class="t"><span>matcher/data/ · after an on-chain batch</span><span>ls -la</span></div>
+   <div class="empty"><div class="big">0 <b>files</b></div><div>ids · sizes · signatures<br>nothing outlives the process</div></div>
+   <div class="verdict">a settled batch lives on chain · <b>the matcher keeps no copy</b></div>
+  </div>
+ </div>
+ <div class="p">Two leaks closed, both in the plumbing, not the pool. The view key travels only in a header; a ?view= URL is refused with 400, so it cannot land in a request log. A batch sent on chain is never written to disk. <b>The order is sealed. Now the paths around it are too.</b></div>
+ <div class="foot"><span>GET /v1/orders/:id · <b>X-View-Key</b> · 400 on ?view=</span><span><b>settle()</b> · onchain → no file</span></div>
+</div>
