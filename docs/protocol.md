@@ -135,8 +135,11 @@ Pairs live on mainnet (all read through the Pragma adapter):
 | STRK/USDC | `0x5a530b3e7a7c9693ff7a7b8762c5592c2b6def7c79fa149db2c689a7378d77e` |
 | ETH/USDC | `0x363fed9bfc2aa259346ff4b21403dd6812f07e89d18b9226b1eba4ed0796b95` |
 | WBTC/USDC | `0x764ba45e33420d09ee0ea3617da3a56aaf735e7e920aecf4fc4577ac176d82a` |
+| STRK/USDT | `0x54cee6ba13489680aa8b5e438992e2b4a24f1e0c7b6b2794126a32570e76d12` |
+| ETH/USDT | `0x31f4a8d47bd721efdd479d5e3319030e3c033b5241a87abb535d03be7643f37` |
+| WBTC/USDT | `0x7786f3b9144a9260305195dad97ed62056589ae4550166d061a599fa74ed959` |
 
-Feeds and pairs txs: [`0x6e362a58…`](https://voyager.online/tx/0x6e362a58febfada847ede66f7b5f5f2da83903a9a770ae11cc38318c959f7a7), [`0x7be7f22d…`](https://voyager.online/tx/0x7be7f22d4501d4602fab0d3001175a917ad001aef375d485832b76ed19f0adf).
+Feeds and pairs txs: [`0x6e362a58…`](https://voyager.online/tx/0x6e362a58febfada847ede66f7b5f5f2da83903a9a770ae11cc38318c959f7a7), [`0x7be7f22d…`](https://voyager.online/tx/0x7be7f22d4501d4602fab0d3001175a917ad001aef375d485832b76ed19f0adf), [`0x2350ecc7…`](https://voyager.online/tx/0x2350ecc700de77b70ca8471b149dd93ac3bde25dfc7baef7a4f5e010e06457e) (USDT feed and the three USDT pairs, 27 Dec 2026).
 
 
 ## Deployed · Starknet Sepolia

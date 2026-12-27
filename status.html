@@ -108,9 +108,10 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
   const USDC = '0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8';
   const ETH = '0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7';
   const WBTC = '0x03fe2b97c1fd336e750087d68b9b867997fd64a2661ff3ca5a7c771641e8e7ac';
+  const USDT = '0x068f5c6a61780768455de69077e07e89787839bf8166decfbf92b645209c0fb8';
   const PRAGMA = '0x2a85bd616f912537c50a49a4076db02c00b29b2cdc8a197ce92ed1837fa875b'; // Pragma's own oracle on mainnet, the contract the adapter reads
-  const TOKENS = { STRK: { a: STRK, d: 18, feed: '0x5354524b2f555344' }, USDC: { a: USDC, d: 6, feed: '0x555344432f555344' }, ETH: { a: ETH, d: 18, feed: '0x4554482f555344' }, WBTC: { a: WBTC, d: 8, feed: '0x574254432f555344' } }; // feed = short string 'XXX/USD'
-  const PAIRS = [['STRK', 'ETH'], ['STRK', 'WBTC'], ['STRK', 'USDC'], ['ETH', 'USDC'], ['WBTC', 'USDC']];
+  const TOKENS = { STRK: { a: STRK, d: 18, feed: '0x5354524b2f555344' }, USDC: { a: USDC, d: 6, feed: '0x555344432f555344' }, ETH: { a: ETH, d: 18, feed: '0x4554482f555344' }, WBTC: { a: WBTC, d: 8, feed: '0x574254432f555344' }, USDT: { a: USDT, d: 6, feed: '0x555344542f555344' } }; // feed = short string 'XXX/USD'
+  const PAIRS = [['STRK', 'ETH'], ['STRK', 'WBTC'], ['STRK', 'USDC'], ['ETH', 'USDC'], ['WBTC', 'USDC'], ['STRK', 'USDT'], ['ETH', 'USDT'], ['WBTC', 'USDT']];
   const SLOT = { max_age: '0x3b1b93cfa5ce41ec95b7c670631358e22d7017b4dbf0dc34b59d84a991375ca', min_sources: '0x22b6d9997de3b0ab1f2bae95dc15d063d26988a0c51617a58e74911251792fc' }; // storage addresses of the adapter's limits (sn_keccak of the variable name)
   const SEL = { risk: '0x357fefc88a574608aedf857c111706f4dd28d0b0a424b2f635238079852687a', operator: '0x2a52cf33029de9f84853745a87af28464c80bf0346df1b32e205fc73319f622', pair_of: '0x366505ce99419b3378b5c397ed6e2c20f2dd61d86efe4d36f5b1dab89f19864', mid: '0x350b33e650f5712a8b36ce8603d82e805471868a4a77751d1e23dbc85b8f4cf', median: '0x24b869ce68dd257b370701ca16e4aaf9c6483ff6805d04ba7661f3a0b6ce59', feed_of: '0x153305644a701e36af1ef05031c8cd885fec07193b8580e2c5a64e389a92993' };
   const SEL_FILL = '0x8d06e121ea0f1f4c129b925f3899c4eed5aacab794969b67d84803abd4cc4b';
@@ -148,7 +149,7 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
     operator: { n: 'Operator', s: 'the only account allowed to call settle_batch', go: 'account', run: async () => {
       const [op] = await call(SETTLEMENT, SEL.operator);
       return { state: 'ok', value: `<b>${short(op)}</b>`, sub: 'can submit batches; cannot move funds outside a signed intent, cannot change the code', href: `${VOY}/contract/${norm(op)}` }; } },
-    oracle: { n: 'Oracle', s: 'Pragma adapter · the mid of all five pairs over 60 s', go: 'adapter', run: async () => {
+    oracle: { n: 'Oracle', s: 'Pragma adapter · the mid of all eight pairs over 60 s', go: 'adapter', run: async () => {
       const cls = await rpc('starknet_getClassHashAt', ['latest', ORACLE]);
       const fmt = (x, b, q) => { const v = Number((x * 10n ** BigInt(TOKENS[b].d) * 10n ** 10n / 10n ** BigInt(TOKENS[q].d)) >> 128n) / 1e10; return v >= 100 ? v.toFixed(2) : v >= 1 ? v.toFixed(4) : v.toPrecision(4); };
       const out = await Promise.all(PAIRS.map(async ([b, q]) => { try { const [lo, hi] = await call(ORACLE, SEL.mid, [TOKENS[b].a, TOKENS[q].a, '0x3c']); return { b, q, mid: fmt(BigInt(lo) + (BigInt(hi) << 128n), b, q) }; } catch (e) { return { b, q, err: reason(e) }; } }));

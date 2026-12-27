@@ -22,7 +22,7 @@
     "baseDecimals": 18,
     "quoteDecimals": 6
   },
-  "at": "2026-12-16T19:04:15.463Z",
+  "at": "2026-12-27T20:04:08.471Z",
   "oracleKind": "pragma",
   "pairs": [
     {
@@ -109,6 +109,57 @@
       "refSizeBase": "0.01",
       "minFillBase": "0.0001",
       "demoPrice": "47840"
+    },
+    {
+      "symbol": "STRK/USDT",
+      "id": "0x54cee6ba13489680aa8b5e438992e2b4a24f1e0c7b6b2794126a32570e76d12",
+      "base": {
+        "symbol": "STRK",
+        "address": "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "decimals": 18
+      },
+      "quote": {
+        "symbol": "USDT",
+        "address": "0x068f5c6a61780768455de69077e07e89787839bf8166decfbf92b645209c0fb8",
+        "decimals": 6
+      },
+      "refSizeBase": "1000",
+      "minFillBase": "1",
+      "demoPrice": "0.062"
+    },
+    {
+      "symbol": "ETH/USDT",
+      "id": "0x31f4a8d47bd721efdd479d5e3319030e3c033b5241a87abb535d03be7643f37",
+      "base": {
+        "symbol": "ETH",
+        "address": "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
+        "decimals": 18
+      },
+      "quote": {
+        "symbol": "USDT",
+        "address": "0x068f5c6a61780768455de69077e07e89787839bf8166decfbf92b645209c0fb8",
+        "decimals": 6
+      },
+      "refSizeBase": "0.1",
+      "minFillBase": "0.001",
+      "demoPrice": "1608"
+    },
+    {
+      "symbol": "WBTC/USDT",
+      "id": "0x7786f3b9144a9260305195dad97ed62056589ae4550166d061a599fa74ed959",
+      "base": {
+        "symbol": "WBTC",
+        "address": "0x03fe2b97c1fd336e750087d68b9b867997fd64a2661ff3ca5a7c771641e8e7ac",
+        "decimals": 8
+      },
+      "quote": {
+        "symbol": "USDT",
+        "address": "0x068f5c6a61780768455de69077e07e89787839bf8166decfbf92b645209c0fb8",
+        "decimals": 6
+      },
+      "refSizeBase": "0.01",
+      "minFillBase": "0.0001",
+      "demoPrice": "50180"
     }
   ],
   "tokens": {
@@ -131,10 +182,19 @@
       "address": "0x03fe2b97c1fd336e750087d68b9b867997fd64a2661ff3ca5a7c771641e8e7ac",
       "decimals": 8,
       "feed": "WBTC/USD"
+    },
+    "USDT": {
+      "address": "0x068f5c6a61780768455de69077e07e89787839bf8166decfbf92b645209c0fb8",
+      "decimals": 6,
+      "feed": "USDT/USD"
     }
   },
-  "pairsTx": "0x7be7f22d4501d4602fab0d3001175a917ad001aef375d485832b76ed19f0adf",
+  "pairsTx": "0x2350ecc700de77b70ca8471b149dd93ac3bde25dfc7baef7a4f5e010e06457e",
   "treasury": "0x8116c2e3a45a3e2006a79a301505fbc300a855d0cbee7398e766946a92f59e",
   "feeBps": 10,
-  "feeTx": "0x1fabf6cd04fc0ab28a3c283ff77eec53c90e9c87215897d737b312b475b44ec"
+  "feeTx": "0x1fabf6cd04fc0ab28a3c283ff77eec53c90e9c87215897d737b312b475b44ec",
+  "pairsTxs": [
+    "0x7be7f22d4501d4602fab0d3001175a917ad001aef375d485832b76ed19f0adf",
+    "0x2350ecc700de77b70ca8471b149dd93ac3bde25dfc7baef7a4f5e010e06457e"
+  ]
 }

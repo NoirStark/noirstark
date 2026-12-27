@@ -16,6 +16,10 @@
     "ETH": {
       "address": "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
       "decimals": 18
+    },
+    "USDT": {
+      "address": "0x068f5c6a61780768455de69077e07e89787839bf8166decfbf92b645209c0fb8",
+      "decimals": 6
     }
   },
   "pairs": [
@@ -40,6 +44,30 @@
       "base": "ETH",
       "quote": "USDC",
       "demoPrice": "1440",
+      "minFillBase": "0.05",
+      "refSizeBase": "0.1"
+    },
+    {
+      "symbol": "STRK/USDT",
+      "base": "STRK",
+      "quote": "USDT",
+      "demoPrice": "0.062",
+      "minFillBase": "100",
+      "refSizeBase": "1000"
+    },
+    {
+      "symbol": "WBTC/USDT",
+      "base": "WBTC",
+      "quote": "USDT",
+      "demoPrice": "50200",
+      "minFillBase": "0.001",
+      "refSizeBase": "0.01"
+    },
+    {
+      "symbol": "ETH/USDT",
+      "base": "ETH",
+      "quote": "USDT",
+      "demoPrice": "1608",
       "minFillBase": "0.05",
       "refSizeBase": "0.1"
     }

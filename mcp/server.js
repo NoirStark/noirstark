@@ -8,7 +8,7 @@
 // env  STARKNET_ACCOUNT, STARKNET_PRIVATE_KEY  account that signs and whose tokens move (omit → read-only)
 //      STARKNET_RPC                            default: deployments/mainnet.json nodeUrl
 //      NOIRSTARK_MATCHER                       default: the hosted matcher
-//      NOIRSTARK_MAX_SIZE                      per-order caps, JSON {"STRK":"100","ETH":"0.05","WBTC":"0.002","USDC":"0"}
+//      NOIRSTARK_MAX_SIZE                      per-order caps, JSON {"STRK":"100","ETH":"0.05","WBTC":"0.002","USDC":"0","USDT":"0"}
 import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -26,7 +26,7 @@ const RPC = process.env.STARKNET_RPC ?? dep.nodeUrl;
 const CHAIN = await (async () => { const r = await (await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'starknet_chainId', params: [] }) })).json(); return '0x' + BigInt(r.result).toString(16); })(); // whatever the node says, never a constant
 const SETTLEMENT = dep.contracts.settlement;
 const VOYAGER = 'https://voyager.online/tx/';
-const CAPS = parseCaps(process.env.NOIRSTARK_MAX_SIZE, { STRK: '100', ETH: '0.05', WBTC: '0.002', USDC: '0' });
+const CAPS = parseCaps(process.env.NOIRSTARK_MAX_SIZE, { STRK: '100', ETH: '0.05', WBTC: '0.002', USDC: '0', USDT: '0' });
 
 const provider = new RpcProvider({ nodeUrl: RPC });
 const account = process.env.STARKNET_ACCOUNT && process.env.STARKNET_PRIVATE_KEY
@@ -150,7 +150,7 @@ server.registerTool('prepare_order', { title: 'Prepare an order (no signing, not
   }));
 
 server.registerTool('approve_allowance', { title: 'Approve the settlement contract', description: 'One on-chain tx: lets NoirSettlement pull up to `amount` of a token from the account with transfer_from. Needed once per token before the first order that spends it.',
-  inputSchema: { token: z.string().describe('STRK, ETH, WBTC or USDC'), amount: z.string().describe('human units, e.g. "50"') } },
+  inputSchema: { token: z.string().describe('STRK, ETH, WBTC, USDC or USDT'), amount: z.string().describe('human units, e.g. "50"') } },
   wrap(async ({ token: sym, amount }) => {
     const acc = needAccount();
     const t = (await pairs()).flatMap((p) => [p.base, p.quote]).find((x) => x.symbol.toUpperCase() === sym.toUpperCase());

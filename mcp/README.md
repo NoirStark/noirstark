@@ -36,7 +36,7 @@ Without `STARKNET_ACCOUNT` and `STARKNET_PRIVATE_KEY` the server is read-only: `
 | Tool | What it does | On chain? |
 |---|---|---|
 | `health` | matcher up, chain, mode, settled batches (never the number of resting intents) | no |
-| `pairs` | the five pairs, token addresses, decimals, minimum fill | no |
+| `pairs` | the eight pairs, token addresses, decimals, minimum fill | no |
 | `mid` | the reference mid the contract will use for a pair, right now | read |
 | `batches` | last settled batches: pair, fill count, time, settlement tx | no |
 | `balances` | balances and allowances of the configured account | read |
@@ -67,7 +67,7 @@ What the matcher can and cannot do is in the [protocol](https://www.noirstark.co
 | `STARKNET_PRIVATE_KEY` | none | its private key |
 | `STARKNET_RPC` | `deployments/mainnet.json` nodeUrl | Starknet JSON-RPC |
 | `NOIRSTARK_MATCHER` | the hosted matcher | matcher base URL |
-| `NOIRSTARK_MAX_SIZE` | `{"STRK":"100","ETH":"0.05","WBTC":"0.002","USDC":"0"}` | per-order cap per base token, human units |
+| `NOIRSTARK_MAX_SIZE` | `{"STRK":"100","ETH":"0.05","WBTC":"0.002","USDC":"0","USDT":"0"}` | per-order cap per base token, human units |
 
 ## Test
 

@@ -42,7 +42,7 @@ Live since 8 Dec 2026. Unaudited v0. The settlement contract has no upgrade path
 - NoirSettlement: 0x2f670c7bbd1ddee48691c6c2abb6ddcaeafc78304468d4105160440dbdfafe
 - Pragma adapter: 0x78b51cbdc4ab7503e020a9de69d8c9146b3c07b5591df44037cdf896bb9aa0f
 - Operator (only caller of settle_batch): 0x130d667a8b127e60e361e29ff102b3d85cadd316567897b83f62e33a3e8ba2d
-- Pairs: STRK/ETH, STRK/WBTC, STRK/USDC, ETH/USDC, WBTC/USDC
+- Pairs: STRK/ETH, STRK/WBTC, STRK/USDC, ETH/USDC, WBTC/USDC, STRK/USDT, ETH/USDT, WBTC/USDT
 
 ## Token
 

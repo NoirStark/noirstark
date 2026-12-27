@@ -12,6 +12,7 @@ const TOK = {
   USDC: { address: dep.contracts.quote, decimals: 6, feed: 'USDC/USD' },
   ETH:  { address: '0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7', decimals: 18, feed: 'ETH/USD' },
   WBTC: { address: '0x03fe2b97c1fd336e750087d68b9b867997fd64a2661ff3ca5a7c771641e8e7ac', decimals: 8, feed: 'WBTC/USD' },
+  USDT: { address: '0x068f5c6a61780768455de69077e07e89787839bf8166decfbf92b645209c0fb8', decimals: 6, feed: 'USDT/USD' },
 };
 const NEW_PAIRS = JSON.parse(process.env.NEW_PAIRS ?? '[["ETH","USDC"],["WBTC","USDC"],["STRK","ETH"]]');
 const ORDER = JSON.parse(process.env.ORDER ?? 'null');
@@ -28,8 +29,8 @@ for (const [b, q] of (ORDER ?? [['STRK', 'USDC'], ...NEW_PAIRS])) {
   const x = BigInt(mid[0]) + (BigInt(mid[1]) << 128n);
   const px = Number(x * 10n ** BigInt(TOK[b].decimals) * 10n ** 8n / 10n ** BigInt(TOK[q].decimals) / (1n << 128n)) / 1e8;
   console.log(`${b}/${q}`.padEnd(10), 'id', id.slice(0, 12) + '…', 'mid', px, q, 'per', b);
-  pairs.push({ symbol: `${b}/${q}`, id, base: { symbol: b, address: TOK[b].address, decimals: TOK[b].decimals }, quote: { symbol: q, address: TOK[q].address, decimals: TOK[q].decimals }, refSizeBase: b === 'WBTC' ? '0.01' : b === 'ETH' ? '0.1' : '1000', minFillBase: b === 'WBTC' ? '0.0001' : b === 'ETH' ? '0.001' : '1', demoPrice: ({'STRK/USDC':'0.055','ETH/USDC':'1448','WBTC/USDC':'47840','STRK/ETH':'0.0000381','STRK/WBTC':'0.00000115'})[`${b}/${q}`] });
+  pairs.push({ symbol: `${b}/${q}`, id, base: { symbol: b, address: TOK[b].address, decimals: TOK[b].decimals }, quote: { symbol: q, address: TOK[q].address, decimals: TOK[q].decimals }, refSizeBase: b === 'WBTC' ? '0.01' : b === 'ETH' ? '0.1' : '1000', minFillBase: b === 'WBTC' ? '0.0001' : b === 'ETH' ? '0.001' : '1', demoPrice: ({'STRK/USDC':'0.055','ETH/USDC':'1448','WBTC/USDC':'47840','STRK/ETH':'0.0000381','STRK/WBTC':'0.00000115','STRK/USDT':'0.062','ETH/USDT':'1608','WBTC/USDT':'50180'})[`${b}/${q}`] });
 }
-dep.pairs = pairs; dep.tokens = TOK; dep.pairsTx = tx.transaction_hash; dep.at = new Date().toISOString();
+dep.pairs = pairs; dep.tokens = TOK; if (calls.length) dep.pairsTxs = [...(dep.pairsTxs ?? [dep.pairsTx]), tx.transaction_hash]; dep.pairsTx = tx.transaction_hash; dep.at = new Date().toISOString();
 writeFileSync(`${ROOT}deployments/mainnet.json`, JSON.stringify(dep, null, 2));
 console.log('wrote deployments/mainnet.json with', pairs.length, 'pairs');

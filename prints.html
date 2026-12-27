@@ -102,6 +102,9 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
     '0x5a530b3e7a7c9693ff7a7b8762c5592c2b6def7c79fa149db2c689a7378d77e': { s: 'STRK/USDC', bd: 18, qd: 6, dp: 6 },
     '0x363fed9bfc2aa259346ff4b21403dd6812f07e89d18b9226b1eba4ed0796b95': { s: 'ETH/USDC', bd: 18, qd: 6, dp: 2 },
     '0x764ba45e33420d09ee0ea3617da3a56aaf735e7e920aecf4fc4577ac176d82a': { s: 'WBTC/USDC', bd: 8, qd: 6, dp: 2 },
+    '0x54cee6ba13489680aa8b5e438992e2b4a24f1e0c7b6b2794126a32570e76d12': { s: 'STRK/USDT', bd: 18, qd: 6, dp: 6 },
+    '0x31f4a8d47bd721efdd479d5e3319030e3c033b5241a87abb535d03be7643f37': { s: 'ETH/USDT', bd: 18, qd: 6, dp: 2 },
+    '0x7786f3b9144a9260305195dad97ed62056589ae4550166d061a599fa74ed959': { s: 'WBTC/USDT', bd: 8, qd: 6, dp: 2 },
   };
   const norm = (h) => '0x' + BigInt(h).toString(16);
   const short = (h) => { const x = norm(h); return x.slice(0, 8) + '…' + x.slice(-6); };
