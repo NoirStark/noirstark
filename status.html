@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NoirStark · Status</title>
-<meta name="description" content="Is NoirStark up? Sixteen checks run in your browser against Starknet mainnet and the public matcher API. Every row says where it was read. No hand-set badges.">
+<meta name="description" content="Is NoirStark up? Seventeen checks run in your browser against Starknet mainnet and the public matcher API. Every row says where it was read. No hand-set badges.">
 <link rel="icon" type="image/png" href="brand/favicon-64.png">
 <style>
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope-var.woff2) format("woff2")}
@@ -71,9 +71,9 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
 
 <header>
   <div>
-    <div class="eyebrow"><span>Status · Starknet mainnet</span><span class="at" id="at">running 16 checks…</span></div>
+    <div class="eyebrow"><span>Status · Starknet mainnet</span><span class="at" id="at">running 17 checks…</span></div>
     <h1 class="wait" id="verdict">Checking<b>.</b></h1>
-    <p class="lede">Sixteen checks, run by your browser, right now. Seven read the chain through a public RPC and <b>do not depend on us</b>. Nine ask the matcher's public API and are marked as self-reported. Every row says where its number came from and links to the place you can read it yourself.</p>
+    <p class="lede">Seventeen checks, run by your browser, right now. Eight read the chain through a public RPC and <b>do not depend on us</b>. Nine ask the matcher's public API and are marked as self-reported. Every row says where its number came from and links to the place you can read it yourself.</p>
   </div>
   <div class="tally" id="tally"><div>chain <b>—</b></div><div>matcher <b>—</b></div><div>next run <b id="next">—</b></div></div>
 </header>
@@ -106,7 +106,13 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
   const CLASS_ORACLE = '0x1445798678f20c68c13cd8fc7189a4661e3b3a75aae1673d53d6a607f0c7526';
   const STRK = '0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d';
   const USDC = '0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8';
-  const SEL = { risk: '0x357fefc88a574608aedf857c111706f4dd28d0b0a424b2f635238079852687a', operator: '0x2a52cf33029de9f84853745a87af28464c80bf0346df1b32e205fc73319f622', pair_of: '0x366505ce99419b3378b5c397ed6e2c20f2dd61d86efe4d36f5b1dab89f19864', mid: '0x350b33e650f5712a8b36ce8603d82e805471868a4a77751d1e23dbc85b8f4cf' };
+  const ETH = '0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7';
+  const WBTC = '0x03fe2b97c1fd336e750087d68b9b867997fd64a2661ff3ca5a7c771641e8e7ac';
+  const PRAGMA = '0x2a85bd616f912537c50a49a4076db02c00b29b2cdc8a197ce92ed1837fa875b'; // Pragma's own oracle on mainnet, the contract the adapter reads
+  const TOKENS = { STRK: { a: STRK, d: 18, feed: '0x5354524b2f555344' }, USDC: { a: USDC, d: 6, feed: '0x555344432f555344' }, ETH: { a: ETH, d: 18, feed: '0x4554482f555344' }, WBTC: { a: WBTC, d: 8, feed: '0x574254432f555344' } }; // feed = short string 'XXX/USD'
+  const PAIRS = [['STRK', 'ETH'], ['STRK', 'WBTC'], ['STRK', 'USDC'], ['ETH', 'USDC'], ['WBTC', 'USDC']];
+  const SLOT = { max_age: '0x3b1b93cfa5ce41ec95b7c670631358e22d7017b4dbf0dc34b59d84a991375ca', min_sources: '0x22b6d9997de3b0ab1f2bae95dc15d063d26988a0c51617a58e74911251792fc' }; // storage addresses of the adapter's limits (sn_keccak of the variable name)
+  const SEL = { risk: '0x357fefc88a574608aedf857c111706f4dd28d0b0a424b2f635238079852687a', operator: '0x2a52cf33029de9f84853745a87af28464c80bf0346df1b32e205fc73319f622', pair_of: '0x366505ce99419b3378b5c397ed6e2c20f2dd61d86efe4d36f5b1dab89f19864', mid: '0x350b33e650f5712a8b36ce8603d82e805471868a4a77751d1e23dbc85b8f4cf', median: '0x24b869ce68dd257b370701ca16e4aaf9c6483ff6805d04ba7661f3a0b6ce59', feed_of: '0x153305644a701e36af1ef05031c8cd885fec07193b8580e2c5a64e389a92993' };
   const SEL_FILL = '0x8d06e121ea0f1f4c129b925f3899c4eed5aacab794969b67d84803abd4cc4b';
   const SEL_BATCH = '0x1eb4ef5f1d338149bcb267c5e66c135d95cfdb10c22246ab1b0e62cc7c22f27';
   const FROM_BLOCK = 19150000;
@@ -142,12 +148,21 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
     operator: { n: 'Operator', s: 'the only account allowed to call settle_batch', go: 'account', run: async () => {
       const [op] = await call(SETTLEMENT, SEL.operator);
       return { state: 'ok', value: `<b>${short(op)}</b>`, sub: 'can submit batches; cannot move funds outside a signed intent, cannot change the code', href: `${VOY}/contract/${norm(op)}` }; } },
-    oracle: { n: 'Oracle', s: 'Pragma adapter · STRK/USDC mid over 60 s', go: 'adapter', run: async () => {
+    oracle: { n: 'Oracle', s: 'Pragma adapter · the mid of all five pairs over 60 s', go: 'adapter', run: async () => {
       const cls = await rpc('starknet_getClassHashAt', ['latest', ORACLE]);
-      try {
-        const [lo, hi] = await call(ORACLE, SEL.mid, [STRK, USDC, '0x3c']); const px = BigInt(lo) + (BigInt(hi) << 128n); const mid = Number((px * 10n ** 18n) >> 128n) / 1e18 * 1e12;
-        return { state: 'ok', value: `mid <b>${mid.toFixed(6)} USDC</b> per STRK · fresh`, sub: `the same call settle_batch makes; it reverts on < 3 sources or data older than 3600 s · adapter class ${short(cls)}${norm(cls) === norm(CLASS_ORACLE) ? ' unchanged' : ''}`, href: `${VOY}/contract/${ORACLE}` };
-      } catch (e) { return { state: 'bad', value: `<em>reverted</em> · ${esc(reason(e))}`, sub: 'with the oracle in this state no batch can settle; nothing is at risk, nothing crosses', href: `${VOY}/contract/${ORACLE}` }; } } },
+      const fmt = (x, b, q) => { const v = Number((x * 10n ** BigInt(TOKENS[b].d) * 10n ** 10n / 10n ** BigInt(TOKENS[q].d)) >> 128n) / 1e10; return v >= 100 ? v.toFixed(2) : v >= 1 ? v.toFixed(4) : v.toPrecision(4); };
+      const out = await Promise.all(PAIRS.map(async ([b, q]) => { try { const [lo, hi] = await call(ORACLE, SEL.mid, [TOKENS[b].a, TOKENS[q].a, '0x3c']); return { b, q, mid: fmt(BigInt(lo) + (BigInt(hi) << 128n), b, q) }; } catch (e) { return { b, q, err: reason(e) }; } }));
+      const bad = out.filter((o) => o.err);
+      return { state: bad.length ? 'bad' : 'ok', value: out.map((o) => o.err ? `${o.b}/${o.q} <em>${esc(o.err)}</em>` : `${o.b}/${o.q} <b>${o.mid}</b>`).join(' · '), sub: bad.length ? 'a pair whose oracle reverts cannot settle; nothing is at risk, nothing crosses on it' : `quote per base, the same call settle_batch makes; it reverts on too few sources or stale data · adapter class ${short(cls)}${norm(cls) === norm(CLASS_ORACLE) ? ' unchanged' : ''}`, href: `${VOY}/contract/${ORACLE}` }; } },
+    feeds: { n: 'Price feeds', s: 'Pragma itself · sources and age of every feed behind the pairs', go: 'pragma', run: async () => {
+      const [maxAge, minSrc] = (await Promise.all([rpc('starknet_getStorageAt', [ORACLE, SLOT.max_age, 'latest']), rpc('starknet_getStorageAt', [ORACLE, SLOT.min_sources, 'latest'])])).map((x) => Number(BigInt(x)));
+      const now = Date.now() / 1000;
+      const out = await Promise.all(Object.entries(TOKENS).map(async ([sym, t]) => {
+        const [feed] = await call(ORACLE, SEL.feed_of, [t.a]); if (norm(feed) !== norm(t.feed)) return { sym, err: 'feed id differs from ' + sym + '/USD' };
+        const r = await call(PRAGMA, SEL.median, ['0x0', feed]); const price = Number(BigInt(r[0])) / 10 ** Number(BigInt(r[1])), age = now - Number(BigInt(r[2])), n = Number(BigInt(r[3]));
+        return { sym, price, age, n, ok: price > 0 && n >= minSrc && age <= maxAge }; }));
+      const bad = out.filter((o) => o.err || !o.ok);
+      return { state: bad.length ? 'bad' : 'ok', value: out.map((o) => o.err ? `${o.sym} <em>${esc(o.err)}</em>` : `${o.sym} <b>${o.n}</b> sources · <b>${ago(o.age)}</b>${o.ok ? '' : ' <em>fails</em>'}`).join(' · '), sub: `read from Pragma's contract, not from us · the adapter refuses fewer than ${minSrc} sources or data older than ${maxAge} s (limits read from its storage) · feed ids read with feed_of`, href: `${VOY}/contract/${PRAGMA}` }; } },
     last: { n: 'Last settlement', s: 'latest BatchSettled event', go: 'transaction', run: async (ctx) => {
       const ev = await events(); ctx.ev = ev; const batches = ev.filter((e) => norm(e.keys[0]) === SEL_BATCH).sort((a, b) => b.block_number - a.block_number);
       if (!batches.length) return { state: 'warn', value: 'no batch settled yet', sub: '', href: `${VOY}/contract/${SETTLEMENT}#events` };
@@ -241,7 +256,7 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
   async function run() {
     clearInterval(timer);
     document.querySelectorAll('.row').forEach((r) => { r.className = 'row wait'; });
-    document.getElementById('at').textContent = 'running 16 checks…';
+    document.getElementById('at').textContent = 'running 17 checks…';
     const v = document.getElementById('verdict'); v.className = 'wait'; v.innerHTML = 'Checking<b>.</b>';
     const ctx = {};
     // chain first for `last`→`totals` sharing, then the matcher (its pairs/batch checks also hit the chain)
@@ -253,7 +268,7 @@ footer nav a{margin-right:20px;letter-spacing:.22em;text-transform:uppercase;col
     const now = new Date().toISOString().slice(11, 19) + ' UTC';
     document.getElementById('at').textContent = `checked at ${now}`;
     v.className = '';
-    if (!bad) v.innerHTML = 'All <b>sixteen</b> checks pass<span class="dot">.</span>';
+    if (!bad) v.innerHTML = 'All <b>seventeen</b> checks pass<span class="dot">.</span>';
     else if (matchBad && !chainBad) v.innerHTML = 'Chain fine<span class="dot">.</span><br><b>Matcher degraded.</b>';
     else if (chainBad && !matchBad) v.innerHTML = 'Matcher up<span class="dot">.</span><br><b>Chain read failed.</b>';
     else v.innerHTML = `<b>${bad}</b> check${bad === 1 ? '' : 's'} failing<span class="dot">.</span>`;

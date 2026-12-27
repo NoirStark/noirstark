@@ -27,7 +27,7 @@ Live since 8 Dec 2026. Unaudited v0. The settlement contract has no upgrade path
 
 ## Verify it
 
-- Status: https://www.noirstark.com/status (checks run in your browser, seven against the chain, nine against the matcher).
+- Status: https://www.noirstark.com/status (checks run in your browser, eight against the chain, nine against the matcher).
 - Receipts: POST /v1/orders returns an Ed25519-signed receipt (hash, receivedAt, window commitment); key in GET /v1/pubkey as receiptKey; verify with sdk/receipt.js. Cancelling returns a cancel receipt under noirstark/cancel/v1 (hash, cancelledAt, window); the terminal verifies both in the browser.
 - Chain: the matcher reads starknet_chainId from its RPC at startup and serves it in /v1/pubkey (chainId, chain); it refuses to start if the pairs file is for another chain. Same code for mainnet, Sepolia or the coming Starknet L1 testnet.
 - View key: read an order with GET /v1/orders/:id and the X-View-Key header; the key is never accepted in the URL, so it never lands in a request log. When the matcher settles on chain it writes nothing to disk.
