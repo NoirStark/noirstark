@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{padding:78px 120px 70px}
+.grid{display:grid;grid-template-columns:1fr 520px;gap:64px;align-items:start;margin-top:8px}
+.h{font-size:56px;max-width:840px;margin-top:20px}
+.p{max-width:760px;font-size:18px;margin-top:20px}
+.mids{border:1px solid rgba(237,235,245,.14);background:#090924;padding:20px 26px 16px;font-family:"Spline Sans Mono",monospace;font-size:14px;margin-top:26px}
+.mids .t{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#EC796B;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(237,235,245,.12);display:flex;justify-content:space-between}
+.mids .t span{color:#6F73A0}
+.mids .r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(237,235,245,.07);color:#A9ACC9}.mids .r:last-child{border:0}
+.mids .r b{color:#fff;font-weight:500;letter-spacing:.02em}
+.feeds{margin-top:40px;display:grid;grid-template-columns:150px 1fr 1fr;column-gap:40px;row-gap:22px;align-items:center;font-family:"Spline Sans Mono",monospace}
+.feeds .hd{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;padding-bottom:10px;border-bottom:1px solid rgba(237,235,245,.12)}
+.feeds .hd b{color:#EC796B;font-weight:500}
+.feeds .tok{font-size:22px;color:#fff;letter-spacing:.02em}.feeds .tok small{display:block;font-size:11px;letter-spacing:.2em;color:#6F73A0;margin-top:3px;text-transform:uppercase}
+.src{display:flex;align-items:center;gap:7px}
+.src i{width:16px;height:16px;border-radius:50%;background:#EC796B;display:block}
+.src i.off{background:transparent;border:1px solid rgba(237,235,245,.22)}
+.src i.min{box-shadow:0 0 0 3px #050512,0 0 0 4px #EC796B}
+.src em{font-style:normal;color:#EDEBF5;font-size:15px;margin-left:10px}
+.age{position:relative;height:16px;display:flex;align-items:center}
+.age .bar{position:absolute;left:0;right:0;height:1px;background:rgba(237,235,245,.18)}
+.age .fill{position:absolute;left:0;height:5px;background:#EC796B;border-radius:3px}
+.age .lim{position:absolute;right:0;top:-2px;width:1px;height:20px;background:#A9ACC9}
+.age em{position:absolute;font-style:normal;color:#EDEBF5;font-size:15px;top:-24px;left:0!important}
+.age .lt{position:absolute;right:8px;top:-24px;font-size:11px;letter-spacing:.2em;color:#6F73A0;text-transform:uppercase}
+</style>
+<div class="b">
+ <div class="eyebrow">update 29 · status · price feeds · deploy/feeds.mjs</div>
+ <div class="grid">
+  <div>
+   <div class="h">Every price has sources and an age. <b>Both are now read at the source.</b></div>
+   <div class="p">The status page asks <b>Pragma's own contract</b> about each feed behind the five pairs: how many sources agreed, and how long ago. It reads the adapter's limits from its storage instead of quoting them, and prices all five pairs through the <b>same call settle_batch makes</b>. Eight checks from the chain now, nine from the matcher. A script runs the same test on any candidate feed before a pair is added.</div>
+  </div>
+  <div class="mids"><div class="t">through the adapter · 60 s<span>27 dec · 18:15 utc</span></div>
+   <div class="r">STRK/ETH<b>0.00003846</b></div>
+   <div class="r">STRK/WBTC<b>0.000001232</b></div>
+   <div class="r">STRK/USDC<b>0.06183</b></div>
+   <div class="r">ETH/USDC<b>1607.55</b></div>
+   <div class="r">WBTC/USDC<b>50176.18</b></div>
+  </div>
+ </div>
+ <div class="feeds">
+  <div class="hd">feed</div><div class="hd">sources agreed · adapter needs <b>≥ 3</b></div><div class="hd">age · adapter refuses past <b>3600 s</b></div>
+  <div class="tok">STRK<small>strk/usd</small></div>
+  <div class="src"><i></i><i></i><i class="min"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><em>10</em></div>
+  <div class="age"><div class="bar"></div><div class="fill" style="width:5%"></div><em style="left:7%">3 min</em><div class="lim"></div><div class="lt">limit</div></div>
+  <div class="tok">USDC<small>usdc/usd</small></div>
+  <div class="src"><i></i><i></i><i class="min"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><em>9</em></div>
+  <div class="age"><div class="bar"></div><div class="fill" style="width:16.6%"></div><em style="left:18.6%">10 min</em><div class="lim"></div><div class="lt">limit</div></div>
+  <div class="tok">ETH<small>eth/usd</small></div>
+  <div class="src"><i></i><i></i><i class="min"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><em>11</em></div>
+  <div class="age"><div class="bar"></div><div class="fill" style="width:6.6%"></div><em style="left:8.6%">4 min</em><div class="lim"></div><div class="lt">limit</div></div>
+  <div class="tok">WBTC<small>wbtc/usd</small></div>
+  <div class="src"><i></i><i></i><i class="min"></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><em>7</em></div>
+  <div class="age"><div class="bar"></div><div class="fill" style="width:16.6%"></div><em style="left:18.6%">10 min</em><div class="lim"></div><div class="lt">limit</div></div>
+ </div>
+ <div class="foot"><span>noirstark.com/status · <b>17 checks</b> · eight from the chain</span><span><b>node deploy/feeds.mjs USDT/USD</b></span></div>
+</div>
