@@ -52,13 +52,12 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:-.02em}
 .brand img{width:30px;height:30px}
 .brand span{font-weight:200}.brand b{font-weight:800}
-.nav ul{display:flex;gap:clamp(16px,2vw,30px);list-style:none;margin:0 0 0 auto;padding:0;align-items:center}
+.nav ul{display:flex;gap:clamp(18px,2.4vw,36px);list-style:none;margin:0 0 0 auto;padding:0;align-items:center}
 .nav ul li{flex:none}
 .nav ul a{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);transition:color .3s;white-space:nowrap}
 .nav ul a:hover{color:var(--tint)}
-.nav ul .gh{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}.nav ul .gh svg{width:16px;height:16px;fill:currentColor}
+.nav ul .gh{display:inline-flex;align-items:center;color:var(--ink);padding:4px}.nav ul .gh svg{width:18px;height:18px;fill:currentColor;display:block}
 .nav ul .cta{display:inline-block;border:1px solid var(--coral);color:var(--tint);padding:10px 14px}
-@media(max-width:1280px){.nav ul li.sec{display:none}}
 @media(max-width:900px){.nav ul li:not(:last-child){display:none}}
 
 /* hero */
@@ -204,14 +203,11 @@ footer nav a:hover{color:var(--tint)}
 <nav class="nav" aria-label="Main"><div class="wrap">
   <a class="brand" href="/"><img src="brand/mark.png" alt=""><span>noir<b>Stark</b></span></a>
   <ul>
-    <li class="sec"><a href="#ledger">What leaks</a></li>
-    <li class="sec"><a href="#cross">The cross</a></li>
-    <li class="sec"><a href="#parts">Built on Starknet</a></li>
     <li><a href="docs/">Protocol</a></li>
     <li><a href="prints">Prints</a></li>
     <li><a href="status">Status</a></li>
     <li><a href="#ca">$NOIRSTARK</a></li>
-    <li><a class="gh" href="https://github.com/NoirStark/noirstark" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+    <li><a class="gh" href="https://github.com/NoirStark/noirstark" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
     <li><a class="cta" href="app/">Open terminal</a></li>
   </ul>
 </div></nav>
