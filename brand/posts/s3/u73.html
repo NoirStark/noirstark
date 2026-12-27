@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{padding:78px 120px 70px}
+.top{display:grid;grid-template-columns:1fr 600px;gap:64px;align-items:center;flex:1;padding-bottom:30px}
+.h{font-size:66px;max-width:760px;margin-top:0}
+.p{max-width:700px;font-size:19px;margin-top:24px}
+.feed{margin-top:34px;font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#6F73A0;display:flex;gap:18px;align-items:center}
+.feed b{color:#EDEBF5;font-weight:500}.feed i{width:26px;height:1px;background:#EC796B;display:block}
+.mx{font-family:"Spline Sans Mono",monospace;border-collapse:collapse;width:600px}
+.mx th,.mx td{border:1px solid rgba(237,235,245,.12);height:112px;text-align:center;vertical-align:middle;font-weight:400}
+.mx th{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;height:40px}
+.mx th.q{width:128px}
+.mx td.r{font-size:20px;color:#fff;letter-spacing:.04em;width:70px;text-align:left;padding-left:18px;border-left:0}
+.mx td.r small{display:block;font-size:10px;letter-spacing:.2em;color:#6F73A0;text-transform:uppercase;margin-top:3px}
+.mx td.v{font-size:17px;color:#A9ACC9}.mx td.v small{display:block;font-size:10px;letter-spacing:.2em;color:#6F73A0;margin-top:5px;text-transform:uppercase}
+.mx td.n{color:#fff;background:rgba(236,121,107,.09);box-shadow:inset 0 0 0 1px #EC796B}.mx td.n small{color:#EC796B}
+.mx td.x{color:rgba(237,235,245,.18);font-size:14px}
+.mx th.new{color:#EC796B}
+.cap{margin-top:12px;font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0;text-align:right;width:600px;white-space:nowrap}
+.cap b{color:#EDEBF5;font-weight:500}
+</style>
+<div class="b">
+ <div class="eyebrow">update 30 · mainnet · pairs · pragma adapter</div>
+ <div class="top">
+  <div>
+   <div class="h">USDT is now a quote. <b>Eight pairs on mainnet.</b></div>
+   <div class="p">One owner transaction, four calls: the <b>USDT/USD feed</b> registered on the Pragma adapter, then <b>STRK/USDT, ETH/USDT and WBTC/USDT</b> registered on NoirSettlement. The matcher, the terminal, the prints page and the status page picked them up from the same deployment file. Every pair below is priced through the adapter's one call: a median of at least three sources, no older than an hour, or the batch reverts.</div>
+   <div class="feed"><i></i><span>usdt/usd · <b>6 sources</b> · passed <b>deploy/feeds.mjs</b> first</span></div>
+  </div>
+  <div>
+   <table class="mx">
+    <tr><th></th><th class="q">eth</th><th class="q">wbtc</th><th class="q">usdc</th><th class="q new">usdt · new</th></tr>
+    <tr><td class="r">STRK<small>base</small></td><td class="v">0.00003826</td><td class="v">0.000001226</td><td class="v">0.06137</td><td class="v n">0.06140<small>strk/usdt</small></td></tr>
+    <tr><td class="r">ETH<small>base</small></td><td class="x">—</td><td class="x">—</td><td class="v">1604.01</td><td class="v n">1604.94<small>eth/usdt</small></td></tr>
+    <tr><td class="r">WBTC<small>base</small></td><td class="x">—</td><td class="x">—</td><td class="v">50056.87</td><td class="v n">50085.87<small>wbtc/usdt</small></td></tr>
+   </table>
+   <div class="cap">quote per base · read through the adapter · <b>27 dec · 20:08 utc</b></div>
+  </div>
+ </div>
+ <div class="foot"><span>noirstark.com/status · <b>8 pairs</b> · all through pragma</span><span>tx <b>0x2350ecc7…6457e</b></span></div>
+</div>
