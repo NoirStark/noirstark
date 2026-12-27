@@ -15,7 +15,7 @@
 .mx td.v{font-size:17px;color:#A9ACC9}.mx td.v small{display:block;font-size:10px;letter-spacing:.2em;color:#6F73A0;margin-top:5px;text-transform:uppercase}
 .mx td.n{color:#fff;background:rgba(236,121,107,.09);box-shadow:inset 0 0 0 1px #EC796B}.mx td.n small{color:#EC796B}
 .mx td.x{color:rgba(237,235,245,.18);font-size:14px}
-.mx th.new{color:#EC796B}
+.mx th.new{color:#EC796B}.mx th .lg{width:18px;height:16px;vertical-align:-3px;margin-right:9px}.feed .lg2{width:40px;height:35px;display:block}
 .cap{margin-top:12px;font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0;text-align:right;width:600px;white-space:nowrap}
 .cap b{color:#EDEBF5;font-weight:500}
 </style>
@@ -25,11 +25,11 @@
   <div>
    <div class="h">USDT is now a quote. <b>Eight pairs on mainnet.</b></div>
    <div class="p">One owner transaction, four calls: the <b>USDT/USD feed</b> registered on the Pragma adapter, then <b>STRK/USDT, ETH/USDT and WBTC/USDT</b> registered on NoirSettlement. The matcher, the terminal, the prints page and the status page picked them up from the same deployment file. Every pair below is priced through the adapter's one call: a median of at least three sources, no older than an hour, or the batch reverts.</div>
-   <div class="feed"><i></i><span>usdt/usd · <b>6 sources</b> · passed <b>deploy/feeds.mjs</b> first</span></div>
+   <div class="feed"><img class="lg2" src="day27/usdt.svg"><span>usdt/usd · <b>6 sources</b> · passed <b>deploy/feeds.mjs</b> first</span></div>
   </div>
   <div>
    <table class="mx">
-    <tr><th></th><th class="q">eth</th><th class="q">wbtc</th><th class="q">usdc</th><th class="q new">usdt · new</th></tr>
+    <tr><th></th><th class="q">eth</th><th class="q">wbtc</th><th class="q">usdc</th><th class="q new"><img class="lg" src="day27/usdt.svg">usdt · new</th></tr>
     <tr><td class="r">STRK<small>base</small></td><td class="v">0.00003826</td><td class="v">0.000001226</td><td class="v">0.06137</td><td class="v n">0.06140<small>strk/usdt</small></td></tr>
     <tr><td class="r">ETH<small>base</small></td><td class="x">—</td><td class="x">—</td><td class="v">1604.01</td><td class="v n">1604.94<small>eth/usdt</small></td></tr>
     <tr><td class="r">WBTC<small>base</small></td><td class="x">—</td><td class="x">—</td><td class="v">50056.87</td><td class="v n">50085.87<small>wbtc/usdt</small></td></tr>
