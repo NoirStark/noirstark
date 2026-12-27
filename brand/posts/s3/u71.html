@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{padding:80px 120px 74px}
+.grid{display:grid;grid-template-columns:1fr 560px;gap:60px;align-items:start;margin-top:10px}
+.h{font-size:60px;max-width:760px;margin-top:22px}
+.p{max-width:700px;font-size:18px;margin-top:22px}
+.log{border:1px solid rgba(237,235,245,.14);background:#090924;padding:22px 26px;font-family:"Spline Sans Mono",monospace;font-size:13px;line-height:1.85;color:#A9ACC9;margin-top:26px}
+.log .t{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#EC796B;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid rgba(237,235,245,.12)}
+.log .d{color:#6F73A0}.log .w{color:#EDEBF5}.log .x{color:#EC796B}
+.log .gap{height:12px}
+.rail{margin-top:54px;position:relative;padding-top:34px}
+.rail .line{position:absolute;left:0;right:0;top:34px;height:1px;background:rgba(237,235,245,.18)}
+.rail .src{position:absolute;left:0;top:0;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#EC796B}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.node{position:relative;padding-top:30px}
+.node::before{content:"";position:absolute;left:0;top:-6px;width:13px;height:13px;border-radius:50%;background:#050512;border:1.5px solid #A9ACC9}
+.node.live::before{background:#EC796B;border-color:#EC796B;box-shadow:0 0 16px rgba(236,121,107,.6)}
+.node.next::before{border-style:dashed;border-color:#6F73A0}
+.node .n{font-family:"Spline Sans Mono",monospace;font-size:20px;color:#fff;letter-spacing:.02em}
+.node.next .n{color:#A9ACC9}
+.node .s{font-family:"Spline Sans Mono",monospace;font-size:12.5px;letter-spacing:.1em;color:#6F73A0;margin-top:8px;line-height:1.7}
+.node .s b{color:#EDEBF5;font-weight:500}
+</style>
+<div class="b">
+ <div class="eyebrow">update 28 · matcher/lib/chain.js · deploy/deploy.mjs · the chain comes from the node</div>
+ <div class="grid">
+  <div>
+   <div class="h">Starknet L1 is coming. <b>Nothing here names a chain.</b></div>
+   <div class="p">The matcher now asks its own node for <b>starknet_chainId</b> at startup, serves the answer, and refuses to run against a node that disagrees with its pairs file. The MCP server and the status page do the same against their RPC; the terminal shows whatever the matcher reports. The deploy script takes any network name. The chain id already sits inside the domain every account signs, so a mainnet intent is worthless anywhere else.</div>
+  </div>
+  <div class="log"><div class="t">matcher · startup · two runs</div>
+   <div><span class="d">$</span> STARKNET_RPC=…node.com node server.js</div>
+   <div><span class="d">[noir]</span> chain <span class="w">SN_MAIN</span> (0x534e…494e), <span class="w">confirmed by the RPC</span></div>
+   <div><span class="d">[noir]</span> matcher on :8787 · batch 60000ms ± 15000ms</div>
+   <div class="gap"></div>
+   <div><span class="d">$</span> DEPLOYMENT=sepolia.json STARKNET_RPC=…mainnet node server.js</div>
+   <div><span class="d">[noir]</span> pairs are for SN_SEPOLIA but the RPC is SN_MAIN: <span class="x">refusing to start</span></div>
+   <div class="gap"></div>
+   <div><span class="d">GET /v1/pubkey</span> → <span class="w">"chainId":"0x534e…494e","chain":"SN_MAIN"</span></div>
+  </div>
+ </div>
+ <div class="rail">
+  <div class="src">one code path · STARKNET_RPC=</div>
+  <div class="line"></div>
+  <div class="st">
+   <div class="node live"><div class="n">SN_MAIN</div><div class="s"><b>live since 7 dec</b> · account mode · immutable class 0x1a95…587b</div></div>
+   <div class="node"><div class="n">SN_SEPOLIA</div><div class="s"><b>strk20 shielded path</b> · mocks · older class</div></div>
+   <div class="node next"><div class="n">Starknet L1 · testnet</div><div class="s"><b>announced for january 2027</b> · same deploy script, a new name · if it runs the same Cairo class, it declares on day one</div></div>
+  </div>
+ </div>
+ <div class="foot"><span>starknet_chainId · <b>chain</b> in /v1/pubkey and /v1/health</span><span><b>node deploy/deploy.mjs &lt;any name&gt;</b></span></div>
+</div>
