@@ -13,6 +13,7 @@ import { loadPairs } from './lib/pairs.js';
 import { Book } from './lib/book.js';
 import { settle } from './lib/settle.js';
 import { newDraw } from './lib/draw.js';
+import { rpcChainId, chainName, chainIdOf } from './lib/chain.js';
 import { receiptKeyFrom, receiptPublicHex, signReceipt, signCancel, signClose } from './lib/receipt.js';
 import { SealRing } from './lib/sealring.js';
 
@@ -32,7 +33,15 @@ function limited(ip) { const now = Date.now(); const h = (hits.get(ip) ?? []).fi
 const pairs = loadPairs();
 const pairById = new Map(pairs.map((p) => [p.id, p]));
 const book = new Book();
-const chainId = shortString.encodeShortString(pairs[0]?.network ?? 'SN_MAIN');
+// The chain is whatever the node says. With STARKNET_RPC set, starknet_chainId is asked once at
+// startup and must agree with the pairs file; otherwise the process refuses to start.
+const declaredChain = chainIdOf(pairs[0]?.network);
+let chainId = declaredChain;
+if (process.env.STARKNET_RPC) {
+  chainId = await rpcChainId(process.env.STARKNET_RPC);
+  if (chainId !== declaredChain) { console.error(`[noir] pairs are for ${chainName(declaredChain)} but the RPC is ${chainName(chainId)}: refusing to start`); process.exit(1); }
+}
+console.log(`[noir] chain ${chainName(chainId)} (${chainId})${process.env.STARKNET_RPC ? ', confirmed by the RPC' : ', from the pairs file (no STARKNET_RPC)'}`);
 
 // SEAL_PRIVATE_JWK is the identity secret. It seals nothing: it derives the Ed25519 key that signs
 // window receipts and each ephemeral seal key. The key traders seal to lives only in memory,
@@ -70,9 +79,9 @@ const server = createServer(async (req, res) => {
   try {
     if (req.method === 'OPTIONS') return json(res, 204, {});
     // health carries no resting-intent count: whether anyone is in the pool is not served
-    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, batchMs: BATCH_MS, jitterMs: JITTER_MS, rotateMs: ROTATE_MS, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
+    if (url.pathname === '/v1/health') return json(res, 200, { ok: true, chain: chainName(chainId), batchMs: BATCH_MS, jitterMs: JITTER_MS, rotateMs: ROTATE_MS, batches: book.batches.length, up: Math.floor((Date.now() - STARTED_AT) / 1000) });
     // the seal key is ephemeral: kid, notAfter and an identity signature (receiptKey) come with it
-    if (url.pathname === '/v1/pubkey') return json(res, 200, { ...ring.advertise(), chainId, domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null, receiptKey: receiptPub });
+    if (url.pathname === '/v1/pubkey') return json(res, 200, { ...ring.advertise(), chainId, chain: chainName(chainId), domain: 'NoirStark', mode: MODE, helper: process.env.SETTLEMENT_ADDRESS ?? null, receiptKey: receiptPub });
     if (url.pathname === '/v1/pairs') return json(res, 200, pairs.map((p) => ({ id: p.id, symbol: p.symbol, base: p.base, quote: p.quote, minFillBase: p.minFillBase })));
     if (url.pathname === '/v1/batches') return json(res, 200, book.batches.slice(-50)); // counts only, never sizes
     // the open window's commitment and the last revealed draws: seed, wait, opened and closed times

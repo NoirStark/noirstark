@@ -1,4 +1,5 @@
-// NoirStark · deploy script. Works against a local devnet or Sepolia.
+// NoirStark · deploy script. Works against a local devnet, Sepolia, mainnet, or any Starknet
+// network reachable through STARKNET_RPC (node deploy/deploy.mjs <name>).
 //   node deploy/deploy.mjs devnet            (uses the first predeployed devnet account)
 //   node deploy/deploy.mjs sepolia           (uses the sncast account "noir-owner")
 // Declares and deploys MockERC20 x2, MockOracle, MockPool, NoirAnonymizer, NoirSettlement,
@@ -20,8 +21,12 @@ const cfg = {
     quote: '0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8', // USDC
     oracle: '0x005e470ff654d834983a46b8f29dfa99963d5044b993cb7b9c92243a69dab38f', // Ekubo oracle extension
   } },
-}[network];
-if (!cfg) throw new Error('network must be devnet, sepolia or mainnet');
+}[network] ?? (process.env.STARKNET_RPC ? { nodeUrl: process.env.STARKNET_RPC, chain: null } : null);
+// Any other name is a Starknet network reached through STARKNET_RPC (a future L1 testnet, say):
+// the chain id is asked from the node, the deployer is the sncast account "noir-owner" under
+// that name, mocks are deployed as on Sepolia, and deployments/<name>.json is written.
+if (!cfg) throw new Error('network must be devnet, sepolia, mainnet, or any name with STARKNET_RPC set');
+if (!cfg.chain) { const r = await (await fetch(cfg.nodeUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'starknet_chainId', params: [] }) })).json(); cfg.chain = shortString.decodeShortString(r.result); console.log(`chain from RPC: ${cfg.chain}`); }
 
 async function deployer(provider) {
   if (network === 'devnet') {
@@ -31,7 +36,7 @@ async function deployer(provider) {
   }
   const file = `${process.env.HOME}/.starknet_accounts/starknet_open_zeppelin_accounts.json`;
   const all = JSON.parse(readFileSync(file, 'utf8'));
-  const a = network === 'mainnet' ? (all['alpha-mainnet']?.['noir-owner'] ?? all['mainnet']?.['noir-owner']) : (all['alpha-sepolia']?.['noir-owner'] ?? all['sepolia']?.['noir-owner']);
+  const a = network === 'mainnet' ? (all['alpha-mainnet']?.['noir-owner'] ?? all['mainnet']?.['noir-owner']) : network === 'sepolia' ? (all['alpha-sepolia']?.['noir-owner'] ?? all['sepolia']?.['noir-owner']) : all[network]?.['noir-owner'];
   if (!a) throw new Error('sncast account noir-owner not found in ' + file);
   if (!a.deployed) throw new Error(`noir-owner is not deployed on ${network} yet: fund it and run sncast account deploy`);
   return { account: new Account({ provider, address: a.address, signer: a.private_key }), operator: null, trader: null };

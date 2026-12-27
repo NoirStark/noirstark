@@ -121,14 +121,15 @@
         }
       },
       "Pubkey": {
-        "type": "object", "required": ["publicKey", "kid", "notAfter", "rotateMs", "sig", "chainId", "domain", "mode", "receiptKey"],
+        "type": "object", "required": ["publicKey", "kid", "notAfter", "rotateMs", "sig", "chainId", "chain", "domain", "mode", "receiptKey"],
         "properties": {
           "publicKey": { "type": "string", "description": "X25519 public key, base64. Ephemeral: fetch right before sealing" },
           "kid": { "type": "string", "description": "key id, 0x-hex, first 8 bytes of sha256(raw public key); put it in the envelope as kid" },
           "notAfter": { "type": "integer", "description": "unix ms when this key stops being the current one; it still opens envelopes for one more rotateMs, then it is dropped" },
           "rotateMs": { "type": "integer", "description": "rotation period in ms (600000)" },
           "sig": { "type": "string", "description": "Ed25519 by receiptKey over utf8 \"noirstark/sealkey/v1|<publicKey>|<kid>|<notAfter>\", 0x-hex. Verify with sdk/sealkey.js" },
-          "chainId": { "type": "string", "description": "0x534e5f4d41494e = SN_MAIN" },
+          "chainId": { "type": "string", "description": "what the matcher's RPC answered to starknet_chainId at startup, e.g. 0x534e5f4d41494e = SN_MAIN; also the chain in the SNIP-12 domain accounts sign" },
+          "chain": { "type": "string", "description": "the chain id decoded as a short string, e.g. SN_MAIN" },
           "domain": { "type": "string", "const": "NoirStark", "description": "SNIP-12 domain name" },
           "mode": { "type": "string", "enum": ["account", "strk20"] },
           "helper": { "type": ["string", "null"], "description": "NoirSettlement address in account mode" },

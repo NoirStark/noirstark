@@ -33,6 +33,7 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 | Terminal verifies receipts: every window receipt and cancel receipt is checked in the browser against the matcher's identity key and shown next to the order, 24 Dec 2026 | [terminal](../app/) |
 | Signed closes: every revealed window close carries an Ed25519 statement of its commit, seed, open and close times and the settled transactions, so the receipts traders hold resolve to a close the matcher cannot deny or move, 25 Dec 2026 | [draw](https://matcher-production-5790583a.up.railway.app/v1/draw) · [status](../status) · [sdk/receipt.js](https://github.com/NoirStark/noirstark/blob/main/sdk/receipt.js) |
 | Privacy, two leaks closed: the view key travels only in a header (a `?view=` URL is refused), and a batch settled on chain is never written to disk, so no file holds order ids, sizes or signatures, 26 Dec 2026 | [API](api.html) · [matcher/lib/settle.js](https://github.com/NoirStark/noirstark/blob/main/matcher/lib/settle.js) |
+| Chain from the RPC, nowhere else: matcher, MCP, status page, terminal and deploy script take the chain id from `starknet_chainId`; a node that disagrees with the pairs file stops the matcher; any Starknet network, the coming L1 testnet included, is one `STARKNET_RPC` away, 27 Dec 2026 | [pubkey](https://matcher-production-5790583a.up.railway.app/v1/pubkey) · [matcher/lib/chain.js](https://github.com/NoirStark/noirstark/blob/main/matcher/lib/chain.js) |
 | $NOIRSTARK on Solana, verified on Bond | [bond.rip](https://bond.rip/t/C2A448QC7tWqjn2XPSkaWVfaLPFnVEfJa4PYMkSjnoir) |
 
 ## Building · now
@@ -50,7 +51,11 @@ What is live, what is being built, and what comes after. Dates are targets, not 
 ## v2 · after Starknet L1
 
 - **Threshold decryption.** The matcher key is split across operators. No single party opens an envelope, so no single party can read the book or censor it alone.
-- **Settlement on Starknet L1.** Starknet is building a hash-only, post-quantum L1 that its L2 settles to with STARK proofs. Apps stay on L2. NoirStark stays on L2 too, and takes the stronger settlement when it is live.
+- **Settlement on Starknet L1.** Starknet is building a hash-only, post-quantum L1, proposed to be secured by proof-of-work merge-mined with Bitcoin (testnet announced for January 2027, mainnet targeted for Q1 2027). NoirStark stays on L2 and takes the stronger settlement when it is live.
+
+### What is ready for the L1 today
+
+Nothing in the stack names a chain. The matcher asks its RPC for `starknet_chainId` at startup and refuses to run against a node that disagrees with its pairs file. The MCP server does the same. The status page compares the matcher's chain with the chain its own RPC reports. The terminal shows whatever chain the matcher serves. The deploy script takes any network name with `STARKNET_RPC` and writes `deployments/<name>.json`. The chain id sits inside the SNIP-12 domain every account signs, so a mainnet intent cannot be replayed on the L1 or anywhere else. What is not known yet, and so not promised: whether the L1 runs the same Cairo class as mainnet. If it does, the same class hash declares on day one of the testnet.
 - **Falcon accounts by default.** Post-quantum signatures already verify through `is_valid_signature`; the terminal will default to them.
 
 ## Not on the roadmap

@@ -23,7 +23,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const dep = JSON.parse(readFileSync(`${ROOT}deployments/mainnet.json`, 'utf8'));
 const MATCHER = (process.env.NOIRSTARK_MATCHER ?? 'https://matcher-production-5790583a.up.railway.app').replace(/\/$/, '');
 const RPC = process.env.STARKNET_RPC ?? dep.nodeUrl;
-const CHAIN = '0x534e5f4d41494e';
+const CHAIN = await (async () => { const r = await (await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'starknet_chainId', params: [] }) })).json(); return '0x' + BigInt(r.result).toString(16); })(); // whatever the node says, never a constant
 const SETTLEMENT = dep.contracts.settlement;
 const VOYAGER = 'https://voyager.online/tx/';
 const CAPS = parseCaps(process.env.NOIRSTARK_MAX_SIZE, { STRK: '100', ETH: '0.05', WBTC: '0.002', USDC: '0' });
@@ -177,7 +177,7 @@ server.registerTool('place_order', { title: 'Place a sealed order', description:
     const ok = await call(acc.address, 'is_valid_signature', [h, String(signature.length), ...signature]);
     if (BigInt(ok[0]) !== 0x56414c4944n) throw new Error('the account rejected its own signature; refusing to send');
     const k = await api('/v1/pubkey');
-    if (k.mode !== 'account' || k.chainId !== CHAIN || BigInt(k.helper) !== BigInt(SETTLEMENT)) throw new Error('matcher is not the mainnet account-mode matcher this server expects');
+    if (k.mode !== 'account' || k.chainId !== CHAIN || BigInt(k.helper) !== BigInt(SETTLEMENT)) throw new Error(`matcher is ${k.mode} on ${k.chain ?? k.chainId} settling to ${k.helper}; this server expects account mode on the RPC's chain (${CHAIN}) settling to ${SETTLEMENT}`);
     if (k.kid && !(await verifySealKey(k.receiptKey, k))) throw new Error('the seal key in /v1/pubkey is not signed by the matcher identity key; refusing to send');
     const viewKey = randomFelt();
     const envelope = await seal({ intent: p.intent, signature, viewKey }, k); // names the key id; the key rotates

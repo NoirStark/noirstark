@@ -5,7 +5,7 @@ import { hash } from 'starknet';
 export function loadPairs(path = new URL('../pairs.json', import.meta.url)) {
   if (process.env.DEPLOYMENT) {
     const d = JSON.parse(readFileSync(process.env.DEPLOYMENT, 'utf8'));
-    const network = d.network === 'mainnet' ? 'SN_MAIN' : 'SN_SEPOLIA';
+    const network = { mainnet: 'SN_MAIN', sepolia: 'SN_SEPOLIA', devnet: 'SN_SEPOLIA' }[d.network] ?? d.network; // any Starknet network: its own short string
     if (Array.isArray(d.pairs) && d.pairs.length) {
       return d.pairs.map((p) => ({ ...p, network, demoPrice: p.demoPrice ?? '1' }));
     }
