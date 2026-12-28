@@ -184,7 +184,13 @@ async function refreshMid() {
     if (j[0]?.buyAmount) px = (BigInt(j[0].buyAmount) * X128) / sell;
   } catch {}
   state.mid = px ?? priceToX128(p.demoPrice, p.base.decimals, p.quote.decimals);
-  $('#mid').textContent = x128ToPrice(state.mid, p.base.decimals, p.quote.decimals, p.quote.decimals === 6 ? 4 : 6) + ' ' + p.quote.symbol + (px ? ' · AVNU/Ekubo' : ' · demo');
+  $('#mid').textContent = showPx(state.mid, p) + ' ' + p.quote.symbol + (px ? ' · AVNU/Ekubo' : ' · demo');
+}
+// Decimals follow the size of the price, not the quote token: 50 180.12 · 1 608.4210 · 0.06140 · 0.00003812 · 0.0000011520
+function showPx(px, p) {
+  const v = Number(x128ToPrice(px, p.base.decimals, p.quote.decimals, 12));
+  const digits = v >= 1000 ? 2 : v >= 1 ? 4 : v >= 0.01 ? 5 : v >= 0.0001 ? 8 : 10;
+  return x128ToPrice(px, p.base.decimals, p.quote.decimals, digits);
 }
 setInterval(refreshMid, 30_000);
 
@@ -323,7 +329,15 @@ function pairIdOf(p) { // demo-only id (matcher provides canonical poseidon ids 
 }
 if (state.online) try {
   state.pairsRemote = await (await fetch(state.matcher + '/v1/pairs')).json();
-  if (state.pairsRemote?.length) { state.pairs = state.pairsRemote.map((r) => ({ ...r, demoPrice: '0.066', refSizeBase: '1000' })); $('#pair').innerHTML = state.pairs.map((p, i) => `<option value="${i}">${p.symbol}</option>`).join(''); pickPair(0); }
+  if (state.pairsRemote?.length) {
+    // The matcher's list is canonical (ids, tokens, minFill). Reference size and demo price come from pairs.json, matched by symbol,
+    // so WBTC is quoted for 0.01 WBTC and STRK for 1 000 STRK. Pairs the matcher serves but pairs.json does not know get a size from the base.
+    const local = new Map(state.pairs.map((p) => [p.symbol, p]));
+    const refOf = (r) => local.get(r.symbol)?.refSizeBase ?? ({ WBTC: '0.01', ETH: '0.1' }[r.base.symbol] ?? '1000');
+    const merged = state.pairsRemote.map((r) => ({ ...r, demoPrice: local.get(r.symbol)?.demoPrice ?? '1', refSizeBase: refOf(r) }));
+    merged.sort((a, b) => (local.has(a.symbol) ? [...local.keys()].indexOf(a.symbol) : 99) - (local.has(b.symbol) ? [...local.keys()].indexOf(b.symbol) : 99));
+    state.pairs = merged; $('#pair').innerHTML = state.pairs.map((p, i) => `<option value="${i}">${p.symbol}</option>`).join(''); pickPair(0);
+  }
 } catch {}
 
 function u256(v) { const b = BigInt(v); return ['0x' + (b & ((1n << 128n) - 1n)).toString(16), '0x' + (b >> 128n).toString(16)]; }
@@ -378,7 +392,7 @@ async function tick() {
     applyFills(state.demoBook, r.fills);
     const batchId = '0x' + Date.now().toString(16);
     for (const f of r.fills) for (const m of state.mine) if (m.id === f.buyId || m.id === f.sellId) { m.remaining -= f.size; m.fills.push({ batchId, size: f.size, price: f.priceX128 }); }
-    state.tape.unshift({ ts: Date.now(), pair: p.symbol, fills: r.fills.length, price: x128ToPrice(r.priceX128, p.base.decimals, p.quote.decimals, 4), mode: 'demo' });
+    state.tape.unshift({ ts: Date.now(), pair: p.symbol, fills: r.fills.length, price: showPx(r.priceX128, p), mode: 'demo' });
     state.demoBatches++;
     try {
       const sealed = r.fills[0]?.buy?.key !== undefined;
@@ -427,7 +441,7 @@ function render() {
     const p = m.pair, filled = BigInt(m.intent.maxSize) - m.remaining;
     const status = m.cancelled ? 'cancelled' : m.remaining === 0n ? 'filled' : filled > 0n ? 'partial' : 'sealed';
     const cls = status === 'filled' ? 'ok' : status === 'cancelled' ? 'red' : status === 'partial' ? 'acc' : '';
-    return `<tr><td class="ink">${p.symbol}</td><td class="${m.intent.side === 0 ? 'ok' : 'red'}">${m.intent.side === 0 ? 'buy' : 'sell'}</td><td>${fmt(m.intent.maxSize, p.base.decimals)}</td><td class="ink">${fmt(filled, p.base.decimals)}</td><td>${x128ToPrice(m.intent.limitPxX128, p.base.decimals, p.quote.decimals, 4)}</td><td class="${cls}">${status}</td><td class="${m.receiptOk === true ? 'ok' : m.receiptOk === false ? 'red' : ''}" title="${m.receipt ? 'window ' + m.receipt.window : ''}">${m.receiptOk === true ? '✓ ' + m.receipt.window.slice(0, 8) + '…' : m.receiptOk === false ? '✗ invalid' : '—'}</td><td>${status === 'sealed' || status === 'partial' ? `<a href="#" onclick="cancelIntent('${m.id}');return false" style="color:var(--mute)">cancel</a>` : ''}</td></tr>`;
+    return `<tr><td class="ink">${p.symbol}</td><td class="${m.intent.side === 0 ? 'ok' : 'red'}">${m.intent.side === 0 ? 'buy' : 'sell'}</td><td>${fmt(m.intent.maxSize, p.base.decimals)}</td><td class="ink">${fmt(filled, p.base.decimals)}</td><td>${showPx(m.intent.limitPxX128, p)}</td><td class="${cls}">${status}</td><td class="${m.receiptOk === true ? 'ok' : m.receiptOk === false ? 'red' : ''}" title="${m.receipt ? 'window ' + m.receipt.window : ''}">${m.receiptOk === true ? '✓ ' + m.receipt.window.slice(0, 8) + '…' : m.receiptOk === false ? '✗ invalid' : '—'}</td><td>${status === 'sealed' || status === 'partial' ? `<a href="#" onclick="cancelIntent('${m.id}');return false" style="color:var(--mute)">cancel</a>` : ''}</td></tr>`;
   }).join('');
   $('#mineEmpty').hidden = state.mine.length > 0;
   const tape = $('#tape'); tape.innerHTML = state.tape.slice(0, 40).map((t) => `<tr><td>${new Date(t.ts).toLocaleTimeString()}</td><td class="ink">${t.pair}</td><td class="ink">${t.fills}</td><td>${t.price}</td><td class="acc">${t.mode}</td></tr>`).join('');

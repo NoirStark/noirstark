@@ -48,6 +48,22 @@
       "refSizeBase": "0.1"
     },
     {
+      "symbol": "STRK/ETH",
+      "base": "STRK",
+      "quote": "ETH",
+      "demoPrice": "0.0000381",
+      "minFillBase": "100",
+      "refSizeBase": "1000"
+    },
+    {
+      "symbol": "STRK/WBTC",
+      "base": "STRK",
+      "quote": "WBTC",
+      "demoPrice": "0.00000115",
+      "minFillBase": "100",
+      "refSizeBase": "1000"
+    },
+    {
       "symbol": "STRK/USDT",
       "base": "STRK",
       "quote": "USDT",
