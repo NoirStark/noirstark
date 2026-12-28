@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{padding:80px 120px 72px}
+.h{font-size:60px;max-width:1000px}
+.wins{margin-top:44px;display:grid;grid-template-columns:1fr 150px 1fr;gap:0;align-items:stretch}
+.win{border:1px solid rgba(237,235,245,.14);background:#090924;padding:24px 28px 22px;font-family:"Spline Sans Mono",monospace;font-size:16px;line-height:2.05;color:#A9ACC9;display:flex;flex-direction:column}
+.win .t{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0;display:flex;justify-content:space-between;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(237,235,245,.12)}
+.win .t b{color:#EC796B;font-weight:500}
+.ln{display:flex;gap:18px}.ln .n{color:#6F73A0;width:16px;flex:none}.ln .v{color:#fff}
+.tag{display:inline-block;margin-top:22px;padding:10px 14px;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;border:1px solid}
+.rev{color:#EC796B;border-color:#EC796B}
+.ok{color:#050512;background:#EDEBF5;border-color:#EDEBF5;font-weight:600}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:"Spline Sans Mono",monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#6F73A0;text-align:center;line-height:1.7}
+.mid .arr{width:1px;flex:1;background:repeating-linear-gradient(180deg,rgba(237,235,245,.35) 0 6px,transparent 6px 14px)}
+.mid b{color:#fff;font-weight:500;display:block;font-size:22px;letter-spacing:0;text-transform:none}
+.p{margin-top:auto;padding-top:30px;max-width:1300px;font-size:18px}
+</style>
+<div class="b">
+ <div class="eyebrow">on the tech · matcher/server.js · after a revert</div>
+ <div class="h">A failed batch is <b>not a failed order.</b></div>
+ <div class="wins">
+  <div class="win">
+   <div class="t"><span>window n · closed after 48.8 s</span><b>batch 0x19b6…9d07</b></div>
+   <div class="ln"><span class="n">1</span><span>cross at the mid · <span class="v">3 fills</span></span></div>
+   <div class="ln"><span class="n">2</span><span>settle_batch · one transaction</span></div>
+   <div class="ln"><span class="n">3</span><span>adapter reads Pragma · <span class="v">last update 71 min ago</span></span></div>
+   <div class="ln"><span class="n">4</span><span>assert fails · <span class="v">'PRAGMA: stale'</span></span></div>
+   <div class="ln"><span class="n">5</span><span>applyFills() <span class="v">never runs</span> · remaining untouched</span></div>
+   <span class="tag rev">reverted · nothing moved · the book is as it was</span>
+  </div>
+  <div class="mid"><span class="arr"></span><span>your order<b>400 → 400</b>still sealed<br>still resting</span><span class="arr"></span></div>
+  <div class="win">
+   <div class="t"><span>window n+1 · closed after 63.2 s</span><b>batch 0x19b6…c3e1</b></div>
+   <div class="ln"><span class="n">1</span><span>new draw, new close, <span class="v">new batch id</span></span></div>
+   <div class="ln"><span class="n">2</span><span>same orders, <span class="v">fresh mid</span> · 3 fills</span></div>
+   <div class="ln"><span class="n">3</span><span>adapter reads Pragma · <span class="v">last update 2 min ago</span></span></div>
+   <div class="ln"><span class="n">4</span><span>every check passes · tokens move</span></div>
+   <div class="ln"><span class="n">5</span><span>applyFills() · <span class="v">400 → 0</span> · receipt lists the tx</span></div>
+   <span class="tag ok">settled · on starknet · at the new mid</span>
+  </div>
+ </div>
+ <div class="p">A batch is one transaction. If the oracle is stale, a signature is wrong or a limit is crossed, the whole thing reverts and the chain forgets it. The matcher only updates the book <b>after</b> the transaction succeeds, so a revert leaves every order exactly where it was: sealed, resting, ready for the next window. You never re&#8209;sign, never re&#8209;send. <b>Your order waits for a price that passes, or dies at its own deadline.</b></div>
+ <div class="foot"><span>example · gas for the revert is the operator's</span><span><b>runBatch()</b> · settle() · applyFills()</span></div>
+</div>
