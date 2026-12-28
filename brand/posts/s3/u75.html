@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base3.css">
+<style>
+.b{padding:78px 120px 70px}
+.grid{display:grid;grid-template-columns:1fr 640px;gap:64px;align-items:center;margin-top:6px;flex:1}
+.h{font-size:58px;max-width:760px;margin-top:0}
+.p{max-width:660px;font-size:19px;margin-top:26px}
+.term{border:1px solid rgba(237,235,245,.14);background:#070720;font-family:"Spline Sans Mono",monospace;font-size:16.5px;color:#A9ACC9;margin-top:4px}
+.bar{display:flex;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(237,235,245,.12);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#6F73A0}
+.bar b{color:#EC796B;font-weight:500}
+.r{display:grid;grid-template-columns:150px 170px 1fr;padding:18px 24px;border-bottom:1px solid rgba(237,235,245,.07);align-items:baseline}
+.r:last-child{border-bottom:0}
+.r .s{color:#fff}.r .q{color:#6F73A0}.r .m{text-align:right;color:#EDEBF5}
+.r .m i{font-style:normal;color:#6F73A0;font-size:13px;margin-left:10px}
+.hd{color:#6F73A0;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase}
+.hd .m{color:#6F73A0}
+</style>
+<div class="b">
+ <div class="eyebrow">update 31 · app/index.html · matcher/pairs.json · the terminal</div>
+ <div class="grid">
+  <div>
+   <div class="h">Every pair, priced <b>at its own size.</b></div>
+   <div class="p">The reference mid in the terminal is a live quote: the browser asks AVNU what a reference size of the base buys in the quote, right now. That size is now the pair's own. <b>0.01 WBTC, 0.1 ETH, 1 000 STRK.</b> A quote for a thousand bitcoin is not a mid; a quote for a hundredth of one is.</div>
+   <div class="p">Decimals follow the price, not the token: two for WBTC/USDC, ten for STRK/WBTC. And <b>pairs.json carries all eight pairs</b>, so the demo mode shows the same book as mainnet.</div>
+  </div>
+  <div class="term">
+   <div class="bar"><span>noirstark.com/app · reference mid</span><b>28 dec · 23:20 utc</b></div>
+   <div class="r hd"><span>pair</span><span>asked for</span><span class="m">mid · avnu/ekubo</span></div>
+   <div class="r"><span class="s">STRK/USDC</span><span class="q">1 000 STRK</span><span class="m">0.05336<i>USDC</i></span></div>
+   <div class="r"><span class="s">WBTC/USDC</span><span class="q">0.01 WBTC</span><span class="m">48 539.68<i>USDC</i></span></div>
+   <div class="r"><span class="s">ETH/USDC</span><span class="q">0.1 ETH</span><span class="m">1 558.98<i>USDC</i></span></div>
+   <div class="r"><span class="s">STRK/ETH</span><span class="q">1 000 STRK</span><span class="m">0.0000342744<i>ETH</i></span></div>
+   <div class="r"><span class="s">STRK/WBTC</span><span class="q">1 000 STRK</span><span class="m">0.0000010969<i>WBTC</i></span></div>
+   <div class="r"><span class="s">STRK/USDT</span><span class="q">1 000 STRK</span><span class="m">0.05341<i>USDT</i></span></div>
+   <div class="r"><span class="s">WBTC/USDT</span><span class="q">0.01 WBTC</span><span class="m">48 739.06<i>USDT</i></span></div>
+   <div class="r"><span class="s">ETH/USDT</span><span class="q">0.1 ETH</span><span class="m">1 559.67<i>USDT</i></span></div>
+  </div>
+ </div>
+ <div class="foot"><span>the mid you see · the oracle mid you fill at is read by the contract</span><span><b>8 pairs</b> · online and demo</span></div>
+</div>
